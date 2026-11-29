@@ -57,6 +57,8 @@ if (q.get('v')) document.body.classList.add('v');
 document.getElementById('logo').src = r ? '../russinov_logo.png' : '../logo.png';
 document.getElementById('hero').style.backgroundImage = `url(${q.get('hero') || '../../retusche/out/test02.jpg'})`;
 if (q.get('cut')) document.getElementById('cut').src = q.get('cut');
+if (q.get('hs')) document.getElementById('hero').style.backgroundSize = q.get('hs');
+if (q.get('hp')) document.getElementById('hero').style.backgroundPosition = q.get('hp');
 document.getElementById('kick').textContent = q.get('kick') || 'Gewerbepark Klagenfurt-Ebenthal';
 document.getElementById('h1').textContent = q.get('h1') || 'HALLE + BÜRO + LAGER';
 document.getElementById('h2').textContent = q.get('h2') || 'ZU VERMIETEN';

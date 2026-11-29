@@ -101,3 +101,11 @@ v05|Unten Halle und Lager. Oben dein Büro.
 v06|Gewerbepark Klagenfurt-Ebenthal.
 v08|Die Hauptrolle? Spielt dein Betrieb. Ruf an!
 v07|Rund hundertfünfzig Quadratmeter pro Einheit. Bezug voraussichtlich zweitausendsiebenundzwanzig.
+a01|Erster Advent. Zeit für das erste Türchen.
+a02|Dahinter: der Gewerbepark Klagenfurt-Ebenthal.
+a03|Und das größte Türchen von allen: dein Sektionaltor.
+a04|Dahinter: rund hundertfünfzig Quadratmeter Halle und Lager.
+a05|Oben: dein eigenes Büro – mit WC.
+a06|Draußen schneit's. Drinnen wärmt die Fußbodenheizung.
+a07|Sieben Hallen mit Büro. Bezugsfertig voraussichtlich im ersten Halbjahr 2027.
+a08|Das schönste Geschenk für deinen Betrieb. Welches Türchen wird deins?
