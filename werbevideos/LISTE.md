@@ -20,6 +20,7 @@ Jedes Video steht für sich (keine Folgennummern) und kann einzeln gepostet werd
 | 2026-11-27_POV_9x16.mp4 | 50 s | Startbild „zu vermieten“, dann „POV: Dein erster Tag in deiner eigenen Halle“ in Ich-Perspektive: mit dem Transporter durchs Tor, Stiege rauf ins Büro, Blick hinunter in die Halle – „Wann ist dein erster Tag?“ |
 | 2026-11-28_Trailer_9x16.mp4 | 50 s | Startbild „zu vermieten“ (neuer kräftiger Stil), dann Kino-Trailer-Parodie im Morgengold: „In einer Welt, in der die Garage zu klein wird …“, Breitbild, Filmtitel „Gewerbepark Klagenfurt-Ebenthal“ – „In der Hauptrolle: Dein Betrieb.“ |
 | 2026-11-29_Advent_9x16.mp4 | 50 s | Startbild „zu vermieten“ (kräftiger Stil, echtes Eckfoto), dann 1. Advent: Adventkalender-Türchen „1“ geht auf, Flug hinein in den verschneiten Gewerbepark, Sektionaltor als „größtes Türchen“, Halle, Büro, Fußbodenheizung – „Welches Türchen wird deins?“ |
+| 2026-11-30_Montag_9x16.mp4 | 50 s | Startbild „zu vermieten“ (kräftiger Stil, echtes Hallenfoto mit Lagerbühne), dann Beat-Schnitt „Montag. 7 Uhr.“: 20 harte Schnitte im Musiktakt mit großen Schlagwörtern (Tor auf · Halle · Lager · Büro · warm · Los geht’s), Kran-Rückzug „Klagenfurt-Ebenthal“ – „Dein Montag? Startet hier.“ |
 
 Neue tägliche Videos werden hier als `JJJJ-MM-TT_<Titel>_9x16.mp4` ergänzt und in dieser Liste eingetragen.
 

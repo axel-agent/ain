@@ -109,3 +109,13 @@ a05|Oben: dein eigenes Büro – mit WC.
 a06|Draußen schneit's. Drinnen wärmt die Fußbodenheizung.
 a07|Sieben Hallen mit Büro. Bezugsfertig voraussichtlich im ersten Halbjahr 2027.
 a08|Das schönste Geschenk für deinen Betrieb. Welches Türchen wird deins?
+b01|Montag. Sieben Uhr.
+b02|Zeit für was Großes.
+b03|Tor auf.
+b04|Halle, Lager – bis zu sieben Meter hoch.
+b05|Rauf ins eigene Büro.
+b06|Fußbodenheizung. Überall warm.
+b07|Und los geht's!
+b08|Sieben Hallen mit Büro – in Klagenfurt-Ebenthal.
+b09|Je rund hundertfünfzig Quadratmeter. Bezugsfertig voraussichtlich im ersten Halbjahr 2027.
+b10|Dein Montag? Startet hier.
