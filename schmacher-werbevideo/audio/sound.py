@@ -7,7 +7,9 @@ rng = np.random.default_rng(7)
 def T(sec): return int(round(sec * SR))
 def buf(L): return np.zeros((T(L), 2))
 def add(dst, src, t, gain=1.0, pan=0.0):
-    i = T(t); n = min(len(src), len(dst) - i)
+    i = T(t)
+    if i < 0: src = src[-i:]; i = 0
+    n = min(len(src), len(dst) - i)
     if n <= 0: return
     s = src[:n] if src.ndim == 2 else np.stack([src[:n] * np.sqrt(0.5 * (1 - pan)) * 1.414, src[:n] * np.sqrt(0.5 * (1 + pan)) * 1.414], 1) / 1.414
     if src.ndim == 2: s = src[:n]
