@@ -314,6 +314,8 @@ function wallLamp(F, u, v) {
 const B1 = { x0: 0, x1: 48.5, z0: -15, z1: 0, h: 7.1, units: 7 };
 const UW = (B1.x1 - B1.x0) / B1.units;
 const HERO = 4; // Einheit 4 wird geöffnet und innen gezeigt
+const HOME = params.get('home') === '1'; // Homepage-Film: mehrere eingerichtete Einheiten
+const HOMEH = HOME ? [2, 3, 4, 5] : [HERO]; const torHoles = {};
 const heroX0 = B1.x1 - HERO * UW, heroX1 = heroX0 + UW, heroXC = (heroX0 + heroX1) / 2;
 let heroTor = null, heroKeypadLED = null, heatPipes = null;
 
@@ -324,8 +326,8 @@ function buildB1() {
     const u0 = (n - 1) * UW; const wood = 2.75;
     F.band(u0, u0 + wood, M.wood); F.band(u0 + wood, u0 + UW, M.anth);
     F.hole(u0 + 0.85, u0 + 1.95, 0, 2.25, 'door', { hingeLeft: false });
-    F.hole(u0 + wood + 0.55, u0 + wood + 0.55 + 2.5, 0.95, 2.25, 'window', { panes: 2, clear: n === HERO });
-    F.hole(u0 + 1.75, u0 + 1.75 + 4.0, 4.15, 5.2, 'window', { panes: 4, clear: n === HERO }); // Fensterband Büro (Galerie)
+    F.hole(u0 + wood + 0.55, u0 + wood + 0.55 + 2.5, 0.95, 2.25, 'window', { panes: 2, clear: HOMEH.includes(n) });
+    F.hole(u0 + 1.75, u0 + 1.75 + 4.0, 4.15, 5.2, 'window', { panes: 4, clear: HOMEH.includes(n) }); // Fensterband Büro (Galerie)
   }
   F.band(0, 0.001, M.wood); F.build();
   for (let n = 1; n <= 7; n++) {
@@ -341,11 +343,11 @@ function buildB1() {
     const n = 7 - i; // Einheit-Nummer (Front-Nummern laufen gegenläufig)
     R.hole(u0 + 0.75, u0 + 1.75, 0, 2.25, 'door', { hingeLeft: false });
     const h = R.hole(u0 + 2.3, u0 + 2.3 + 4.0, 0, 4.5, 'tor');
-    if (n === HERO) R.heroHole = h;
+    if (n === HERO) R.heroHole = h; torHoles[n] = h;
   }
   R.hole(0.0, 0.0001, 0, 0.0001, 'none');
   R.build();
-  heroTor = R.heroHole.door;
+  heroTor = R.heroHole.door; B1.tors = {}; for (const n in torHoles) B1.tors[n] = torHoles[n].door;
   for (let i = 0; i < 7; i++) {
     const u0 = i * UW; wallLamp(R, u0 + 1.25, 3.0); wallLamp(R, u0 + 4.3, 5.1);
     if (i > 0) { fbox(R, u0 + 0.58, u0 + 0.68, 0.25, B1.h - 0.1, 0.02, 0.12, M.flash); } // Fallrohr
@@ -421,80 +423,83 @@ function plinth(x0, x1, z0, z1) {
 // ---------------------------------------------------------------- Innenraum Einheit 4 (Halle EG, Galerie mit Büro + WC)
 const interior = new THREE.Group(); scene.add(interior);
 const intLights = []; const ledRows = []; const anims = [];
-function buildInterior() {
-  const x0 = heroX0 + 0.12, x1 = heroX1 - 0.12, z0 = B1.z0 + 0.2, z1 = B1.z1 - 0.2, ceil = 6.55;
+function buildInterior(unit = HERO, grp = interior) {
+  const hx0 = B1.x1 - unit * UW, hx1 = hx0 + UW, isHero = grp === interior;
+  const x0 = hx0 + 0.12, x1 = hx1 - 0.12, z0 = B1.z0 + 0.2, z1 = B1.z1 - 0.2, ceil = 6.55;
   const w = x1 - x0, d = z1 - z0, xc = (x0 + x1) / 2;
   // Boden
   const fg = new THREE.PlaneGeometry(w, d); const fuv = fg.attributes.uv; for (let i = 0; i < fuv.count; i++) fuv.setXY(i, fuv.getX(i) * w / 6, fuv.getY(i) * d / 6);
-  M.hallFloor = M.concrete.clone(); const floor = new THREE.Mesh(fg, M.hallFloor); floor.rotation.x = -Math.PI / 2; floor.position.set(xc, 0.04, (z0 + z1) / 2); floor.receiveShadow = true; interior.add(floor);
+  const fmat = isHero ? (M.hallFloor = M.concrete.clone()) : M.concrete; const floor = new THREE.Mesh(fg, fmat); floor.rotation.x = -Math.PI / 2; floor.position.set(xc, 0.04, (z0 + z1) / 2); floor.receiveShadow = true; grp.add(floor);
   // Fußbodenheizung (nur sichtbar, wenn eine Einstellung den Boden durchsichtig macht: {floorx: [von, bis]})
-  heatPipes = new THREE.Group(); heatPipes.visible = false; interior.add(heatPipes);
+  if (isHero) {
+  heatPipes = new THREE.Group(); heatPipes.visible = false; grp.add(heatPipes);
   const slab = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshStandardMaterial({ color: 0x2a2f36, roughness: 1 })); slab.rotation.x = -Math.PI / 2; slab.position.set(xc, -0.03, (z0 + z1) / 2); heatPipes.add(slab);
   const pm = new THREE.MeshStandardMaterial({ color: 0xff6a1a, emissive: 0xff5a10, emissiveIntensity: 2.2, roughness: 0.4 });
   const pts = []; const nx = Math.floor((w - 0.6) / 0.3); for (let i = 0; i <= nx; i++) { const x = x0 + 0.3 + i * 0.3, za = z0 + 0.3, zb = z1 - 0.3; if (i % 2) pts.push(new THREE.Vector3(x, 0, zb), new THREE.Vector3(x, 0, za)); else pts.push(new THREE.Vector3(x, 0, za), new THREE.Vector3(x, 0, zb)); }
   const curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.05); const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, nx * 60, 0.03, 8, false), pm); heatPipes.add(tube);
   heatPipes.userData.mat = pm;
+  }
   // Seitenwände (Trennwände) innen
   const wallMat = M.panelWhite;
-  const side = (x, dir) => { const g = new THREE.PlaneGeometry(d, ceil); const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * d * .5, uv.getY(i) * ceil * .5); const m = new THREE.Mesh(g, wallMat); m.rotation.y = dir * Math.PI / 2; m.position.set(x, ceil / 2, (z0 + z1) / 2); m.receiveShadow = true; m.castShadow = true; interior.add(m); };
+  const side = (x, dir) => { const g = new THREE.PlaneGeometry(d, ceil); const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * d * .5, uv.getY(i) * ceil * .5); const m = new THREE.Mesh(g, wallMat); m.rotation.y = dir * Math.PI / 2; m.position.set(x, ceil / 2, (z0 + z1) / 2); m.receiveShadow = true; m.castShadow = true; grp.add(m); };
   side(x0, 1); side(x1, -1);
   // Front- und Rückwand innen mit Öffnungen
-  const Fi = new Facade(new THREE.Vector3(heroX1, 0, B1.z0), new THREE.Vector3(-1, 0, 0), UW, ceil);
+  const Fi = new Facade(new THREE.Vector3(hx1, 0, B1.z0), new THREE.Vector3(-1, 0, 0), UW, ceil);
   const u0 = 0, wood = 2.75; Fi.hole(u0 + 0.85, u0 + 1.95, 0, 2.25, 'door'); Fi.hole(u0 + wood + 0.55, u0 + wood + 3.05, 0.95, 2.25, 'window'); Fi.hole(u0 + 1.75, u0 + 5.75, 4.15, 5.2, 'window');
-  Fi.build(interior, true);
-  const Ri = new Facade(new THREE.Vector3(heroX0, 0, B1.z1), new THREE.Vector3(1, 0, 0), UW, ceil);
-  Ri.hole(2.3, 6.3, 0, 4.5, 'tor'); Ri.hole(0.75, 1.75, 0, 2.25, 'door'); Ri.build(interior, true);
+  Fi.build(grp, true);
+  const Ri = new Facade(new THREE.Vector3(hx0, 0, B1.z1), new THREE.Vector3(1, 0, 0), UW, ceil);
+  Ri.hole(2.3, 6.3, 0, 4.5, 'tor'); Ri.hole(0.75, 1.75, 0, 2.25, 'door'); Ri.build(grp, true);
   // Decke
   const cg = new THREE.PlaneGeometry(w, d); const cuv = cg.attributes.uv; for (let i = 0; i < cuv.count; i++) cuv.setXY(i, cuv.getX(i) * w * .5, cuv.getY(i) * d * .5);
-  const c = new THREE.Mesh(cg, M.panelWhite); c.rotation.x = Math.PI / 2; c.position.set(xc, ceil, (z0 + z1) / 2); interior.add(c);
+  const c = new THREE.Mesh(cg, M.panelWhite); c.rotation.x = Math.PI / 2; c.position.set(xc, ceil, (z0 + z1) / 2); grp.add(c);
   // Brettschichtholz-Binder quer + Pfetten
-  for (let z = z0 + 0.6; z < z1; z += 2.1) box(w, 0.42, 0.16, M.glulam, xc, ceil - 0.21, z, interior);
-  box(0.14, 0.24, d, M.glulam, x0 + 1.4, ceil - 0.54, (z0 + z1) / 2, interior); box(0.14, 0.24, d, M.glulam, x1 - 1.4, ceil - 0.54, (z0 + z1) / 2, interior);
+  for (let z = z0 + 0.6; z < z1; z += 2.1) box(w, 0.42, 0.16, M.glulam, xc, ceil - 0.21, z, grp);
+  box(0.14, 0.24, d, M.glulam, x0 + 1.4, ceil - 0.54, (z0 + z1) / 2, grp); box(0.14, 0.24, d, M.glulam, x1 - 1.4, ceil - 0.54, (z0 + z1) / 2, grp);
   // Diagonalverband
-  const diag = box(0.12, 0.12, Math.hypot(w, 6), M.glulam, xc, ceil - 0.5, z1 - 4, interior); diag.rotation.y = Math.atan2(w, 6);
+  const diag = box(0.12, 0.12, Math.hypot(w, 6), M.glulam, xc, ceil - 0.5, z1 - 4, grp); diag.rotation.y = Math.atan2(w, 6);
   // Galerie (Lagerbühne) im vorderen Bereich
   const gd = 6.2, gy = 2.58, gt = 0.2, gz1 = z0 + gd;
-  box(w, gt, gd, M.plank, xc, gy + gt / 2, z0 + gd / 2, interior);
-  for (let x = x0 + 0.3; x < x1; x += 0.62) box(0.1, 0.24, gd, M.glulam, x, gy - 0.12, z0 + gd / 2, interior); // Balken
-  box(w, 0.4, 0.2, M.glulam, xc, gy - 0.05, gz1 - 0.085, interior); // Randträger (1,5 cm vor Platte und Stützen: kein Z-Fighting)
+  box(w, gt, gd, M.plank, xc, gy + gt / 2, z0 + gd / 2, grp);
+  for (let x = x0 + 0.3; x < x1; x += 0.62) box(0.1, 0.24, gd, M.glulam, x, gy - 0.12, z0 + gd / 2, grp); // Balken
+  box(w, 0.4, 0.2, M.glulam, xc, gy - 0.05, gz1 - 0.085, grp); // Randträger (1,5 cm vor Platte und Stützen: kein Z-Fighting)
   [x0 + 0.15, x1 - 0.15].forEach(x => { // nur Randstützen – in der Mitte gibt es keinen Steher (Info Bauherr)
-    box(0.2, gy, 0.2, M.glulam, x, gy / 2, gz1 - 0.1, interior);
-    box(0.22, 0.12, 0.012, M.steel, x, gy - 0.32, gz1 + 0.021, interior); // Stahlverbinder
-    for (const bx of [-0.06, 0.06]) for (const by of [-0.34, -0.29]) { const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.02, 10), M.inox); bolt.rotation.x = Math.PI / 2; bolt.position.set(x + bx, gy + by, gz1 + 0.031); interior.add(bolt); }
+    box(0.2, gy, 0.2, M.glulam, x, gy / 2, gz1 - 0.1, grp);
+    box(0.22, 0.12, 0.012, M.steel, x, gy - 0.32, gz1 + 0.021, grp); // Stahlverbinder
+    for (const bx of [-0.06, 0.06]) for (const by of [-0.34, -0.29]) { const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.02, 10), M.inox); bolt.rotation.x = Math.PI / 2; bolt.position.set(x + bx, gy + by, gz1 + 0.031); grp.add(bolt); }
   });
   B1.connector = new THREE.Vector3(x1 - 0.15, gy - 0.32, gz1 + 0.025);
   // Geländer (mit Öffnung an der Stiege, x0-Seite)
   const rh = 1.0, ry = gy + gt, gap = 1.15;
-  for (let x = x0 + gap; x <= x1 + 0.01; x += (w - gap - 0.05) / 4) box(0.09, rh, 0.09, M.glulam, Math.min(x, x1 - 0.05), ry + rh / 2, gz1 - 0.05, interior);
-  [0.35, 0.68, 1.0].forEach(hh => box(w - gap, 0.1, 0.05, M.glulam, (x0 + gap + x1) / 2, ry + hh - 0.05, gz1 - 0.02, interior));
+  for (let x = x0 + gap; x <= x1 + 0.01; x += (w - gap - 0.05) / 4) box(0.09, rh, 0.09, M.glulam, Math.min(x, x1 - 0.05), ry + rh / 2, gz1 - 0.05, grp);
+  [0.35, 0.68, 1.0].forEach(hh => box(w - gap, 0.1, 0.05, M.glulam, (x0 + gap + x1) / 2, ry + hh - 0.05, gz1 - 0.02, grp));
   // Treppe entlang der Wand auf der Türseite (x0) vom Hallenboden zur Galerie
   const sw = 1.0, steps = 15, rise = (gy + gt) / steps, run = 0.27, sx = x0 + sw / 2 + 0.05;
-  for (let i = 0; i < steps; i++) box(sw, 0.05, run + 0.03, M.plank, sx, rise * (i + 1) - 0.025, gz1 + steps * run - i * run - run / 2, interior);
+  for (let i = 0; i < steps; i++) box(sw, 0.05, run + 0.03, M.plank, sx, rise * (i + 1) - 0.025, gz1 + steps * run - i * run - run / 2, grp);
   const sl = Math.hypot(steps * run, gy + gt);
-  const st = box(0.06, 0.3, sl, M.glulam, sx + sw / 2, (gy + gt) / 2, gz1 + steps * run / 2, interior); st.rotation.x = Math.atan2(gy + gt, steps * run);
-  const hr = box(0.05, 0.05, sl, M.glulam, sx + sw / 2, (gy + gt) / 2 + 0.95, gz1 + steps * run / 2, interior); hr.rotation.x = st.rotation.x;
+  const st = box(0.06, 0.3, sl, M.glulam, sx + sw / 2, (gy + gt) / 2, gz1 + steps * run / 2, grp); st.rotation.x = Math.atan2(gy + gt, steps * run);
+  const hr = box(0.05, 0.05, sl, M.glulam, sx + sw / 2, (gy + gt) / 2 + 0.95, gz1 + steps * run / 2, grp); hr.rotation.x = st.rotation.x;
   // Galerie = offenes Büro mit Fensterband. WC als kleiner Kubus vorne am Geländer, rechts vom Treppenaustritt.
   const oy = ry, oh = 2.25;
-  box(w - 0.02, 0.02, gd - 0.02, M.plank, xc, oy + 0.01, z0 + gd / 2, interior); // Bodenbelag
+  box(w - 0.02, 0.02, gd - 0.02, M.plank, xc, oy + 0.01, z0 + gd / 2, grp); // Bodenbelag
   // WC-Kubus ganz rechts in der Ecke am Geländer (gegenüber der Stiege), Tür zur Raummitte
   const wx1 = x1, wx0 = x1 - 1.5, wz1 = gz1 - 0.2, wz0 = wz1 - 2.6, wxc = (wx0 + wx1) / 2, wzc = (wz0 + wz1) / 2;
-  box(wx1 - wx0, oh, 0.1, M.white, wxc, oy + oh / 2, wz0, interior); box(wx1 - wx0, oh, 0.1, M.white, wxc, oy + oh / 2, wz1, interior);
+  box(wx1 - wx0, oh, 0.1, M.white, wxc, oy + oh / 2, wz0, grp); box(wx1 - wx0, oh, 0.1, M.white, wxc, oy + oh / 2, wz1, grp);
   const dw = 0.8, dz0 = wzc - dw / 2;
-  box(0.1, oh, dz0 - wz0, M.white, wx0, oy + oh / 2, (wz0 + dz0) / 2, interior); box(0.1, oh, wz1 - (dz0 + dw), M.white, wx0, oy + oh / 2, (dz0 + dw + wz1) / 2, interior);
-  box(0.1, oh - 2.05, dw, M.white, wx0, oy + 2.05 + (oh - 2.05) / 2, dz0 + dw / 2, interior);
-  box(0.04, 2.05, dw, M.frame, wx0 - 0.03, oy + 1.025, dz0 + dw / 2, interior);
-  box(0.012, 0.03, 0.14, M.inox, wx0 - 0.065, oy + 1.02, dz0 + 0.12, interior);
-  box(0.01, 0.14, 0.14, M.inox, wx0 - 0.055, oy + 1.6, dz0 + dw / 2, interior);
-  box(wx1 - wx0 + 0.1, 0.06, wz1 - wz0 + 0.1, M.white, wxc, oy + oh + 0.03, wzc, interior); // Deckel
+  box(0.1, oh, dz0 - wz0, M.white, wx0, oy + oh / 2, (wz0 + dz0) / 2, grp); box(0.1, oh, wz1 - (dz0 + dw), M.white, wx0, oy + oh / 2, (dz0 + dw + wz1) / 2, grp);
+  box(0.1, oh - 2.05, dw, M.white, wx0, oy + 2.05 + (oh - 2.05) / 2, dz0 + dw / 2, grp);
+  box(0.04, 2.05, dw, M.frame, wx0 - 0.03, oy + 1.025, dz0 + dw / 2, grp);
+  box(0.012, 0.03, 0.14, M.inox, wx0 - 0.065, oy + 1.02, dz0 + 0.12, grp);
+  box(0.01, 0.14, 0.14, M.inox, wx0 - 0.055, oy + 1.6, dz0 + dw / 2, grp);
+  box(wx1 - wx0 + 0.1, 0.06, wz1 - wz0 + 0.1, M.white, wxc, oy + oh + 0.03, wzc, grp); // Deckel
   // Kochecke an der Rückseite des WC-Kubus (Richtung Schreibtisch)
   const kz = wz0 - 0.05 - 0.31;
-  box(1.4, 0.9, 0.62, M.white, wxc, oy + 0.45, kz, interior); box(1.42, 0.04, 0.64, M.black, wxc, oy + 0.92, kz, interior);
-  box(1.4, 0.55, 0.36, M.white, wxc, oy + 1.85, wz0 - 0.05 - 0.18, interior);
-  box(0.26, 0.34, 0.3, M.black, wxc - 0.4, oy + 1.11, kz - 0.02, interior); // Kaffeemaschine
-  box(0.4, 0.02, 0.32, M.steel, wxc + 0.3, oy + 0.945, kz, interior); // Spüle
+  box(1.4, 0.9, 0.62, M.white, wxc, oy + 0.45, kz, grp); box(1.42, 0.04, 0.64, M.black, wxc, oy + 0.92, kz, grp);
+  box(1.4, 0.55, 0.36, M.white, wxc, oy + 1.85, wz0 - 0.05 - 0.18, grp);
+  box(0.26, 0.34, 0.3, M.black, wxc - 0.4, oy + 1.11, kz - 0.02, grp); // Kaffeemaschine
+  box(0.4, 0.02, 0.32, M.steel, wxc + 0.3, oy + 0.945, kz, grp); // Spüle
   // Möbel: richtiges Büro – zwei Arbeitsplätze, Aktenschränke, Sideboard mit Drucker, Whiteboard, Besprechungstisch
-  const winC = heroX1 - 3.75, dz = z0 + 0.55, dx = winC;
-  if (FILM2) buildFilm2(x0, x1, z0, z1, xc, gz1, oy, ceil, w); else {
+  const winC = hx1 - 3.75, dz = z0 + 0.55, dx = winC;
+  if (FILM2 && isHero) buildFilm2(x0, x1, z0, z1, xc, gz1, oy, ceil, w); else {
   const mScr = new THREE.MeshStandardMaterial({ color: 0x0b1220, emissive: 0x9ab8e0, emissiveIntensity: 0.55, roughness: 0.2 });
   const mGrey = new THREE.MeshStandardMaterial({ color: 0x8c9096, roughness: 0.45, metalness: 0.2 });
   const mCab = new THREE.MeshStandardMaterial({ color: 0xf3f2ef, roughness: 0.55 });
@@ -505,59 +510,60 @@ function buildInterior() {
     b(0.5, 0.07, 0.48, mFab, 0, 0.48, 0); const bk = b(0.46, 0.58, 0.06, mFab, 0, 0.86, 0.25); bk.rotation.x = -0.12;
     b(0.04, 0.32, 0.04, M.steel, 0, 0.3, 0); for (let i = 0; i < 5; i++) { const l = b(0.3, 0.03, 0.04, M.black, Math.cos(i * 1.2566) * 0.15, 0.06, Math.sin(i * 1.2566) * 0.15); l.rotation.y = -i * 1.2566; }
     for (const sx of [-0.27, 0.27]) { b(0.04, 0.2, 0.04, M.black, sx, 0.6, 0.02); b(0.06, 0.03, 0.26, M.black, sx, 0.71, 0.02); }
-    g.position.set(cx, oy, cz); g.rotation.y = ry; interior.add(g); };
+    g.position.set(cx, oy, cz); g.rotation.y = ry; grp.add(g); };
   const desk = (cx, w2) => {
-    box(w2, 0.03, 0.8, M.plank, cx, oy + 0.74, dz, interior);
-    for (const sx of [-1, 1]) box(0.05, 0.72, 0.7, M.black, cx + sx * (w2 / 2 - 0.05), oy + 0.36, dz, interior);
-    box(w2 - 0.1, 0.3, 0.02, M.black, cx, oy + 0.55, dz - 0.36, interior); // Sichtblende
-    for (const mx of [-0.33, 0.33]) { box(0.55, 0.33, 0.025, mScr, cx + mx, oy + 1.06, dz - 0.18, interior); box(0.57, 0.35, 0.02, M.black, cx + mx, oy + 1.06, dz - 0.195, interior); box(0.05, 0.16, 0.05, M.black, cx + mx, oy + 0.84, dz - 0.21, interior); box(0.2, 0.01, 0.16, M.black, cx + mx, oy + 0.76, dz - 0.2, interior); }
-    box(0.44, 0.015, 0.14, M.steel, cx, oy + 0.763, dz + 0.12, interior); box(0.06, 0.02, 0.1, M.black, cx + 0.34, oy + 0.765, dz + 0.13, interior);
-    box(0.15, 0.1, 0.1, M.black, cx - 0.62, oy + 0.8, dz - 0.05, interior); // Telefon
-    box(0.3, 0.05, 0.22, M.white, cx + 0.62, oy + 0.78, dz - 0.02, interior); // Ablage
+    box(w2, 0.03, 0.8, M.plank, cx, oy + 0.74, dz, grp);
+    for (const sx of [-1, 1]) box(0.05, 0.72, 0.7, M.black, cx + sx * (w2 / 2 - 0.05), oy + 0.36, dz, grp);
+    box(w2 - 0.1, 0.3, 0.02, M.black, cx, oy + 0.55, dz - 0.36, grp); // Sichtblende
+    for (const mx of [-0.33, 0.33]) { box(0.55, 0.33, 0.025, mScr, cx + mx, oy + 1.06, dz - 0.18, grp); box(0.57, 0.35, 0.02, M.black, cx + mx, oy + 1.06, dz - 0.195, grp); box(0.05, 0.16, 0.05, M.black, cx + mx, oy + 0.84, dz - 0.21, grp); box(0.2, 0.01, 0.16, M.black, cx + mx, oy + 0.76, dz - 0.2, grp); }
+    box(0.44, 0.015, 0.14, M.steel, cx, oy + 0.763, dz + 0.12, grp); box(0.06, 0.02, 0.1, M.black, cx + 0.34, oy + 0.765, dz + 0.13, grp);
+    box(0.15, 0.1, 0.1, M.black, cx - 0.62, oy + 0.8, dz - 0.05, grp); // Telefon
+    box(0.3, 0.05, 0.22, M.white, cx + 0.62, oy + 0.78, dz - 0.02, grp); // Ablage
     chair(cx, dz + 0.7, Math.PI);
-    box(0.4, 0.6, 0.55, mCab, cx - w2 / 2 + 0.3, oy + 0.3, dz + 0.0, interior); // Rollcontainer
+    box(0.4, 0.6, 0.55, mCab, cx - w2 / 2 + 0.3, oy + 0.3, dz + 0.0, grp); // Rollcontainer
   };
   desk(dx + 0.15, 1.6); desk(dx - 1.75, 1.6);
   // Aktenschränke an der Stiegen-Wand (x0) mit Ordnern
   const cz0 = z0 + 0.15;
   for (let i = 0; i < 3; i++) {
     const cz = cz0 + 0.42 + i * 0.84;
-    box(0.45, 2.0, 0.82, mCab, x0 + 0.24, oy + 1.0, cz, interior);
-    box(0.012, 0.14, 0.02, M.black, x0 + 0.475, oy + 1.05, cz + (i % 2 ? -0.3 : 0.3), interior);
-    box(0.005, 1.96, 0.004, M.black, x0 + 0.47, oy + 1.0, cz, interior); // Türfuge
-    if (i === 2) for (let k = 0; k < 7; k++) box(0.3, 0.32, 0.07, [M.black, mGrey, M.black, M.wood, M.black, mGrey, M.black][k], x0 + 0.24, oy + 2.18, cz - 0.3 + k * 0.09, interior); // Ordner oben
+    box(0.45, 2.0, 0.82, mCab, x0 + 0.24, oy + 1.0, cz, grp);
+    box(0.012, 0.14, 0.02, M.black, x0 + 0.475, oy + 1.05, cz + (i % 2 ? -0.3 : 0.3), grp);
+    box(0.005, 1.96, 0.004, M.black, x0 + 0.47, oy + 1.0, cz, grp); // Türfuge
+    if (i === 2) for (let k = 0; k < 7; k++) box(0.3, 0.32, 0.07, [M.black, mGrey, M.black, M.wood, M.black, mGrey, M.black][k], x0 + 0.24, oy + 2.18, cz - 0.3 + k * 0.09, grp); // Ordner oben
   }
   // Sideboard mit Drucker + Papier, Whiteboard darüber
   const sbz = z0 + 3.35;
-  box(0.45, 0.75, 1.3, mCab, x0 + 0.24, oy + 0.375, sbz, interior); box(0.47, 0.03, 1.32, M.plank, x0 + 0.24, oy + 0.765, sbz, interior);
-  box(0.42, 0.28, 0.46, mGrey, x0 + 0.26, oy + 0.92, sbz - 0.3, interior); box(0.43, 0.04, 0.3, M.black, x0 + 0.26, oy + 1.075, sbz - 0.3, interior); // Drucker
-  box(0.3, 0.012, 0.22, M.white, x0 + 0.33, oy + 1.0, sbz - 0.3, interior); // Ausgabe-Papier
-  box(0.3, 0.08, 0.21, M.white, x0 + 0.26, oy + 0.82, sbz + 0.25, interior); // Papierstapel
-  box(0.02, 0.95, 1.5, mWb, x0 + 0.02, oy + 1.6, sbz, interior); box(0.025, 1.0, 0.03, mGrey, x0 + 0.02, oy + 1.6, sbz - 0.77, interior); box(0.025, 1.0, 0.03, mGrey, x0 + 0.02, oy + 1.6, sbz + 0.77, interior);
-  box(0.025, 0.03, 1.55, mGrey, x0 + 0.02, oy + 2.1, sbz, interior); box(0.025, 0.03, 1.55, mGrey, x0 + 0.02, oy + 1.1, sbz, interior);
-  for (let k = 0; k < 4; k++) box(0.005, 0.02, 0.5 - k * 0.08, M.black, x0 + 0.035, oy + 1.9 - k * 0.12, sbz - 0.3, interior); // Notizen
+  box(0.45, 0.75, 1.3, mCab, x0 + 0.24, oy + 0.375, sbz, grp); box(0.47, 0.03, 1.32, M.plank, x0 + 0.24, oy + 0.765, sbz, grp);
+  box(0.42, 0.28, 0.46, mGrey, x0 + 0.26, oy + 0.92, sbz - 0.3, grp); box(0.43, 0.04, 0.3, M.black, x0 + 0.26, oy + 1.075, sbz - 0.3, grp); // Drucker
+  box(0.3, 0.012, 0.22, M.white, x0 + 0.33, oy + 1.0, sbz - 0.3, grp); // Ausgabe-Papier
+  box(0.3, 0.08, 0.21, M.white, x0 + 0.26, oy + 0.82, sbz + 0.25, grp); // Papierstapel
+  box(0.02, 0.95, 1.5, mWb, x0 + 0.02, oy + 1.6, sbz, grp); box(0.025, 1.0, 0.03, mGrey, x0 + 0.02, oy + 1.6, sbz - 0.77, grp); box(0.025, 1.0, 0.03, mGrey, x0 + 0.02, oy + 1.6, sbz + 0.77, grp);
+  box(0.025, 0.03, 1.55, mGrey, x0 + 0.02, oy + 2.1, sbz, grp); box(0.025, 0.03, 1.55, mGrey, x0 + 0.02, oy + 1.1, sbz, grp);
+  for (let k = 0; k < 4; k++) box(0.005, 0.02, 0.5 - k * 0.08, M.black, x0 + 0.035, oy + 1.9 - k * 0.12, sbz - 0.3, grp); // Notizen
   // Besprechungstisch rund mit 3 Stühlen
   const tx = xc - 0.2, tz = z0 + 4.6;
-  const top = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.03, 40), M.plank); top.position.set(tx, oy + 0.74, tz); top.castShadow = true; interior.add(top);
-  const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.72, 12), M.black); leg.position.set(tx, oy + 0.37, tz); interior.add(leg);
-  const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.02, 30), M.black); foot.position.set(tx, oy + 0.01, tz); interior.add(foot);
+  const top = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.03, 40), M.plank); top.position.set(tx, oy + 0.74, tz); top.castShadow = true; grp.add(top);
+  const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.72, 12), M.black); leg.position.set(tx, oy + 0.37, tz); grp.add(leg);
+  const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.02, 30), M.black); foot.position.set(tx, oy + 0.01, tz); grp.add(foot);
   chair(tx - 0.65, tz, -Math.PI / 2); chair(tx + 0.65, tz, Math.PI / 2); chair(tx, tz + 0.65, 0);
-  const lap = box(0.32, 0.015, 0.22, M.steel, tx - 0.15, oy + 0.765, tz + 0.1, interior); lap.rotation.y = 0.4;
-  const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.035, 0.09, 16), M.white); cup.position.set(tx + 0.2, oy + 0.8, tz - 0.12); interior.add(cup);
+  const lap = box(0.32, 0.015, 0.22, M.steel, tx - 0.15, oy + 0.765, tz + 0.1, grp); lap.rotation.y = 0.4;
+  const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.035, 0.09, 16), M.white); cup.position.set(tx + 0.2, oy + 0.8, tz - 0.12); grp.add(cup);
   // Pendelleuchten über den Arbeitsplätzen
-  for (const px of [dx + 0.15, dx - 1.75]) { box(0.01, 1.7, 0.01, M.black, px, oy + 3.0, dz + 0.1, interior); box(1.2, 0.05, 0.12, M.black, px, oy + 2.13, dz + 0.1, interior); box(1.15, 0.01, 0.1, M.ledOn, px, oy + 2.1, dz + 0.1, interior, false); }
+  for (const px of [dx + 0.15, dx - 1.75]) { box(0.01, 1.7, 0.01, M.black, px, oy + 3.0, dz + 0.1, grp); box(1.2, 0.05, 0.12, M.black, px, oy + 2.13, dz + 0.1, grp); box(1.15, 0.01, 0.1, M.ledOn, px, oy + 2.1, dz + 0.1, grp, false); }
   // Wanduhr
-  const clk = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.03, 32), M.white); clk.rotation.z = Math.PI / 2; clk.position.set(x0 + 0.02, oy + 2.05, z0 + 2.9 + 0.0); interior.add(clk);
-  const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.14, 0.42, 20), M.white); pot.position.set(x1 - 0.4, oy + 0.21, z0 + 0.45); interior.add(pot);
-  const pl = new THREE.Mesh(new THREE.IcosahedronGeometry(0.42, 2), M.leaf); pl.position.set(x1 - 0.4, oy + 0.85, z0 + 0.45); pl.scale.set(1, 1.3, 1); interior.add(pl);
+  const clk = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.03, 32), M.white); clk.rotation.z = Math.PI / 2; clk.position.set(x0 + 0.02, oy + 2.05, z0 + 2.9 + 0.0); grp.add(clk);
+  const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.14, 0.42, 20), M.white); pot.position.set(x1 - 0.4, oy + 0.21, z0 + 0.45); grp.add(pot);
+  const pl = new THREE.Mesh(new THREE.IcosahedronGeometry(0.42, 2), M.leaf); pl.position.set(x1 - 0.4, oy + 0.85, z0 + 0.45); pl.scale.set(1, 1.3, 1); grp.add(pl);
   }
   const ox0 = x0, ox1 = x1, oz1 = z0 + 4.0;
   // LED-Lichtbänder
-  for (let z = z0 + 1.6; z < z1; z += 2.1) { const mt = FILM2 ? M.ledOn.clone() : M.ledOn; if (FILM2) ledRows.push({ m: mt, z: z + 1.05 }); box(w * 0.7, 0.04, 0.12, mt, xc, ceil - 0.45, z + 1.05, interior, false); }
+  for (let z = z0 + 1.6; z < z1; z += 2.1) { const mt = FILM2 && isHero ? M.ledOn.clone() : M.ledOn; if (FILM2 && isHero) ledRows.push({ m: mt, z: z + 1.05 }); box(w * 0.7, 0.04, 0.12, mt, xc, ceil - 0.45, z + 1.05, grp, false); }
   // Innenlicht
-  const hallL = new THREE.PointLight(0xfff1dd, 0, 22, 1.5); hallL.position.set(xc, 5.6, -5.5); interior.add(hallL); intLights.push({ l: hallL, i: 60 });
-  const offL = new THREE.PointLight(0xffd9a8, 0, 7, 1.6); offL.position.set((ox0 + ox1) / 2, oy + 2.6, z0 + 2.2); interior.add(offL); intLights.push({ l: offL, i: 14 });
-  const galL = new THREE.PointLight(0xfff1dd, 0, 12, 1.6); galL.position.set(xc, 5.8, z0 + 3); interior.add(galL); intLights.push({ l: galL, i: 22 });
+  const hallL = new THREE.PointLight(0xfff1dd, 0, 22, 1.5); hallL.position.set(xc, 5.6, -5.5); grp.add(hallL); intLights.push({ l: hallL, i: 60 });
+  const offL = new THREE.PointLight(0xffd9a8, 0, 7, 1.6); offL.position.set((ox0 + ox1) / 2, oy + 2.6, z0 + 2.2); grp.add(offL); intLights.push({ l: offL, i: 14 });
+  const galL = new THREE.PointLight(0xfff1dd, 0, 12, 1.6); galL.position.set(xc, 5.8, z0 + 3); grp.add(galL); intLights.push({ l: galL, i: 22 });
+  if (!isHero) return { hx0, hx1, x0, x1, z0, z1, xc, gz1, oy, ceil, dx, dz };
   B1.office = { desk: new THREE.Vector3(dx, oy + 0.9, dz), ox0, ox1, oz1, oy };
   B1.int = { x0, x1, z0, z1, xc, gz1, gy: ry };
 }
@@ -773,11 +779,11 @@ function film2Hand() {
   hand.visible = false;
 }
 // ------------------------------------------------ Transporter (Front im Ursprung, fährt in -z)
-function film2Van() {
+function film2Van(BR = BRANCHE, main = true) {
   const mat = (c, r = 0.5, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
   const white = mat(0xeef0f2, 0.32, 0.15), dark = mat(0x1b1d21, 0.6), glass = mat(0x0c1118, 0.08, 0.3), orange = mat(0xe0661b, 0.45), tyre = mat(0x111111, 0.85), rim = mat(0x9aa1a8, 0.35, 0.7);
   const head = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff4e0, emissiveIntensity: 4 }), tail = new THREE.MeshStandardMaterial({ color: 0x400000, emissive: 0xff2010, emissiveIntensity: 2.5 });
-  const v = new THREE.Group(); scene.add(v); F2.van = v; v.visible = false;
+  const v = new THREE.Group(); scene.add(v); if (main) F2.van = v; v.visible = false;
   const b = (w, h, d, m, x, y, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; v.add(o); return o; };
   b(2.0, 2.05, 4.35, white, 0, 0.38 + 1.025, 1.05 + 2.175);    // Kofferaufbau
   b(1.98, 0.92, 1.1, white, 0, 0.38 + 0.46, 0.55);             // Motorhaube
@@ -791,7 +797,7 @@ function film2Van() {
     const w = new THREE.Mesh(new THREE.CylinderGeometry(0.37, 0.37, 0.26, 28), tyre); w.rotation.z = Math.PI / 2; w.position.set(sx * 0.9, 0.37, z); w.castShadow = true; v.add(w);
     const r = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.21, 0.27, 20), rim); r.rotation.z = Math.PI / 2; r.position.copy(w.position); v.add(r);
   }
-  if (BRANCHE === 'elektro') { // Dachträger mit Leiter, Blitz-Aufkleber
+  if (BR === 'elektro') { // Dachträger mit Leiter, Blitz-Aufkleber
     for (const z of [1.6, 3.2, 4.8]) b(1.9, 0.05, 0.06, dark, 0, 2.47, z);
     for (const sx of [-0.28, 0.28]) b(0.05, 0.06, 4.2, mat(0xb9bec4, 0.35, 0.8), sx, 2.55, 3.15);
     for (let i = 0; i < 12; i++) b(0.56, 0.03, 0.035, mat(0xb9bec4, 0.35, 0.8), 0, 2.55, 1.2 + i * 0.36);
@@ -801,15 +807,24 @@ function film2Van() {
     const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; const dm = new THREE.MeshStandardMaterial({ map: tx, transparent: true, roughness: 0.5 });
     for (const sx of [-1, 1]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.2), dm); p.position.set(sx * 1.004, 1.75, 3.2); p.rotation.y = sx * Math.PI / 2; if (sx < 0) p.scale.x = 1; v.add(p); }
   }
-  if (BRANCHE === 'versand') {
+  if (BR === 'versand') {
     const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 512; const g = cv.getContext('2d');
     g.fillStyle = '#c2602a'; g.fillRect(60, 120, 260, 220); g.fillStyle = '#e8a46a'; g.fillRect(60, 120, 260, 50); g.fillStyle = '#7a3a16'; g.fillRect(175, 120, 30, 220);
     g.fillStyle = '#1b1d21'; g.font = '800 120px Inter, sans-serif'; g.fillText('VERSAND', 360, 250); g.font = '600 64px Inter, sans-serif'; g.fillText('schnell & sicher', 366, 335);
     const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; const dm = new THREE.MeshStandardMaterial({ map: tx, transparent: true, roughness: 0.5 });
     for (const sx of [-1, 1]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.2), dm); p.position.set(sx * 1.004, 1.75, 3.2); p.rotation.y = sx * Math.PI / 2; v.add(p); }
   }
+  if (BR === 'paket') { // neutraler Paketdienst (kein echtes Logo)
+    const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 512; const g = cv.getContext('2d');
+    g.fillStyle = '#2f6f8f'; g.fillRect(0, 380, 1024, 60); g.fillStyle = '#c2602a'; g.fillRect(70, 130, 200, 170); g.fillStyle = '#e8a46a'; g.fillRect(70, 130, 200, 40); g.fillStyle = '#7a3a16'; g.fillRect(158, 130, 24, 170);
+    g.fillStyle = '#1b2a36'; g.font = '800 112px Inter, sans-serif'; g.fillText('PAKETDIENST', 300, 250); g.font = '600 56px Inter, sans-serif'; g.fillText('Zustellung · Abholung', 306, 330);
+    const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; const dm = new THREE.MeshStandardMaterial({ map: tx, transparent: true, roughness: 0.5 });
+    for (const sx of [-1, 1]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.3), dm); p.position.set(sx * 1.004, 1.7, 3.2); p.rotation.y = sx * Math.PI / 2; v.add(p); }
+  }
+  if (!main) return v;
   F2.vanSpots = [];
   for (const sx of [-1, 1]) { const sp = new THREE.SpotLight(0xfff1dc, 0, 30, 0.5, 0.6, 1.4); sp.position.set(sx * 0.74, 1.04, -0.1); const tg = new THREE.Object3D(); tg.position.set(sx * 0.9, 0.2, -10); v.add(tg); sp.target = tg; v.add(sp); F2.vanSpots.push(sp); }
+  return v;
 }
 // Schalter, Hand, Transporter nach Video-Zeit v
 function film2Extras(v) {
@@ -1061,6 +1076,8 @@ const grade = new ShaderPass({
 
 // ---------------------------------------------------------------- Aufbau
 buildB1(); buildInterior(); buildSite(); setupLampLights(); if (FILM2) film2LitWindows(); // Bauteil 2 vorerst nicht gebaut
+const HM = HOME ? await import('./home.js') : null;
+if (HM) HM.build({ THREE, scene, M, box, B1, UW, HERO, buildInterior, film2Van, intLights, F2, heroX0, params });
 let snow = null;
 if (WINTER) {
   for (const [m, c] of [[M.grass, 0xf3f6f9], [M.leaf, 0xe3eaef], [M.fields, 0xeef2f6]]) { m.map = null; m.color.set(c); m.needsUpdate = true; }
@@ -1155,9 +1172,10 @@ window.renderAt = function (t) {
     if (s.van) { const vk = (s.vanEase || (x => x))(Math.min(1, Math.max(0, k))); F2.van.visible = true; F2.van.position.set(heroX0 + 4.3, 0.04, s.van[0] + (s.van[1] - s.van[0]) * vk); F2.van.rotation.y = s.vanRy || 0; F2.vanSpots.forEach(sp => sp.intensity = s.vanLights ? 60 : 0); }
     else F2.van.visible = false;
     renderer.clippingPlanes = s.clip ? [new THREE.Plane(new THREE.Vector3(0, -1, 0), s.clip)] : [];
-    if (s.floorx) { const o = s.floorx[0] + (s.floorx[1] - s.floorx[0]) * Math.min(1, Math.max(0, (k - 0.15) / 0.55)); heatPipes.visible = true; M.hallFloor.transparent = true; M.hallFloor.opacity = o; M.hallFloor.depthWrite = o > 0.95; heatPipes.userData.mat.emissiveIntensity = 1.2 + 1.6 * (1 - o); }
-    else { heatPipes.visible = false; M.hallFloor.transparent = false; M.hallFloor.opacity = 1; M.hallFloor.depthWrite = true; }
+    if (s.floorx) { const o = s.floorx[0] + (s.floorx[1] - s.floorx[0]) * Math.min(1, Math.max(0, (k - 0.15) / 0.55)); heatPipes.visible = true; if (!M.hallFloor.transparent) M.hallFloor.needsUpdate = true; M.hallFloor.transparent = true; M.hallFloor.opacity = o; M.hallFloor.depthWrite = o > 0.95; heatPipes.userData.mat.emissiveIntensity = 1.2 + 1.6 * (1 - o); }
+    else { heatPipes.visible = false; if (M.hallFloor.transparent) M.hallFloor.needsUpdate = true; M.hallFloor.transparent = false; M.hallFloor.opacity = 1; M.hallFloor.depthWrite = true; }
     if (snow) { snow.visible = s.snow !== false; snowAt(t); }
+    if (HM) HM.update(t, s, lt, k);
   }
   else if (FILM2) { const a = animTime2(t); applyAnims(a, t); film2Light(a); film2Extras(t); }
   grade.uniforms.time.value = t * 13.7;
