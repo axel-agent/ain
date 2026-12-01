@@ -915,7 +915,7 @@ function buildSite() {
   hedge(-21, 33, -3.2, 1.6, true);
   hedge(-21, -5, 53.6, 1.4, true); hedge(14, 33, 53.6, 1.4, true);
   [[-2, -16], [-2, -6], [-2, 4], [-2, 14], [-2, 24], [-2, 31]].forEach(([x, z]) => tree(x, z, rr(5, 6.5), rr(1.6, 2.1), true));
-  [[51.6, -12], [51.6, -5], [51.6, 18], [51.6, 22]].forEach(([x, z]) => tree(x, z, rr(5, 6), rr(1.5, 1.9), true));
+  (params.get('signfree') ? [] : [[51.6, -12]]).concat([[51.6, -5], [51.6, 18], [51.6, 22]]).forEach(([x, z]) => tree(x, z, rr(5, 6), rr(1.5, 1.9), true));
   // Fläche von Bauteil 2 (noch nicht gebaut): gepflegte Wiese mit Baumgruppe
   plane(50, 22, M.grass, 24.5, 19.5, 0.05, 0.5);
   [[8, 16], [14, 22], [22, 17], [31, 23], [40, 18], [45, 25]].forEach(([x, z]) => tree(x, z, rr(5.5, 7), rr(1.8, 2.3), true));
@@ -924,7 +924,7 @@ function buildSite() {
   // Wärmepumpen-Außengeräte (lt. Lageplan zwischen den Bauteilen)
   box(1.1, 1.3, 0.5, M.white, 47.2, 0.65, 0.6); // Wärmepumpe am Gebäudeende
   // Firmenschild an der Ost-Stirnseite B1
-  logoSign(B1.E2, 12.2, 4.4, 4.6);
+  logoSign(B1.E2, 12.2, 4.4, 4.6); window.SIGNP = [B1.sign.toArray(), B1.signN.toArray()];
   // Nachbar-Gewerbehallen
   seed = 77;
   const neigh = [[-46, -10, 30, 22, 8, M.hall], [-48, 30, 34, 26, 9, M.hall], [-12, 72, 44, 20, 8, M.hallDark], [42, 78, 30, 18, 7, M.hall], [96, -4, 26, 40, 9, M.hallDark], [104, 52, 34, 24, 8, M.hall], [-96, 40, 40, 30, 10, M.hall]];
@@ -968,6 +968,24 @@ function logoSign(F, u, v, w) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, w * 1158 / 2160), new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.5 }));
   m.position.copy(F.point(u, v, 0.055)); m.quaternion.copy(F.quat); scene.add(m);
   B1.sign = F.point(u, v, 0);
+  // überschreibbares Text-Schild für Tagesfolgen ({signFn: lt => ({t, sub, cur, a})})
+  const cv2 = document.createElement('canvas'); cv2.width = 2160; cv2.height = 1158; const t2 = new THREE.CanvasTexture(cv2); t2.colorSpace = THREE.SRGBColorSpace; t2.anisotropy = MAXANISO;
+  const m2 = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.26, (w * 1158 / 2160) + 0.2), new THREE.MeshStandardMaterial({ map: t2, emissiveMap: t2, emissive: 0xffffff, emissiveIntensity: 0.55, roughness: 0.5 }));
+  m2.position.copy(F.point(u, v, 0.058)); m2.quaternion.copy(F.quat); m2.visible = false; scene.add(m2);
+  B1.signOv = { cv: cv2, tex: t2, mesh: m2, last: '' };
+}
+function drawSignOv(o) {
+  const S = B1.signOv; if (!o) { S.mesh.visible = false; return; }
+  S.mesh.visible = true; const key = JSON.stringify(o); if (key === S.last) return; S.last = key;
+  const g = S.cv.getContext('2d'); g.fillStyle = '#ffffff'; g.fillRect(0, 0, 2160, 1158);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  let fs = o.size || 300; g.font = `900 ${fs}px Inter, sans-serif`;
+  while (g.measureText(o.t || 'X').width > 1900 && fs > 80) { fs -= 10; g.font = `900 ${fs}px Inter, sans-serif`; }
+  const yo = o.dy || 0, y = (o.sub ? 480 : 560) + yo;
+  g.save(); g.globalAlpha = o.a ?? 1; g.fillStyle = o.col || '#0a0f1c'; g.fillText(o.t || '', 1080, y);
+  if (o.cur) { const wd = g.measureText(o.t || '').width; g.fillStyle = '#F0801E'; g.fillRect(1080 + wd / 2 + 24, y - fs * 0.42, fs * 0.09, fs * 0.84); }
+  if (o.sub) { g.fillStyle = '#F0801E'; g.fillRect(780, 700, 600, 22); g.fillStyle = '#0f182a'; g.font = '600 170px Inter, sans-serif'; g.fillText(o.sub, 1080, 880, 2000); }
+  g.restore(); S.tex.needsUpdate = true;
 }
 
 // ---------------------------------------------------------------- Licht, Himmel
@@ -1131,6 +1149,7 @@ window.renderAt = function (t) {
   heroTor.set(doorOpen);
   heroKeypadLED.material.emissive.set(s.ledGreenAt !== undefined && lt > s.ledGreenAt ? 0x22ff55 : (s.doorOpen ? 0x22ff55 : 0xff2a1a));
   interior.visible = s.interior !== false;
+  drawSignOv(s.signFn ? s.signFn(lt, k) : null);
   if (FILM2 && DMOD) { applyAnims(999, 999); film2Light(999); film2Extras(0.5);
     // Tagesfolgen: Transporter je Einstellung ({van: [zStart, zEnde], vanRy, vanEase}), Dach aufgeschnitten ({clip: Höhe})
     if (s.van) { const vk = (s.vanEase || (x => x))(Math.min(1, Math.max(0, k))); F2.van.visible = true; F2.van.position.set(heroX0 + 4.3, 0.04, s.van[0] + (s.van[1] - s.van[0]) * vk); F2.van.rotation.y = s.vanRy || 0; F2.vanSpots.forEach(sp => sp.intensity = s.vanLights ? 60 : 0); }

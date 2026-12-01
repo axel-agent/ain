@@ -119,3 +119,15 @@ b07|Und los geht's!
 b08|Sieben Hallen mit Büro – in Klagenfurt-Ebenthal.
 b09|Je rund hundertfünfzig Quadratmeter. Bezugsfertig voraussichtlich im ersten Halbjahr 2027.
 b10|Dein Montag? Startet hier.
+c01|Hier fehlt noch was.
+c02|Genau. Dein Name.
+c03|Elektriker? Onlineshop? Installateur?
+c04|Egal, was du machst.
+c05|In Klagenfurt-Ebenthal entstehen sieben neue Hallen mit Büro.
+c06|Dein Tor. Groß genug für den Transporter.
+c07|Deine Halle. Unten Lager, bis zu sieben Meter hoch.
+c08|Rauf auf die Galerie …
+c09|… dein Büro. Mit WC und Fußbodenheizung.
+c10|Fehlt nur noch eins.
+c11|Rund hundertfünfzig Quadratmeter je Einheit. Bezug voraussichtlich im ersten Halbjahr 2027.
+c12|Welcher Name kommt aufs Schild? Vielleicht deiner.
