@@ -61,7 +61,7 @@ def frame(t):
         if t > 31.75: im = ImageEnhance.Brightness(im).enhance(max(0.55, (32.0 - t) / 0.25))
         return im
     if t < 39.1: return over(blur(31.9), 'fx', env(t, 32.0, 39.1, 0.3, 0.25))
-    return over(blur(31.95, 5, 0.42), 'pq', env(t, 39.15, 99, 0.35, 0))
+    return over(blur(31.95, 18, 0.38), 'pq', env(t, 39.15, 99, 0.35, 0))
 
 def frames():
     from multiprocessing import Pool
