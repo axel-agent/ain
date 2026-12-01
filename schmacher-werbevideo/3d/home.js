@@ -2,6 +2,8 @@
 // Einheiten: 4 = Handel/Lager (vorhandene Einrichtung Film 2), 3 = Physiotherapie, 5 = Elektriker, 2 = Büro unten + oben, Lager hinten, Paketdienst.
 let T, S, Mx, C;
 export const H = { fig: {}, van: {}, unit: {} };
+// Vordertür Einheit 2 auf (0..1), nach innen
+export function door2(o) { H.door2.visible = true; H.doorHidden.forEach(m => m.visible = false); H.door2.rotation.y = -Math.PI / 2 * 0.85 * o; }
 const mat = (c, r = 0.6, m = 0) => new T.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
 function bx(g, w, h, d, m, x, y, z, cast = true) { const o = new T.Mesh(new T.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.castShadow = cast; o.receiveShadow = true; g.add(o); return o; }
 function cy(g, rt, rb, h, m, x, y, z, seg = 24) { const o = new T.Mesh(new T.CylinderGeometry(rt, rb, h, seg), m); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; g.add(o); return o; }
@@ -107,6 +109,24 @@ export function build(ctx) {
   // Fahrzeuge
   H.van.el = ctx.film2Van('elektro', false); H.van.paket = ctx.film2Van('paket', false);
   H.van.main = ctx.F2.van;
+  F.kunde = new Fig(S, 0x8c2f39, 0x2b2f36);
+  // Kundenauto (Kombi, dunkelblau-metallic), Front in +z
+  const car = new T.Group(); S.add(car); H.car = car; car.visible = false;
+  const paint = mat(0x24344d, 0.3, 0.6), glass = mat(0x0c1118, 0.08, 0.3), dark = mat(0x16181c, 0.7), tyre = mat(0x111111, 0.85), rim = mat(0xaab0b6, 0.3, 0.8);
+  bx(car, 1.82, 0.62, 4.6, paint, 0, 0.62, 0); const hood = bx(car, 1.78, 0.12, 1.1, paint, 0, 0.96, 1.6); hood.rotation.x = 0.08;
+  bx(car, 1.68, 0.56, 2.5, paint, 0, 1.2, -0.45); bx(car, 1.7, 0.46, 2.3, glass, 0, 1.2, -0.45);
+  const ws = bx(car, 1.62, 0.05, 0.75, glass, 0, 1.2, 1.0); ws.rotation.x = 0.62;
+  bx(car, 1.7, 0.05, 2.1, paint, 0, 1.49, -0.5);
+  for (const sx of [-1, 1]) { bx(car, 0.34, 0.1, 0.04, new T.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff4e0, emissiveIntensity: 2 }), sx * 0.62, 0.82, 2.3); bx(car, 0.3, 0.1, 0.04, new T.MeshStandardMaterial({ color: 0x400000, emissive: 0xff2010, emissiveIntensity: 1.5 }), sx * 0.66, 0.84, -2.3); }
+  bx(car, 1.86, 0.2, 0.12, dark, 0, 0.36, 2.3); bx(car, 1.86, 0.2, 0.12, dark, 0, 0.36, -2.3);
+  for (const sx of [-1, 1]) for (const z of [1.45, -1.45]) { const w = new T.Mesh(new T.CylinderGeometry(0.33, 0.33, 0.24, 26), tyre); w.rotation.z = Math.PI / 2; w.position.set(sx * 0.82, 0.33, z); w.castShadow = true; car.add(w); const r = new T.Mesh(new T.CylinderGeometry(0.2, 0.2, 0.25, 18), rim); r.rotation.z = Math.PI / 2; r.position.copy(w.position); car.add(r); }
+  car.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  // Vordertür Einheit 2 öffnet sich: Original-Türblatt + Glas + Griff ausblenden, eigenes drehbares Türblatt
+  const hidden = []; const near = (o, x, y) => Math.abs(o.position.x - x) < 0.03 && Math.abs(o.position.y - y) < 0.03 && o.position.z > -15.06 && o.position.z < -14.9;
+  S.children.forEach(o => { if (o.isMesh && (near(o, 40.172, 1.09) || near(o, 40.172, 1.475) || near(o, 40.522, 1.25))) hidden.push(o); });
+  H.doorHidden = hidden;
+  const dp = new T.Group(); dp.position.set(39.692, 0, -14.925); S.add(dp); H.door2 = dp; dp.visible = false;
+  bx(dp, 0.96, 2.18, 0.05, Mx.frame, 0.48, 1.09, 0); bx(dp, 0.52, 0.95, 0.056, Mx.glass, 0.48, 1.475, 0); bx(dp, 0.034, 0.9, 0.07, Mx.inox, 0.83, 1.25, -0.06);
   // beleuchtete Fenster aller übrigen Einheiten (Abend-Finale), Stärke je Bild über s.litW(k)
   H.litMat = new T.MeshStandardMaterial({ color: 0xffe0b0, emissive: 0xffc27a, emissiveIntensity: 0, transparent: true, opacity: 0, roughness: 0.1 });
   H.lit = new T.Group(); S.add(H.lit); const UWd = 48.5 / 7, zf = -15 - 0.07;
@@ -229,6 +249,7 @@ export function update(t, s, lt, k) {
   H.van.paket.visible = false;
   for (const n of [2, 3, 5]) C.B1.tors[n].set(0);
   if (H.recv) H.recv.forEach((b, i) => b.visible = i < 3);
+  H.car.visible = false; F.kunde.pose({ hide: true }); H.door2.visible = false; H.doorHidden.forEach(o => o.visible = true);
   const lw = s.litW ? s.litW(k) : 0; H.lit.visible = lw > 0; H.litMat.emissiveIntensity = 0.6 * lw; H.litMat.opacity = 0.65 * lw;
-  if (s.act) s.act(lt, k, H, { Fig, along, sm, cl, lerp, u2, u3, u4, u5 });
+  if (s.act) s.act(lt, k, H, { Fig, along, sm, cl, lerp, u2, u3, u4, u5, door2 });
 }
