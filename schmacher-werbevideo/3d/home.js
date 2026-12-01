@@ -107,6 +107,11 @@ export function build(ctx) {
   // Fahrzeuge
   H.van.el = ctx.film2Van('elektro', false); H.van.paket = ctx.film2Van('paket', false);
   H.van.main = ctx.F2.van;
+  // beleuchtete Fenster aller übrigen Einheiten (Abend-Finale), Stärke je Bild über s.litW(k)
+  H.litMat = new T.MeshStandardMaterial({ color: 0xffe0b0, emissive: 0xffc27a, emissiveIntensity: 0, transparent: true, opacity: 0, roughness: 0.1 });
+  H.lit = new T.Group(); S.add(H.lit); const UWd = 48.5 / 7, zf = -15 - 0.07;
+  const pane = (xa, xb, ya, yb) => { const p = new T.Mesh(new T.PlaneGeometry(xb - xa - 0.13, yb - ya - 0.13), H.litMat); p.position.set((xa + xb) / 2, (ya + yb) / 2, zf); p.rotation.y = Math.PI; H.lit.add(p); };
+  for (let n = 1; n <= 7; n++) { if (n === 4) continue; const u0 = (n - 1) * UWd, wood = 2.75; pane(48.5 - (u0 + 5.75), 48.5 - (u0 + 1.75), 4.15, 5.2); pane(48.5 - (u0 + wood + 3.05), 48.5 - (u0 + wood + 0.55), 0.95, 2.25); }
 }
 
 function physio(g, u) {
@@ -224,5 +229,6 @@ export function update(t, s, lt, k) {
   H.van.paket.visible = false;
   for (const n of [2, 3, 5]) C.B1.tors[n].set(0);
   if (H.recv) H.recv.forEach((b, i) => b.visible = i < 3);
+  const lw = s.litW ? s.litW(k) : 0; H.lit.visible = lw > 0; H.litMat.emissiveIntensity = 0.6 * lw; H.litMat.opacity = 0.65 * lw;
   if (s.act) s.act(lt, k, H, { Fig, along, sm, cl, lerp, u2, u3, u4, u5 });
 }
