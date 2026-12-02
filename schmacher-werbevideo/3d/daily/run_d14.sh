@@ -7,4 +7,4 @@ for b in Schmacher Russinov; do ./prepend_cover.sh ../out/coverV_d14_$b.jpg $D/$
   ffprobe -v error -select_streams v -show_entries stream=pix_fmt -of csv=p=0 $D/${b}_Nachbar_9x16.mp4 | grep -q yuv420p || { echo PIXFMT FEHLER; exit 1; }; done
 mkdir -p $W/tagespakete/2026-12-02 && for f in $D/*; do case $f in *ohneStartbild*) ;; *) cp $f $W/tagespakete/2026-12-02/;; esac; done
 cp $D/Schmacher_Nachbar_9x16.mp4 $W/2026-12-02_Nachbar_9x16.mp4; echo 2026-12-02 > $W/tagespakete/NEUESTES.txt
-echo ALL D13 DONE
+echo ALL D14 DONE
