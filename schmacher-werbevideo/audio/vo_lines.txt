@@ -149,3 +149,13 @@ h16|Strom, Wasser und Heizung mit eigenem Zähler. Parkplätze für jede Einheit
 h17|Direkt an der Stadtgrenze von Klagenfurt – mit Blick auf die Karawanken.
 h18|Gewerbepark Klagenfurt-Ebenthal. Dein Betrieb – deine Halle.
 h19|Und vorne? Parkplatz direkt vor der Tür – Kunden kommen durch den Eingang an der Vorderseite gleich ins Büro.
+n01|Dach ab – schauen wir mal rein!
+n02|Sieben Hallen mit Büro. Und nebenan arbeitet jeder an seinem Ding.
+n03|Der Elektriker lädt die Kabeltrommeln ein.
+n04|Nebenan: Handel. Ausladen direkt durchs Tor.
+n05|Daneben eine Physiotherapie mit Empfang.
+n06|Hier bringt der Paketdienst die Ware bis ans Tor. Lager unten, Büro gleich dahinter.
+n07|Und Kunden kommen vorne rein – direkt ins Büro.
+n08|Gewerbepark Klagenfurt-Ebenthal.
+n09|Halle, Büro und Lager zu vermieten. Rund hundertfünfzig Quadratmeter je Einheit. Bezug voraussichtlich im ersten Halbjahr 2027.
+n10|Und wer wird dein Nachbar?
