@@ -159,3 +159,8 @@ n07|Und Kunden kommen vorne rein – direkt ins Büro.
 n08|Gewerbepark Klagenfurt-Ebenthal.
 n09|Halle, Büro und Lager zu vermieten. Rund hundertfünfzig Quadratmeter je Einheit. Bezug voraussichtlich im ersten Halbjahr 2027.
 n10|Und wer wird dein Nachbar?
+s01|Ton an! So klingt deine neue Halle.
+s02|Und das hier? Hörst du nicht. Fußbodenheizung – einfach überall warm.
+s03|Halle, Lager und Büro – in Klagenfurt-Ebenthal.
+s04|Sieben Hallen mit Büro, je rund hundertfünfzig Quadratmeter. Bezug voraussichtlich im ersten Halbjahr 2027.
+s05|Klingt nach deinem Betrieb?
