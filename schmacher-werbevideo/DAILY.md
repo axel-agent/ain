@@ -82,6 +82,12 @@ Die Fotos dürfen in Videos und Bildern verwendet werden, aber **nur aufbereitet
 - Kennzeichnen, dass es echte Bilder sind, z. B. „Echte Fotos · Baufortschritt“ oder „So weit sind wir schon“. Ergebnis immer selbst prüfen, bevor es verwendet wird.
 - Beispiele: `retusche/out/test02.jpg` (Hebebühne weg), `test04.jpg` (Tore eingesetzt), `test09.jpg` (Halle aufgeräumt).
 
+## Echte Fotos Stand Dez. 2026 – `referenz-fotos/stand-2026-12/` (von Alexander, 4.12.)
+Fassade ist fertig: anthrazit mit Holzdekor-Lisenen, Sektionaltore mit Glasfeldern, Bürofront mit Fensterbändern, Bauzaun-Banner. Gerne in Videos/Bildern einbauen, **nie 1:1**, immer aufgehübscht:
+- `aufgehuebscht/*_blau.jpg` = grauer Himmel durch blauen Himmel ersetzt, Kontrast/Farbe, Boden abgedunkelt, Vignette, 2× hochskaliert (Skript `aufhuebschen.py`). Abend-Variante wirkt unecht – nicht verwenden.
+- Zusätzlich je nach Einsatz: Kabel, Paletten, Bitumenrollen, Absperrklötze mit `retusche/lama.py` entfernen, Schotter wegschneiden, Ken-Burns/Parallaxe statt Standbild.
+- Kennzeichnen als echt („Echte Fotos · Stand Dezember“ / „So weit sind wir schon“). Keine Tormaße, keine Verfügbarkeit ableiten.
+
 ## Anspruch: jedes Video steht für sich
 - **Keine Folgennummern und keine Verweise auf andere Videos** („Folge 2“, „Morgen: …“, „Teil 1“). Jedes Video muss einzeln gepostet werden können, in beliebiger Reihenfolge (Wunsch Bauherr 19.11.).
 - Jedes Video hat ein eigenes Genre und eine eigene Stimmung: Action, Doku, Comedy, Krimi-Spannung, Zeitraffer, Countdown, Quiz, Vorher/Nachher, Kino-Trailer usw.
