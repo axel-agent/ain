@@ -164,3 +164,9 @@ s02|Und das hier? Hörst du nicht. Fußbodenheizung – einfach überall warm.
 s03|Halle, Lager und Büro – in Klagenfurt-Ebenthal.
 s04|Sieben Hallen mit Büro, je rund hundertfünfzig Quadratmeter. Bezug voraussichtlich im ersten Halbjahr 2027.
 s05|Klingt nach deinem Betrieb?
+fl01|Ein Flug. Kein Schnitt. Komm mit!
+fl02|Tor auf – und rein in deine neue Halle.
+fl03|Die Stiege rauf, ins Büro …
+fl04|… und durchs Fenster wieder raus!
+fl05|Gewerbepark Ebenthal – direkt an der Stadtgrenze von Klagenfurt.
+fl07|Bereit zum Abheben?

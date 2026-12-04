@@ -1145,9 +1145,9 @@ window.renderAt = function (t) {
   const { s, lt, k } = shotAt(t);
   applyLook(s.lookFn ? s.lookFn(k) : s.look); // lookFn: Lichtstimmung innerhalb der Einstellung animieren (Zeitraffer)
   const kk = (s.ease || easeIO)(k);
-  camera.position.copy(evalPath(s.pos, kk));
+  camera.position.copy(s.posFn ? new THREE.Vector3(...s.posFn(lt, k)) : evalPath(s.pos, kk)); // posFn/tgtFn: frei definierte Kamerafahrt (z. B. Plansequenz über mehrere Einstellungen)
   let tgt; if (s.yaw) { const y = THREE.MathUtils.degToRad(s.yaw[0] + (s.yaw[1] - s.yaw[0]) * kk), pt = THREE.MathUtils.degToRad(s.pitch[0] + (s.pitch[1] - s.pitch[0]) * kk);
-    tgt = camera.position.clone().add(new THREE.Vector3(Math.sin(y), Math.tan(pt), -Math.cos(y)).multiplyScalar(5)); } else tgt = evalPath(s.target, kk);
+    tgt = camera.position.clone().add(new THREE.Vector3(Math.sin(y), Math.tan(pt), -Math.cos(y)).multiplyScalar(5)); } else tgt = s.tgtFn ? new THREE.Vector3(...s.tgtFn(lt, k)) : evalPath(s.target, kk);
   camera.fov = s.fov ? (Array.isArray(s.fov) ? s.fov[0] + (s.fov[1] - s.fov[0]) * kk : s.fov) : 40;
   camera.aspect = W / H;
   if (PORTRAIT) { // horizontalen Bildwinkel etwas enger als im Querformat, vertikal entsprechend weiter
