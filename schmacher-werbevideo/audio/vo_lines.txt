@@ -170,3 +170,11 @@ fl03|Die Stiege rauf, ins Büro …
 fl04|… und durchs Fenster wieder raus!
 fl05|Gewerbepark Ebenthal – direkt an der Stadtgrenze von Klagenfurt.
 fl07|Bereit zum Abheben?
+nw01|Eilmeldung aus Klagenfurt-Ebenthal!
+nw02|Die Fassade steht! Das sind echte Fotos – Stand Dezember.
+nw03|Sieben Hallen mit Büro. Die Tore sind schon drin. Wir schalten nach drinnen …
+nw04|So wird's fertig ausschauen: unten Halle und Lager – bis zu sieben Meter hoch.
+nw05|Und oben: dein Büro, mit WC und Fensterband.
+nw06|Bezug voraussichtlich im ersten Halbjahr 2027.
+nw07|Und das Wetter: In deiner Halle – immer warm. Dank Fußbodenheizung.
+nw08|Das war Ebenthal aktuell. Jetzt bist du dran!
