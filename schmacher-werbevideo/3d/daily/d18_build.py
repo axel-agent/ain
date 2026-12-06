@@ -137,7 +137,7 @@ def audio(brand):
     from sound import music, ambience, add, whoosh, impact, reverb, mix, beep, T, SR
     sound.CH = [(45, [64, 69, 73, 76]), (40, [64, 68, 71, 76]), (42, [61, 66, 69, 73]), (38, [62, 66, 69, 74])]  # A · E · F#m · D – Pop
     mu = music(L, t_pulse=0.3, t_drop=13.0, t_break=TEND - 3.0, t_logo=TEND, bar=2.0, t_cta=TEND + 1.0)
-    fx = ambience(L, [(0, 0.1, 'interior')])
+    fx = ambience(L, [(0, TEND, 'interior')]) * 0.5
     S2 = lambda s: np.stack([s, s], 1)
     for i, f in enumerate([1319, 1760]): add(fx, S2(beep(f, 0.14)), 0.1 + i * 0.12, 1.0)          # App-Start
     for s0, d in [(4.65, -1), (6.85, -1), (9.05, -1), (12.45, 1)]:
