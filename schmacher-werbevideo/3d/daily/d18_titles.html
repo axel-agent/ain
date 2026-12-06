@@ -1,0 +1,146 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Ein Flug Titel</title>
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:Inter,sans-serif;color:#fff}
+.t{position:absolute;inset:0;display:none}.t.on{display:block}
+.box{position:absolute;left:80px;right:80px}
+.kick{display:inline-block;background:#f2b31b;color:#0f182a;font-weight:900;letter-spacing:.16em;text-transform:uppercase;font-size:30px;padding:14px 28px;border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.big{font-weight:300;font-size:104px;line-height:1.0;letter-spacing:-.025em;text-shadow:0 6px 40px rgba(0,0,0,.6),0 2px 4px rgba(0,0,0,.45);margin-top:26px}
+.big b{font-weight:900}
+.scrimB{position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(rgba(5,10,20,0),rgba(5,10,20,.5) 45%,rgba(5,10,20,.8))}
+.scrimT{position:absolute;left:0;right:0;top:0;height:800px;background:linear-gradient(rgba(5,10,20,.7),rgba(5,10,20,.35) 55%,rgba(5,10,20,0))}
+.item{display:flex;align-items:center;gap:26px;background:rgba(255,255,255,.96);color:#0f182a;border-radius:30px;padding:26px 34px;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.item .ck{width:76px;height:76px;border-radius:50%;background:#2fae4e;color:#fff;font-size:50px;font-weight:900;display:flex;align-items:center;justify-content:center;flex:none}
+.item b{display:block;font-size:48px;font-weight:900;line-height:1.05}.item span{display:block;font-size:30px;font-weight:600;color:#4a5263;margin-top:6px}
+.facts{position:absolute;left:70px;right:70px;top:360px;background:rgba(255,255,255,.97);border-radius:40px;padding:54px 56px 44px;color:#0f182a;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.facts .k{font-weight:900;letter-spacing:.14em;color:#c2602a;font-size:28px;text-transform:uppercase}
+.facts h2{margin:12px 0 26px;font-size:80px;line-height:1.0;font-weight:900;letter-spacing:-.02em}.facts h2 span{color:#e07a2c}
+.facts li{list-style:none;font-size:42px;font-weight:700;padding:18px 0;border-top:2px solid #e8eaee;display:flex;gap:20px;align-items:center}
+.facts li i{font-style:normal;width:52px;height:52px;border-radius:50%;background:#2fae4e;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;flex:none}
+.facts ul{margin:0;padding:0}
+.cl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 70px}
+.tags{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-bottom:46px}
+.tags div{background:#fff;color:#0f182a;font-weight:900;font-size:40px;padding:16px 30px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.tags div:nth-child(1){background:#f2b31b}.tags div:nth-child(2){background:#5aa7ff;color:#fff}.tags div:nth-child(3){background:#e07a2c;color:#fff}
+.end{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#fbfbfc 0%,#eef0f3 65%,#dfe3e8 100%);color:#0f182a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 60px}
+.end img{width:500px}
+.end .zv{margin-top:46px;font-weight:900;font-size:76px;line-height:1.02;letter-spacing:-.02em;text-transform:uppercase}.end .zv span{color:#e07a2c}
+.end .sub{margin-top:18px;font-size:38px;font-weight:700;color:#3a4252}
+.end .call{margin-top:48px;background:linear-gradient(#e07a2c,#c2602a);color:#fff;border-radius:34px;padding:28px 60px 34px;box-shadow:0 18px 50px rgba(194,96,42,.45)}
+.end .call .k{font-weight:800;letter-spacing:.2em;font-size:30px;text-transform:uppercase}
+.end .call .n{font-weight:900;font-size:110px;line-height:1.05;white-space:nowrap}
+.end .web{font-weight:700;font-size:38px;margin-top:40px}.end .addr{font-size:30px;color:#6b7280;margin-top:8px}
+.tc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 60px}
+.tr{font-weight:200;font-size:64px;letter-spacing:.22em;text-transform:uppercase;line-height:1.35;text-shadow:0 0 30px rgba(255,190,120,.35)}
+.tr b{font-weight:800}
+.cap{position:absolute;left:0;right:0;top:1688px;text-align:center;font-weight:300;font-size:46px;letter-spacing:.2em;text-transform:uppercase}
+.cap b{font-weight:900;color:#f0801e}
+.mt{font-weight:900;font-size:120px;letter-spacing:.06em;line-height:.95;text-shadow:0 0 60px rgba(240,128,30,.55),0 8px 30px rgba(0,0,0,.6)}
+.mt small{display:block;font-weight:300;font-size:52px;letter-spacing:.42em;margin-top:24px;color:#ffd3a6}
+.dem{font-weight:300;font-size:40px;letter-spacing:.4em;color:#f0801e;margin-bottom:34px}
+
+.kw{position:absolute;left:0;right:0;top:760px;text-align:center;font-weight:900;font-size:176px;letter-spacing:-.03em;line-height:1;text-shadow:0 10px 0 rgba(0,0,0,.35),0 0 60px rgba(0,0,0,.55)}
+.kw.o{color:#f0801e;text-shadow:0 10px 0 rgba(60,20,0,.45),0 0 60px rgba(0,0,0,.55)}
+.hook{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hook .a{font-weight:900;font-size:210px;letter-spacing:-.03em;line-height:1}
+.hook .b{margin-top:26px;background:#f0801e;color:#fff;font-weight:900;font-size:64px;letter-spacing:.12em;padding:12px 34px;border-radius:16px}
+.loc{position:absolute;left:0;right:0;top:300px;text-align:center}
+.loc .s{font-weight:700;font-size:42px;letter-spacing:.34em;text-transform:uppercase;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+.loc .m{font-weight:900;font-size:108px;letter-spacing:-.02em;line-height:1;margin-top:12px;text-shadow:0 8px 0 rgba(0,0,0,.3),0 0 50px rgba(0,0,0,.5)}
+.loc .m span{color:#f0801e}
+.pill{display:inline-block;margin-top:34px;background:#111721;border:4px solid #f0801e;color:#fff;font-weight:900;font-size:46px;padding:16px 36px;border-radius:999px}
+.dk{position:absolute;left:60px;right:60px;top:330px;background:#111721;border-radius:40px;padding:56px 54px 40px;box-shadow:0 30px 80px rgba(0,0,0,.55);border:3px solid rgba(240,128,30,.6)}
+.dk .k{display:inline-block;background:#f0801e;color:#fff;font-weight:900;font-size:30px;letter-spacing:.14em;padding:10px 22px;border-radius:10px;text-transform:uppercase}
+.dk h2{margin:22px 0 22px;font-size:86px;line-height:1.0;font-weight:900;letter-spacing:-.02em}.dk h2 span{color:#f0801e}
+.dk li{list-style:none;font-size:44px;font-weight:800;padding:18px 0;border-top:2px solid rgba(255,255,255,.12);display:flex;gap:22px;align-items:center}
+.dk li i{font-style:normal;width:56px;height:56px;border-radius:50%;background:#f0801e;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;flex:none}
+.dk ul{margin:0;padding:0}
+.pq{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.pq .a{font-weight:300;font-size:120px;line-height:1}.pq .b{font-weight:900;font-size:150px;line-height:1.05;color:#f0801e;letter-spacing:-.02em}
+
+.cap2{position:absolute;left:0;right:0;top:250px;text-align:center}
+.cap2 .a{display:inline-block;background:rgba(17,23,33,.88);border:3px solid #f0801e;font-weight:900;font-size:74px;letter-spacing:-.01em;padding:22px 44px;border-radius:24px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.cap2 .a span{color:#f0801e}
+.dn{position:absolute;left:70px;right:70px;top:1330px}
+.dn .w{font-weight:900;font-size:150px;letter-spacing:-.03em;line-height:1;text-shadow:0 10px 0 rgba(0,0,0,.3),0 0 60px rgba(0,0,0,.55)}
+.dn .w span{color:#f0801e}
+.dn .bar{width:220px;height:16px;background:#f0801e;border-radius:8px;margin:26px 0 22px}
+.dn .s{display:inline-block;background:rgba(17,23,33,.85);font-weight:800;font-size:44px;padding:14px 26px;border-radius:14px}
+
+.nb{position:absolute;left:70px;right:70px;top:1300px}
+.nb .k{display:inline-block;background:#f0801e;color:#fff;font-weight:900;font-size:34px;letter-spacing:.2em;padding:10px 22px;border-radius:10px;text-transform:uppercase;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.nb .w{font-weight:900;font-size:150px;letter-spacing:-.03em;line-height:1;margin-top:18px;text-shadow:0 10px 0 rgba(0,0,0,.3),0 0 60px rgba(0,0,0,.55)}
+.nb .w span{color:#f0801e}
+.nb .s{display:inline-block;margin-top:22px;background:rgba(17,23,33,.85);font-weight:800;font-size:44px;padding:14px 26px;border-radius:14px}
+.bx{position:absolute;right:50px;top:225px;background:rgba(17,23,33,.78);border:2px solid rgba(255,255,255,.35);font-weight:700;font-size:30px;letter-spacing:.12em;text-transform:uppercase;padding:10px 20px;border-radius:999px}
+
+.snd .w{font-style:italic}
+.wv{display:inline-flex;gap:8px;align-items:center;height:60px;vertical-align:middle;margin-right:18px}.wv i{display:block;width:10px;border-radius:5px;background:#f0801e}
+
+.hk{position:absolute;left:0;right:0;top:560px;text-align:center}
+.hk .a{font-weight:900;font-size:190px;letter-spacing:-.03em;line-height:.95;text-shadow:0 10px 0 rgba(0,0,0,.35),0 0 70px rgba(0,0,0,.6)}
+.hk .a span{color:#f0801e}
+.hk .b{display:inline-block;margin-top:34px;background:#f0801e;color:#fff;font-weight:900;font-size:56px;letter-spacing:.1em;padding:12px 34px;border-radius:16px;text-transform:uppercase}
+.zero{position:absolute;left:0;right:0;top:640px;text-align:center}
+.zero .k{display:inline-block;background:#111721;border:4px solid #f0801e;font-weight:900;font-size:44px;letter-spacing:.16em;padding:12px 30px;border-radius:999px;text-transform:uppercase}
+.zero .n{font-weight:900;font-size:340px;line-height:1;color:#f0801e;text-shadow:0 14px 0 rgba(60,20,0,.45),0 0 80px rgba(0,0,0,.6)}
+.zero .s{font-weight:800;font-size:60px;text-shadow:0 6px 30px rgba(0,0,0,.7)}
+
+
+.app{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,#1c2433,#0c1018 75%)}
+.hdr{position:absolute;left:0;right:0;top:92px;text-align:center;font-weight:900;font-size:58px;letter-spacing:-.02em}
+.hdr span{color:#f0801e}.hdr em{font-style:normal;font-family:'Noto Color Emoji';font-size:46px;vertical-align:4px;margin:0 4px}
+.btns{position:absolute;left:0;right:0;top:1560px;display:flex;justify-content:center;gap:120px}
+.btns div{width:150px;height:150px;border-radius:50%;background:#1b2230;border:4px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:76px;font-weight:900;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.btns .x{color:#ff4a5a}.btns .h{color:#f0801e}
+.card{position:absolute;left:60px;right:60px;top:220px;height:1290px;border-radius:44px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);background:#2a3242}
+.card .im{position:absolute;inset:0;background-size:cover;background-position:center}
+.card .em{position:absolute;left:0;right:0;top:520px;text-align:center;font-family:'Noto Color Emoji';font-size:300px;line-height:1}
+.card .gr{position:absolute;left:0;right:0;bottom:0;height:620px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.85))}
+.card .nm{position:absolute;left:54px;right:54px;bottom:200px;font-weight:900;font-size:84px;line-height:1.02;letter-spacing:-.02em}
+.card .nm small{font-weight:400;font-size:70px}
+.card .sb{position:absolute;left:54px;right:54px;bottom:60px;display:flex;flex-wrap:wrap;gap:14px}
+.card .sb div{background:rgba(255,255,255,.16);backdrop-filter:blur(6px);font-weight:800;font-size:34px;padding:12px 22px;border-radius:999px}
+.card .sb div.o{background:#f0801e}
+.stamp{position:absolute;top:330px;font-weight:900;font-size:150px;letter-spacing:.04em;padding:6px 34px;border:14px solid;border-radius:26px}
+.stamp.n{right:130px;color:#ff4a5a;border-color:#ff4a5a;transform:rotate(18deg)}
+.stamp.j{left:130px;color:#3fd46b;border-color:#3fd46b;transform:rotate(-18deg)}
+.splash{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.splash .lg{font-weight:900;font-size:150px;letter-spacing:-.03em}.splash .lg span{color:#f0801e}
+.splash .lg em{font-style:normal;font-family:'Noto Color Emoji';font-size:120px;vertical-align:10px;margin:0 10px}
+.splash .q{margin-top:60px;font-weight:800;font-size:76px;line-height:1.1;padding:0 70px}
+.splash .q span{color:#f0801e}
+.match{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(240,128,30,.55),rgba(12,16,24,.94) 70%)}
+.match .t{display:block;position:absolute;left:0;right:0;top:420px;text-align:center;font-weight:900;font-style:italic;font-size:150px;line-height:.95;letter-spacing:-.03em;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.5)}
+.match .t span{color:#ffb36b}
+.match .av{position:absolute;top:820px;width:360px;height:360px;border-radius:50%;border:10px solid #fff;background-size:cover;background-position:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.match .av.a{left:150px;background:#111721;display:flex;align-items:center;justify-content:center;flex-direction:column;font-weight:900;font-size:50px;line-height:1.05;text-align:center}
+.match .av.a i{font-style:normal;font-family:'Noto Color Emoji';font-size:120px;margin-bottom:8px}
+.match .av.b{right:150px}
+.match .hz{position:absolute;left:0;right:0;top:960px;text-align:center;font-family:'Noto Color Emoji';font-size:110px}
+.match .s{position:absolute;left:0;right:0;top:1270px;text-align:center;font-weight:800;font-size:52px}
+.pr{position:absolute;inset:0;background:#0c1018}
+.pr .ph{position:absolute;left:0;right:0;top:0;height:1440px;background-size:cover;background-position:center}
+.pr .ph:after{content:'';position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(rgba(12,16,24,0),#0c1018)}
+.pr .tag{position:absolute;right:50px;top:110px;background:rgba(17,23,33,.82);border:2px solid rgba(255,255,255,.4);font-weight:700;font-size:28px;letter-spacing:.12em;text-transform:uppercase;padding:9px 18px;border-radius:999px}
+.pr .tag i{display:inline-block;width:14px;height:14px;border-radius:50%;background:#f0801e;margin-right:12px;vertical-align:2px}
+.pr .nm{position:absolute;left:60px;top:110px;font-weight:900;font-size:52px;text-shadow:0 4px 20px rgba(0,0,0,.7)}.pr .nm span{color:#f0801e}
+.pr .qa{position:absolute;left:50px;right:50px;top:1330px;background:#fff;color:#111721;border-radius:36px;padding:40px 46px 46px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.pr .qa .q{font-weight:700;font-size:38px;color:#6b7280}
+.pr .qa .a{font-weight:900;font-size:76px;line-height:1.05;letter-spacing:-.02em;margin-top:10px}.pr .qa .a span{color:#e0701a}
+.pr .dots{position:absolute;left:60px;right:60px;top:60px;display:flex;gap:12px}.pr .dots div{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.35)}.pr .dots div.on{background:#fff}
+.ch{position:absolute;inset:0;background:#0c1018}
+.ch .top{position:absolute;left:0;right:0;top:0;height:250px;background:#151b27;display:flex;align-items:center;gap:30px;padding:60px 60px 0;box-sizing:border-box}
+.ch .top .p{width:130px;height:130px;border-radius:50%;background-size:cover;background-position:center;border:4px solid #f0801e}
+.ch .top b{font-size:52px;font-weight:900;display:block}.ch .top small{font-size:32px;color:#3fd46b;font-weight:700}
+.bub{position:absolute;max-width:820px;font-weight:700;font-size:64px;line-height:1.15;padding:30px 40px;border-radius:40px}
+.bub.l{left:60px;background:#232b3a;border-bottom-left-radius:10px}.bub.r{right:60px;background:#f0801e;border-bottom-right-radius:10px}
+.bub em{font-style:normal;font-family:'Noto Color Emoji'}
+</style></head><body><div class="t" id="app"><div class="app"></div><div class="hdr">hallen<em>🧡</em><span>match</span></div><div class="btns"><div class="x">✕</div><div class="h">♥</div></div></div><div class="t" id="splash"><div class="app"></div><div class="splash"><div class="lg">hallen<em>🧡</em><span>match</span></div><div class="q">Dein Betrieb sucht<br><span>ein neues Zuhause?</span></div></div></div><div class="t" id="cg"><div class="card"><div class="im" style="background:linear-gradient(#4a4f5a,#2b2f38)"></div><div class="em">🚗</div><div class="gr"></div><div class="nm">Garage daheim</div><div class="sb"><div>zu eng</div><div>kein Büro</div><div>kein Lager</div></div></div></div><div class="t" id="ck"><div class="card"><div class="im" style="background:linear-gradient(#3b3328,#1b1712)"></div><div class="em">🕯️</div><div class="gr"></div><div class="nm">Kellerabteil</div><div class="sb"><div>kein Tor</div><div>kein Tageslicht</div></div></div></div><div class="t" id="cb"><div class="card"><div class="im" style="background:linear-gradient(#41536b,#223042)"></div><div class="em">🏢</div><div class="gr"></div><div class="nm">Büro in der Stadt</div><div class="sb"><div>kein Lager</div><div>kein Tor</div><div>Parkplatzsuche</div></div></div></div><div class="t" id="ch"><div class="card"><div class="im" style="background-image:url(file:///home/user/ain/schmacher-werbevideo/3d/daily/d18_img/ecke.jpg);background-position:62% 50%"></div><div class="gr"></div><div class="nm">Halle, <small>0</small><br><span style="font-size:52px;font-weight:700">Klagenfurt-Ebenthal · Neubau</span></div><div class="sb"><div class="o">ca. 150 m²</div><div>Halle + Büro + Lager</div><div>Fußbodenheizung</div></div></div></div><div class="t" id="stN"><div class="card" style="background:none;box-shadow:none"><div class="stamp n">NEIN</div></div></div><div class="t" id="stJ"><div class="card" style="background:none;box-shadow:none"><div class="stamp j">JA!</div></div></div><div class="t" id="match"><div class="match"><div class="t">Es ist ein<br><span>Match!</span></div><div class="av a"><i>🧑‍🔧</i>Dein<br>Betrieb</div><div class="av b" style="background-image:url(file:///home/user/ain/schmacher-werbevideo/3d/daily/d18_img/ecke.jpg);background-position:62% 50%"></div><div class="hz">💘</div><div class="s">Du und Halle, 0 – das passt.</div></div></div><div class="t" id="pr1"><div class="pr"><div class="ph" style="background-image:url(file:///home/user/ain/schmacher-werbevideo/3d/daily/d18_img/nah.jpg)"></div><div class="dots"><div class="on"></div><div class=""></div><div class=""></div><div class=""></div><div class=""></div></div><div class="nm">Halle, <span>0</span></div><div class="tag" style="top:180px"><i></i>Echtes Foto · Stand Dezember</div><div class="qa"><div class="q">Mein größter Vorzug</div><div class="a">Ein <span>großes Sektionaltor.</span></div></div></div></div><div class="t" id="pr2"><div class="pr"><div class="ph" style="background-image:url(file:///home/user/ain/schmacher-werbevideo/3d/daily/d18_img/r4.50.jpg)"></div><div class="dots"><div class=""></div><div class="on"></div><div class=""></div><div class=""></div><div class=""></div></div><div class="nm">Halle, <span>0</span></div><div class="tag" style="top:180px"><i></i>Visualisierung · Beispiel</div><div class="qa"><div class="q">Unten bin ich</div><div class="a"><span>Halle + Lager</span> – bis zu 7 m hoch.</div></div></div></div><div class="t" id="pr3"><div class="pr"><div class="ph" style="background-image:url(file:///home/user/ain/schmacher-werbevideo/3d/daily/d18_img/r1.50.jpg)"></div><div class="dots"><div class=""></div><div class=""></div><div class="on"></div><div class=""></div><div class=""></div></div><div class="nm">Halle, <span>0</span></div><div class="tag" style="top:180px"><i></i>Visualisierung · Beispiel</div><div class="qa"><div class="q">Oben bin ich</div><div class="a">Dein <span>Büro</span> mit WC &amp; Fensterband.</div></div></div></div><div class="t" id="pr4"><div class="pr"><div class="ph" style="background-image:url(file:///home/user/ain/schmacher-werbevideo/3d/daily/d18_img/r2.50.jpg)"></div><div class="dots"><div class=""></div><div class=""></div><div class=""></div><div class="on"></div><div class=""></div></div><div class="nm">Halle, <span>0</span></div><div class="tag" style="top:180px"><i></i>Visualisierung</div><div class="qa"><div class="q">Ich halte dich warm</div><div class="a"><span>Fußbodenheizung</span> – überall.</div></div></div></div><div class="t" id="pr5"><div class="pr"><div class="ph" style="background-image:url(file:///home/user/ain/schmacher-werbevideo/3d/daily/d18_img/r3.50.jpg)"></div><div class="dots"><div class=""></div><div class=""></div><div class=""></div><div class=""></div><div class="on"></div></div><div class="nm">Halle, <span>0</span></div><div class="tag" style="top:180px"><i></i>Visualisierung</div><div class="qa"><div class="q">Mein Zuhause</div><div class="a"><span>Klagenfurt-Ebenthal</span>, direkt an der Stadtgrenze.</div></div></div></div><div class="t" id="chat"><div class="ch"><div class="top"><div class="p" style="background-image:url(file:///home/user/ain/schmacher-werbevideo/3d/daily/d18_img/ecke.jpg);background-position:62% 50%"></div><div><b>Halle, 0</b><small>● online</small></div></div></div></div><div class="t" id="b1"><div class="bub l" style="top:400px">Hi! <em>👋</em> Bezug voraussichtlich Q1/Q2 2027. Passt dir das?</div></div><div class="t" id="b2"><div class="bub r" style="top:760px">Klingt perfekt! <em>😍</em></div></div><div class="t" id="b3"><div class="bub l" style="top:1000px">Dann ruf an – Miete auf Anfrage. <em>📞</em></div></div><div class="t" id="fx"><div class="dk"><div class="k">Steckbrief · 7 Hallen mit Büro</div><h2>Halle + Büro + Lager<br><span>zu vermieten</span></h2>
+<ul><li><i>✓</i>Je ca. 150 m² Nutzfläche</li><li><i>✓</i>Unten Halle, oben Büro mit WC</li><li><i>✓</i>Großes Sektionaltor</li><li><i>✓</i>Fußbodenheizung</li><li><i>✓</i>Bezug voraussichtl. Q1/Q2 2027</li></ul></div></div>
+<div class="t" id="end_s"><div class="end"><img src="../logo.png"><div class="zv">Halle + Büro + Lager<br><span>zu vermieten</span></div><div class="sub">7 Einheiten je ca. 150 m² · Klagenfurt-Ebenthal</div>
+<div class="call"><div class="k">Jetzt anrufen</div><div class="n">0664 1200745</div></div><div class="web">www.gewerbepark-klagenfurt.at</div><div class="addr">Josef-Madersperger-Str. 2 · 9065 Ebenthal</div></div></div>
+<div class="t" id="end_r"><div class="end"><img src="../russinov_logo.png" style="width:440px"><div class="zv">Halle + Büro + Lager<br><span>zu vermieten</span></div><div class="sub">7 Einheiten je ca. 150 m² · Klagenfurt-Ebenthal</div>
+<div class="call"><div class="k">Ihr Makler · Jetzt anrufen</div><div class="n">0463 203520</div></div><div class="web">www.russinov.at</div><div class="addr">Josef-Madersperger-Str. 2 · 9065 Ebenthal</div></div></div>
+
+
+<div class="t" id="pq"><div class="pq"><div class="a" style="font-size:96px;font-weight:700">Nicht weiterwischen –</div><div class="b" style="margin-top:30px;font-size:170px">ruf an!</div></div></div><script>const id=new URLSearchParams(location.search).get("s");if(id)document.getElementById(id).classList.add("on");</script></body></html>
