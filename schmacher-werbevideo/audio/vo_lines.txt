@@ -190,3 +190,15 @@ hm09|oben dein Büro mit WC …
 hm10|Fußbodenheizung, die dich warm hält …
 hm11|und direkt an der Stadtgrenze von Klagenfurt.
 hm12|Nicht weiterwischen – ruf an!
+ak01|Akte Ebenthal. Ein Fall … für dich.
+ak02|Der Fall: Sieben Hallen mit Büro. Neubau.
+ak03|Tatort: Klagenfurt-Ebenthal. Direkt an der Stadtgrenze.
+ak04|Beweisstück A: ein großes Sektionaltor.
+ak05|Beweisstück B: unten Halle und Lager – bis zu sieben Meter hoch.
+ak06|Beweisstück C: oben ein Büro mit WC.
+ak07|Beweisstück D: Fußbodenheizung. Verdächtig warm.
+ak08|Beweisstück E: sieben Hallen, je rund hundertfünfzig Quadratmeter.
+ak09|Der Mietpreis? Auf Anfrage.
+ak10|Alle Spuren führen zu … einem Verdächtigen.
+ak11|Dein Betrieb. Motiv: mehr Platz.
+ak12|Fall abschließen? Ruf an!
