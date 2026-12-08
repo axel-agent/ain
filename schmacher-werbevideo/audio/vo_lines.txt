@@ -202,3 +202,16 @@ ak09|Der Mietpreis? Auf Anfrage.
 ak10|Alle Spuren führen zu … einem Verdächtigen.
 ak11|Dein Betrieb. Motiv: mehr Platz.
 ak12|Fall abschließen? Ruf an!
+rz01|Heute kochen wir … deinen neuen Betrieb!
+rz02|Das Rezept: fünf Zutaten – ein Betrieb.
+rz03|Eine Halle mit Lager, bis zu sieben Meter hoch.
+rz04|Ein großes Sektionaltor.
+rz05|Ein Büro mit WC.
+rz06|Eine Prise Fußbodenheizung.
+rz07|Und die Lage: direkt an der Stadtgrenze von Klagenfurt.
+rz08|Gut umrühren …
+rz09|… und ab in den Ofen. Fertig voraussichtlich im ersten Halbjahr 2027.
+rz10|Ding! Frisch aus dem Ofen: deine Halle in Klagenfurt-Ebenthal!
+rz11|Appetit bekommen? Ruf an!
+rz08|Gut umrühren!
+rz09|Ab in den Ofen – fertig voraussichtlich im ersten Halbjahr 2027.
