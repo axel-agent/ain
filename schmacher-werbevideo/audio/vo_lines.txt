@@ -215,3 +215,11 @@ rz10|Ding! Frisch aus dem Ofen: deine Halle in Klagenfurt-Ebenthal!
 rz11|Appetit bekommen? Ruf an!
 rz08|Gut umrühren!
 rz09|Ab in den Ofen – fertig voraussichtlich im ersten Halbjahr 2027.
+nv01|Route wird berechnet … Ziel: deine eigene Halle!
+nv02|Klagenfurt-Ebenthal – direkt an der Stadtgrenze von Klagenfurt.
+nv03|Geradeaus: durch das große Sektionaltor.
+nv04|Rein in die Halle – mit Lager, bis zu sieben Meter hoch.
+nv05|Die Stiege rauf: dein Büro mit WC.
+nv06|Achtung, es wird warm: Fußbodenheizung!
+nv07|Du hast dein Ziel erreicht!
+nv09|Ruf an! (aus rz11 geschnitten, ElevenLabs-Kontingent erschöpft)
