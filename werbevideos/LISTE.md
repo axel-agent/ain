@@ -31,6 +31,7 @@ Jedes Video steht für sich (keine Folgennummern) und kann einzeln gepostet werd
 | 2026-12-08_Rezept_9x16.mp4 | 56 s | Startbild „zu vermieten“ (kräftiger Stil, Anlage von oben mit Karawanken), dann „Das Rezept für deinen Betrieb“ – Kochshow: fünf Zutaten fallen in die Schüssel, umrühren, ab in den Ofen (Q1/Q2 2027), echtes Foto „Frisch aus dem Ofen“; Fakten; Kontakt Schmacher |
 | 2026-12-09_Ziel_9x16.mp4 | 56 s | Startbild „zu vermieten“ (kräftiger Stil, offenes Tor), dann „Ziel erreicht“ – Navi-Parodie: Route zur eigenen Halle, Abbiege-Ansagen als Fakten, Ankunft Q1/Q2 2027, Zoom von der Karte ins echte Foto mit Konfetti; Fakten; Kontakt Schmacher |
 | 2026-12-10_Stummfilm_9x16.mp4 | 56 s | Startbild „zu vermieten“ (kräftiger Stil, Anfahrt schwarz-weiß), dann „Der Betrieb, der zu eng wurde“ – Stummfilm mit Zwischentiteln und Ragtime: zu enge Garage → Halle, Tor, Büro, Fußbodenheizung in Schwarz-Weiß → Umschlag in Farbe + Ton beim echten Foto; Fakten; Kontakt Schmacher |
+| 2026-12-11_Beat_9x16.mp4 | 56 s | Startbild „zu vermieten“ (kräftiger Stil, offenes Tor Froschperspektive), dann „Auf den Beat“ – Musik-Beat-Schnitt: Wort-Slams im Takt, Drop mit harten Schnitten, 7er-Streifenwand wird zum echten Foto, Fakten, zweiter Drop mit Bezug Q1/Q2 2027; Kontakt Schmacher |
 
 Neue tägliche Videos werden hier als `JJJJ-MM-TT_<Titel>_9x16.mp4` ergänzt und in dieser Liste eingetragen.
 
