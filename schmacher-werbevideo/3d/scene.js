@@ -18,6 +18,7 @@ const W = parseInt(params.get('w') || '1920'), H = parseInt(params.get('h') || '
 const PORTRAIT = H > W, NOTITLES = params.get('notitles') === '1';
 const FILM2 = params.get('film') === '2'; // Film 2: „Licht an.“
 const BRANCHE = params.get('branche') || '';
+const SIMPLE = params.get('simple') === '1'; // Schnittbild schlicht: nur Regal-Lager, Galerie/Büro, Transporter (Kleinkram am Boden aus)
 const WINTER = params.get('winter') === '1'; // tägliche Videos: Schnee // tägliche Videos: Halle für eine Branche eingerichtet (z. B. elektro)
 if (PORTRAIT) { const st = document.getElementById('stage'); st.style.width = W + 'px'; st.style.height = H + 'px'; }
 if (NOTITLES) document.getElementById('ov').style.display = 'none';
@@ -579,7 +580,7 @@ function gb(g, w, h, d, mat, x, y, z, cast = true) { const m = new THREE.Mesh(ne
 function gc(g, rt, rb, h, mat, x, y, z, seg = 24) { const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; g.add(m); return m; }
 function applyAnims(t, v = t) {
   for (const a of anims) {
-    const k = ((a.vt ? v : t) - a.t) / a.dur; if (k <= 0 || a.g.userData.hide) { a.g.visible = false; continue; }
+    const k = ((a.vt ? v : t) - a.t) / a.dur; if (k <= 0 || a.g.userData.hide || (SIMPLE && a.y < 1.0 && a.t >= 12.5 && a.t < 22)) { a.g.visible = false; continue; }
     a.g.visible = true; const kk = Math.min(1, k);
     if (a.type === 'grow') a.g.scale.set(1, Math.max(0.001, easeOutCubic(kk)), 1);
     else if (a.type === 'pop') { const s = Math.max(0.001, easeOutBack(kk)); a.g.scale.set(s, s, s); }
