@@ -35,6 +35,7 @@ Jedes Video steht für sich (keine Folgennummern) und kann einzeln gepostet werd
 | 2026-12-12_Wunschzettel_9x16.mp4 | 56 s | Startbild „zu vermieten“ (kräftiger Stil, Tor im Schnee), dann „Der Wunschzettel“ – Brief ans Christkind mit 5 Wünschen + Polaroids, Schneekugel mit dem Gewerbepark wird geschüttelt, Zoom hinein, echtes Foto; Fakten; Kontakt Schmacher |
 | 2026-12-13_Puzzle_9x16.mp4 | 56 s | Startbild „zu vermieten“ (kräftiger Stil, Hallen-Render), dann „Das Puzzle“ – echtes Foto als 40-Teile-Puzzle, das Teil „DEIN BETRIEB“ passt perfekt, Mini-Puzzles der Innenansichten, Fakten, Anruf |
 | 2026-12-14_Bewerbung_9x16.mp4 | 56 s | Startbild „zu vermieten“ (kräftiger Stil, Galerie-Blick), dann „Die Bewerbung“ – die Halle bewirbt sich per Mail als Firmensitz, Lebenslauf mit Marker-Kommentaren, Arbeitsproben im Vollbild, Stempel „TOP-KANDIDAT“, Fakten, Anruf |
+| 2026-12-15_Bauplan_9x16.mp4 | 56 s | Startbild „zu vermieten“ (kräftiger Stil, Split Bauplan/echtes Foto), dann „Vom Plan zur Halle“ – Blueprint-Linien zeichnen Halle, Lager, Büro, Tor; Farbe fließt hinein; Finale echtes Foto „Die Fassade steht“, Fakten, Anruf |
 
 Neue tägliche Videos werden hier als `JJJJ-MM-TT_<Titel>_9x16.mp4` ergänzt und in dieser Liste eingetragen.
 
