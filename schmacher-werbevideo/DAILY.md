@@ -88,6 +88,16 @@ Fassade ist fertig: anthrazit mit Holzdekor-Lisenen, Sektionaltore mit Glasfelde
 - Zusätzlich je nach Einsatz: Kabel, Paletten, Bitumenrollen, Absperrklötze mit `retusche/lama.py` entfernen, Schotter wegschneiden, Ken-Burns/Parallaxe statt Standbild.
 - Kennzeichnen als echt („Echte Fotos · Stand Dezember“ / „So weit sind wir schon“). Keine Tormaße, keine Verfügbarkeit ableiten.
 
+## Fotos aus Alexanders OneDrive-Ordner „Schmacher Solutions Gewerbepark“ (freigegeben 15.12.) – `referenz-fotos/stand-2026-12/onedrive/`
+Verkleinerte Kopien (max. 2400 px) im Repo; Originale + Videos nur lokal (`referenz-fotos/onedrive-original/`, nicht committet). Wie bisher **nie 1:1**: aufhübschen (Himmel, Farbe, Kontrast), Baustellen-Kram und **Personen** wegretuschieren oder wegschneiden, als „Echtes Foto · Stand Dezember“ kennzeichnen. Besonders brauchbar:
+- **Halle innen echt mit Galerie/Holzgeländer + Bürotür:** `20261215_144345/144400/144402/144554.jpg` (hoch), `20261215_142653.jpg`, `20261215_144218.jpg` (quer)
+- **Fußbodenheizung echt (Heizrohre verlegt / Estrichfolie):** `20261215_142653.jpg`, `20261215_144039.jpg` (Rohre rot), `20261215_144435/144451/144508.jpg` (Boden + Sektionaltor von innen); Rohr-Rollen mit Person: `20261215_0840*.jpg` (Person entfernen oder nicht verwenden)
+- **Bürofront Holzfassade, blauer Himmel:** `20261215_142522.jpg`; Front mit Torglas hoch: `20261215_142439.jpg`
+- **Offene Tore außen (Nov.):** `20261124_114940/114956/115036/115051.jpg`; Galerie im Rohbau: `20261124_1541*–154326.jpg`
+- Screenshots `Screenshot_20261215_*` = Renderings/Banner (Banner zeigt Schmacher-Nummer → nicht für Russinov)
+- Ältere Rohbau-Fotos mit Hebebühne/Personen (`20261123_*`, `20261125_*`) nur nach Retusche.
+Neue Fotos: Alexander legt sie in denselben OneDrive-Ordner; Abruf über den Freigabelink (Gast-Token von api-badgerp.svc.ms, dann `my.microsoftpersonalcontent.com/_api/v2.0/shares/u!…/driveitem?$expand=children`).
+
 ## Anspruch: jedes Video steht für sich
 - **Keine Folgennummern und keine Verweise auf andere Videos** („Folge 2“, „Morgen: …“, „Teil 1“). Jedes Video muss einzeln gepostet werden können, in beliebiger Reihenfolge (Wunsch Bauherr 19.11.).
 - Jedes Video hat ein eigenes Genre und eine eigene Stimmung: Action, Doku, Comedy, Krimi-Spannung, Zeitraffer, Countdown, Quiz, Vorher/Nachher, Kino-Trailer usw.
