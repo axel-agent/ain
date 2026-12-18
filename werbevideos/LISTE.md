@@ -38,6 +38,7 @@ Jedes Video steht für sich (keine Folgennummern) und kann einzeln gepostet werd
 | 2026-12-15_Bauplan_9x16.mp4 | 56 s | Startbild „zu vermieten“ (kräftiger Stil, Split Bauplan/echtes Foto), dann „Vom Plan zur Halle“ – Blueprint-Linien zeichnen Halle, Lager, Büro, Tor; Farbe fließt hinein; Finale echtes Foto „Die Fassade steht“, Fakten, Anruf |
 | 2026-12-16_Waermebild_9x16.mp4 | 56 s | Startbild „zu vermieten“ (Split echt/Wärmebild), dann „Die Wärmebildkamera“ – echte Fotos im Wärmebild-Look: draußen kalt, drinnen Fußbodenheizung, Rohre, Tor, Galerie; Scan-Linie zum echten Foto; Finale 2×2-Raster dreht um zu echten Fotos, Fakten, Anruf |
 | 2026-12-17_Sofortbild_9x16.mp4 | 56 s | Startbild „zu vermieten“ (Sofortbild-Collage), dann „Entwickelt sich prächtig“ – echte Fotos fallen als Sofortbilder auf den Tisch, entwickeln sich, werden beschriftet; Finale: alle Fotos fliegen zu einem Fotomosaik der Hallenfront, Fakten, Anruf |
+| 2026-12-18_Lupe_9x16.mp4 | 56 s | Startbild „zu vermieten“ (Lupe über dem Tor), dann „Die Lupe“ – Lupe wandert über abgedunkelte echte Fotos und zeigt Tor, Galerie, Halle, Fußbodenheizung, Einfahrt, Fensterband scharf und farbig; Szenenwechsel durch die Lupe; Finale: Lupe wächst zum ganzen farbigen Foto, Fakten, Anruf |
 
 Neue tägliche Videos werden hier als `JJJJ-MM-TT_<Titel>_9x16.mp4` ergänzt und in dieser Liste eingetragen.
 
