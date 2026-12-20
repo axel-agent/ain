@@ -40,6 +40,7 @@ Jedes Video steht für sich (keine Folgennummern) und kann einzeln gepostet werd
 | 2026-12-17_Sofortbild_9x16.mp4 | 56 s | Startbild „zu vermieten“ (Sofortbild-Collage), dann „Entwickelt sich prächtig“ – echte Fotos fallen als Sofortbilder auf den Tisch, entwickeln sich, werden beschriftet; Finale: alle Fotos fliegen zu einem Fotomosaik der Hallenfront, Fakten, Anruf |
 | 2026-12-18_Lupe_9x16.mp4 | 56 s | Startbild „zu vermieten“ (Lupe über dem Tor), dann „Die Lupe“ – Lupe wandert über abgedunkelte echte Fotos und zeigt Tor, Galerie, Halle, Fußbodenheizung, Einfahrt, Fensterband scharf und farbig; Szenenwechsel durch die Lupe; Finale: Lupe wächst zum ganzen farbigen Foto, Fakten, Anruf |
 | 2026-12-19_Anzeigetafel_9x16.mp4 | 56 s | Startbild „zu vermieten“ (Fallblatt-Tafel), dann „Die Anzeigetafel“ – Flughafen-Fallblattanzeige: „Nächster Halt: Klagenfurt-Ebenthal“, Fakten klappern durch, echte Fotos blättern Reihe für Reihe um; Finale: ganzer Bildschirm kippt zum Eckfoto, „ZU VERMIETEN!“, Fakten, Anruf |
+| 2026-12-20_Schneekugel_9x16.mp4 | 56 s | Startbild „zu vermieten“ (Schneekugel), dann „Die Schneekugel“ zum 4. Advent – echte Fotos in einer Schneekugel, jedes Schütteln zeigt ein neues Bild (Front, Halle, Tor, Fußbodenheizung, Galerie); Finale: Flug in die Kugel, Vollbild mit Schneefall „Frohe Weihnachten!“, Fakten, Anruf |
 
 Neue tägliche Videos werden hier als `JJJJ-MM-TT_<Titel>_9x16.mp4` ergänzt und in dieser Liste eingetragen.
 
