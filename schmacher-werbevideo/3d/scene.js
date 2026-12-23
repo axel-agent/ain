@@ -1059,6 +1059,7 @@ composer.setPixelRatio(1); composer.setSize(W * SCALE, H * SCALE);
 composer.addPass(new RenderPass(scene, camera));
 let gtao = null;
 if (USE_AO) { gtao = new GTAOPass(scene, camera, W * SCALE, H * SCALE); gtao.updateGtaoMaterial({ radius: 0.6, distanceExponent: 1.2, thickness: 1.5, scale: 1.0, samples: 12 }); gtao.blendIntensity = 0.85; composer.addPass(gtao); }
+if (REAL) composer.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } }, vertexShader: 'varying vec2 vUv; void main(){vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform sampler2D tDiffuse; varying vec2 vUv; void main(){ vec4 c=texture2D(tDiffuse,vUv); float m=max(c.r,max(c.g,c.b)); gl_FragColor=vec4(c.rgb*min(1.,4./max(m,1e-4)),1.); }' })); // Sonnenreflexe (Türgriffe) begrenzen, sonst blitzt der Schein auf
 const bloom = new UnrealBloomPass(new THREE.Vector2(W * SCALE / 2, H * SCALE / 2), 0.18, 0.55, 0.92); composer.addPass(bloom);
 composer.addPass(new OutputPass());
 const grade = new ShaderPass({

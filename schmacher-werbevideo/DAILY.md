@@ -5,6 +5,9 @@ Jeden Tag **ein neues, anderes Video plus ein Werbebild**, jeweils in **zwei Var
 - **B – Russinov Immobilien (Makler):** Logo `3d/russinov_logo.png`, Tel. 0463 203520, www.russinov.at, immo@russinov.at.
   Kein Schmacher-Logo/-Kontakt; Fassadenschild neutral (`&sign=gpe`); Sprecher „Russinow Immobilien“ (Schreibweise im Bild: Russinov).
 
+## NUR NOCH SCHMACHER SOLUTIONS (Wunsch Alexander, 23.12.2026)
+Bis auf Weiteres KEINE Russinov-Varianten mehr (Video, Bild, Posttext, Cover). Alles, was weiter unten zu Russinov steht, ruht, bis Alexander es wieder verlangt.
+
 ## WICHTIGSTE STILREGEL ab 24.12.2026: richtige Werbefilme, realistisch (Wunsch Alexander 23.12. – gilt vor allen älteren Stil- und Ideen-Regeln)
 Alexander: „Mach richtige Werbefilme“, „Es soll realistischer aussehen“, „bei Fotos von mir verändere diese, dass es nach einer fertigen Halle aussieht“.
 1. **Realfilm-Look statt Grafik-Gag.** Keine animierten Gegenstände/Parodien mehr (Kalender, Postkarte, Tafel, Lupe, Schneekugel …), keine Emojis im Bild. Vorbild: `3d/film/film1.py` (Kamerafahrten mit Tiefenkarte, leichte Handkamera, Filmkurve, weiche Lichter, Vignette, feines Korn, harte Schnitte).
