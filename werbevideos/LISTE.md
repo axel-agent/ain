@@ -45,6 +45,7 @@ Jedes Video steht für sich (keine Folgennummern) und kann einzeln gepostet werd
 | 2026-12-22_Postkarte_9x16.mp4 | 56 s | Startbild „zu vermieten“ (Postkarte), dann „Die Postkarte“ – Retro-Karte „Grüße aus EBENTHAL“, Buchstaben mit echten Fotos gefüllt, Fotos wachsen aus den Buchstaben zum Vollbild (Front, Halle, Tor, Fußbodenheizung, Galerie); Rückseite wird beschrieben, Briefmarke + Poststempel, Fakten, Anruf |
 | 2026-12-23_Kalender_9x16.mp4 | 56 s | Startbild „zu vermieten“ (Abreißkalender), dann „Der Abreißkalender“ – Seiten 24.–28. Dez. mit echten Fotos + Fakten werden abgerissen, Seitenwirbel bis 2027 „Bezug voraussichtl. Q1/Q2 2027“, Fakten, Anruf |
 | 2026-12-23_Werbefilm_9x16.mp4 | 43 s | Werbefilm „Die neue Halle“ – Realfilm-Stil, fertig retuschierte echte Fotos, Kamerafahrten, neuer Sprecher |
+| 2026-12-23_Drohnenflug_9x16.mp4 | 48 s | Drohnenflug „Steig ein“ – in einem Zug um den Park, durchs Tor in die Halle, umdrehen, hinaus und Blick von oben (3D-Visualisierung) |
 
 Neue tägliche Videos werden hier als `JJJJ-MM-TT_<Titel>_9x16.mp4` ergänzt und in dieser Liste eingetragen.
 

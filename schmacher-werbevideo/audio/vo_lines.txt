@@ -230,3 +230,10 @@ wf4|Ein großes Sektionaltor. Und Fußbodenheizung.
 wf5|Oben dein Büro.
 wf6|Sieben Einheiten, direkt an der Stadtgrenze von Klagenfurt.
 wf7|Gewerbepark Ebenthal. Halle, Büro und Lager, zu vermieten.
+dr1|Steig ein. Wir fliegen eine Runde.
+dr2|Das ist der Gewerbepark Ebenthal, direkt an der Stadtgrenze von Klagenfurt.
+dr3|Sieben Einheiten. Jede mit Halle, Büro und Lager.
+dr4|Und jetzt: durchs Tor, mitten hinein.
+dr5|Circa hundertfünfzig Quadratmeter, mit Fußbodenheizung. Oben dein Büro.
+dr6|Einmal umdrehen, und wieder hinaus.
+dr7|Dein neuer Standort. Jetzt zu vermieten.

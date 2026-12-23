@@ -23,6 +23,7 @@ const WINTER = params.get('winter') === '1'; // tägliche Videos: Schnee // täg
 if (PORTRAIT) { const st = document.getElementById('stage'); st.style.width = W + 'px'; st.style.height = H + 'px'; }
 if (NOTITLES) document.getElementById('ov').style.display = 'none';
 const SCALE = parseFloat(params.get('scale') || '1');
+const REAL = params.get('real') === '1'; // fotografierte Oberflächen, Alpen-Panorama, echte Bäume (real.js)
 const USE_AO = params.get('ao') !== '0';
 
 // ---------------------------------------------------------------- Renderer
@@ -452,7 +453,7 @@ function buildInterior(unit = HERO, grp = interior) {
   Ri.hole(2.3, 6.3, 0, 4.5, 'tor'); Ri.hole(0.75, 1.75, 0, 2.25, 'door'); Ri.build(grp, true);
   // Decke
   const cg = new THREE.PlaneGeometry(w, d); const cuv = cg.attributes.uv; for (let i = 0; i < cuv.count; i++) cuv.setXY(i, cuv.getX(i) * w * .5, cuv.getY(i) * d * .5);
-  const c = new THREE.Mesh(cg, M.panelWhite); c.rotation.x = Math.PI / 2; c.position.set(xc, ceil, (z0 + z1) / 2); grp.add(c);
+  const c = new THREE.Mesh(cg, REAL ? (M.ceil = M.panelWhite.clone()) : M.panelWhite); c.rotation.x = Math.PI / 2; c.position.set(xc, REAL ? ceil - .05 : ceil, (z0 + z1) / 2); grp.add(c);
   // Brettschichtholz-Binder quer + Pfetten
   for (let z = z0 + 0.6; z < z1; z += 2.1) box(w, 0.42, 0.16, M.glulam, xc, ceil - 0.21, z, grp);
   box(0.14, 0.24, d, M.glulam, x0 + 1.4, ceil - 0.54, (z0 + z1) / 2, grp); box(0.14, 0.24, d, M.glulam, x1 - 1.4, ceil - 0.54, (z0 + z1) / 2, grp);
@@ -879,9 +880,10 @@ function plane(w, d, mat, x, z, y = 0, rep = 0.5) {
   const g = new THREE.PlaneGeometry(w, d); const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w * rep, uv.getY(i) * d * rep);
   const m = new THREE.Mesh(g, mat); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.receiveShadow = true; scene.add(m); return m;
 }
-const trees = [];
+const trees = [], hedges = [];
 function tree(x, z, h = 6, r = 2.2, young = false) {
   const g = new THREE.Group();
+  if (REAL) { rr(0, 1); g.position.set(x, 0, z); g.userData = { h, young }; trees.push(g); return g; }
   const t = new THREE.Mesh(new THREE.CylinderGeometry(young ? 0.06 : 0.15, young ? 0.08 : 0.25, h * 0.55, 8), M.trunk); t.position.y = h * 0.275; t.castShadow = true; g.add(t);
   const n = young ? 3 : 5;
   for (let i = 0; i < n; i++) {
@@ -893,6 +895,7 @@ function tree(x, z, h = 6, r = 2.2, young = false) {
   g.position.set(x, 0, z); scene.add(g); trees.push(g); return g;
 }
 function hedge(x0, x1, z, h = 1.4, alongZ = false) {
+  if (REAL) { hedges.push([x0, x1, z, h, alongZ]); return; }
   const len = Math.abs(x1 - x0); const g = new THREE.BoxGeometry(alongZ ? 1.0 : len, h, alongZ ? len : 1.0, Math.ceil(len), 3, 2);
   const p = g.attributes.position; for (let k = 0; k < p.count; k++) { const v = new THREE.Vector3().fromBufferAttribute(p, k); const s = (fbm(v.x * 0.9 + v.z, v.y * 1.3, 3) - 0.5) * 0.25; p.setXYZ(k, v.x + s, v.y + s * 0.6, v.z + s); }
   g.computeVertexNormals(); const m = new THREE.Mesh(g, M.leaf);
@@ -1031,7 +1034,7 @@ function applyLook(L) {
   const phi = THREE.MathUtils.degToRad(90 - L.elev), theta = THREE.MathUtils.degToRad(L.azim);
   const sv = new THREE.Vector3().setFromSphericalCoords(1, phi, theta);
   for (const s of [sky, sky2]) { const u = s.material.uniforms; u.sunPosition.value.copy(sv); u.turbidity.value = L.turbidity ?? 6; u.rayleigh.value = L.rayleigh ?? 1.6; u.mieCoefficient.value = L.mie ?? 0.006; u.mieDirectionalG.value = 0.86; }
-  if (envRT) envRT.dispose(); envRT = pmrem.fromScene(skyScene, 0.02); scene.environment = envRT.texture; scene.environmentIntensity = L.envI ?? 1.0;
+  if (!REAL) { if (envRT) envRT.dispose(); envRT = pmrem.fromScene(skyScene, 0.02); scene.environment = envRT.texture; } scene.environmentIntensity = L.envI ?? 1.0;
   sun.color.set(L.sunColor ?? 0xffe2bd); sun.intensity = L.sunI ?? 3.2;
   hemi.intensity = L.hemiI ?? 0.35; hemi.color.set(L.hemiSky ?? 0xbcd3ff);
   renderer.toneMappingExposure = L.exposure ?? 0.55;
@@ -1059,7 +1062,7 @@ if (USE_AO) { gtao = new GTAOPass(scene, camera, W * SCALE, H * SCALE); gtao.upd
 const bloom = new UnrealBloomPass(new THREE.Vector2(W * SCALE / 2, H * SCALE / 2), 0.18, 0.55, 0.92); composer.addPass(bloom);
 composer.addPass(new OutputPass());
 const grade = new ShaderPass({
-  uniforms: { tDiffuse: { value: null }, time: { value: 0 }, vig: { value: 0.32 }, fade: { value: 0 } },
+  uniforms: { tDiffuse: { value: null }, time: { value: 0 }, vig: { value: REAL ? 0.12 : 0.32 }, fade: { value: 0 } },
   vertexShader: 'varying vec2 vUv; void main(){vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader: `uniform sampler2D tDiffuse; uniform float time, vig, fade; varying vec2 vUv;
     float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
@@ -1076,9 +1079,11 @@ const grade = new ShaderPass({
 }); composer.addPass(grade);
 
 // ---------------------------------------------------------------- Aufbau
-buildB1(); buildInterior(); buildSite(); setupLampLights(); if (FILM2) film2LitWindows(); // Bauteil 2 vorerst nicht gebaut
+buildB1(); buildInterior(); buildSite(); setupLampLights(); if (FILM2 && !REAL) film2LitWindows(); // Bauteil 2 vorerst nicht gebaut
 const HM = HOME ? await import('./home.js') : null;
 if (HM) HM.build({ THREE, scene, M, box, B1, UW, HERO, buildInterior, film2Van, intLights, F2, heroX0, params });
+const RL = REAL ? await import('./real.js') : null;
+if (RL) await RL.build({ THREE, scene, renderer, M, B1, UW, trees, hedges, anims, sky, pmrem, tex, setRep, box, plane, MAXANISO, interior, intLights, F2, heroX0, heroX1 });
 let snow = null;
 if (WINTER) {
   for (const [m, c] of [[M.grass, 0xf3f6f9], [M.leaf, 0xe3eaef], [M.fields, 0xeef2f6]]) { m.map = null; m.color.set(c); m.needsUpdate = true; }
@@ -1166,9 +1171,9 @@ window.renderAt = function (t) {
   const doorOpen = s.door ? easeIO((lt - s.door[0]) / (s.door[1] - s.door[0])) : (s.doorOpen ?? 0);
   heroTor.set(doorOpen);
   heroKeypadLED.material.emissive.set(s.ledGreenAt !== undefined && lt > s.ledGreenAt ? 0x22ff55 : (s.doorOpen ? 0x22ff55 : 0xff2a1a));
-  interior.visible = s.interior !== false;
+  interior.visible = s.intFn ? s.intFn(lt) : s.interior !== false;
   drawSignOv(s.signFn ? s.signFn(lt, k) : null);
-  if (FILM2 && DMOD) { applyAnims(999, 999); film2Light(999); film2Extras(0.5);
+  if (FILM2 && DMOD) { applyAnims(s.leer ? -1 : 999, s.leer ? -1 : 999); film2Light(999); film2Extras(0.5);
     // Tagesfolgen: Transporter je Einstellung ({van: [zStart, zEnde], vanRy, vanEase}), Dach aufgeschnitten ({clip: Höhe})
     if (s.van) { const vk = (s.vanEase || (x => x))(Math.min(1, Math.max(0, k))); F2.van.visible = true; F2.van.position.set(heroX0 + 4.3, 0.04, s.van[0] + (s.van[1] - s.van[0]) * vk); F2.van.rotation.y = s.vanRy || 0; F2.vanSpots.forEach(sp => sp.intensity = s.vanLights ? 60 : 0); }
     else F2.van.visible = false;
@@ -1179,6 +1184,7 @@ window.renderAt = function (t) {
     if (HM) HM.update(t, s, lt, k);
   }
   else if (FILM2) { const a = animTime2(t); applyAnims(a, t); film2Light(a); film2Extras(t); }
+  if (RL) RL.update(t, camera, s);
   grade.uniforms.time.value = t * 13.7;
   grade.uniforms.fade.value = 0; // kein Schwarz am Anfang: erstes Bild = Vorschaubild (Facebook)
   if (gtao) gtao.blendIntensity = s.ao ?? 0.85;
