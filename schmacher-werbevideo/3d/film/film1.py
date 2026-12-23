@@ -7,9 +7,9 @@ cv2.setNumThreads(1)
 # (Start, Ende, Bild, (cx,cy,Bildhöhe) Anfang, Ende, Tiefe-vor, Tiefe-seitlich)
 SH = [(0, 4.4, 'halle', (640, 1190, 2060), (650, 1170, 1960), .16, 10), (4.4, 7.4, 'front', (840, 1390, 1500), (900, 1370, 1420), .10, 45),
       (7.4, 11.8, 'tor', (690, 1330, 2060), (740, 1330, 1640), .22, 0), (11.8, 14.4, 'mitte', (600, 1290, 1900), (680, 1290, 1900), .10, -50),
-      (14.4, 18.6, 'innen', (620, 1180, 1960), (600, 1090, 1860), .20, 25), (18.6, 20.6, 'galerie', (740, 1060, 1500), (760, 940, 1440), .10, 30),
-      (20.6, 23.0, 'oben', (1250, 900, 1660), (1130, 900, 1600), .12, -60), (23.0, 27.6, 'buero', (1350, 890, 1720), (2750, 930, 1640), .06, 30),
-      (27.6, TEND, 'front', (640, 1330, 2060), (655, 1200, 2060), .14, 0)]
+      (14.4, 18.6, 'innen', (620, 1180, 1960), (600, 1090, 1860), .20, 25), (18.6, 23.0, 'galerie', (785, 1330, 1580), (790, 890, 1500), .16, 30),
+      (23.0, 27.6, 'buero', (1350, 890, 1720), (2750, 930, 1640), .06, 30),
+      (27.6, TEND, 'abend', (700, 1290, 2060), (735, 1310, 1720), .20, 0)]
 TX = [(8.3, 11.6, 'ca. 150 m²', 'Halle + Lager im Erdgeschoß'), (14.9, 18.4, 'Großes Sektionaltor', '+ Fußbodenheizung'), (19.0, 22.8, 'Oben dein Büro', 'mit WC'),
       (23.4, 27.4, '7 Einheiten', 'direkt an der Stadtgrenze von Klagenfurt'), (28.6, TEND, 'Halle + Büro + Lager', 'zu vermieten')]
 FD = '/usr/share/fonts/opentype/inter/Inter-%s.otf'
@@ -17,15 +17,16 @@ def F(w, s): return ImageFont.truetype(FD % w, s)
 _c = {}
 def src(n):
     if n not in _c:
-        im = cv2.imread(f'{HERE}/fertig/{n}.jpg').astype(np.float32) / 255; d = cv2.imread(f'{HERE}/fertig/{n}_d.png', 0).astype(np.float32) / 255
+        dn = 'tor' if n == 'abend' else n
+        im = cv2.imread(f'{HERE}/fertig/{n}.jpg').astype(np.float32) / 255; d = cv2.imread(f'{HERE}/fertig/{dn}_d.png', 0).astype(np.float32) / 255
         d = cv2.resize(d, im.shape[1::-1], interpolation=cv2.INTER_CUBIC); _c[n] = (im, cv2.GaussianBlur(cv2.dilate(d, np.ones((45, 45), np.uint8)), (0, 0), 22))   # Tiefe über Kanten ziehen, sonst wellt die Dachkante
     return _c[n]
 Y, X = np.mgrid[0:H, 0:W].astype(np.float32); X -= W / 2 - .5; Y -= H / 2 - .5
-VG = 1 - .30 * np.clip((X / 760) ** 2 * .5 + (Y / 1150) ** 2 * .75, 0, 1)[..., None] ** 1.5
-SC = (np.clip((Y + H / 2 - 1180) / 420, 0, 1) ** 1.3 * .62)[..., None]
+VG = 1 - .17 * np.clip((X / 760) ** 2 * .5 + (Y / 1150) ** 2 * .75, 0, 1)[..., None] ** 1.5
+SC = (np.clip((Y + H / 2 - 1180) / 420, 0, 1) ** 1.3 * .50)[..., None]
 def ease(k): return k * .75 + .25 * k * k * (3 - 2 * k)
 def shot(i, t):
-    a, b, n, A, B, tz, tx = SH[i]; k = ease((t - a) / (b - a)); im, d = src(n); cx, cy, h = [p + (q - p) * k for p, q in zip(A, B)]
+    a, b, n, A, B, tz, tx = SH[i]; k = ease((t - a) / (b - a)); im, d = src(n); g = 1 if im.shape[1] > 3000 else im.shape[1] / 1294; cx, cy, h = [(p + (q - p) * k) * g for p, q in zip(A, B)]; tx = tx * g
     s = h / H; cx += s * (2.2 * np.sin(t * 1.7) + 1.3 * np.sin(t * 2.9 + 1)); cy += s * (2.0 * np.sin(t * 1.3 + 2) + 1.2 * np.sin(t * 3.3))    # ganz leichte Handkamera
     mx, my = cx + X * s, cy + Y * s; ux, uy = mx, my
     for _ in range(3):
@@ -35,7 +36,7 @@ def grade(x, i):
     bl = cv2.resize(x, (270, 480), interpolation=cv2.INTER_AREA); hi = np.clip(bl - .72, 0, 1); hi = cv2.resize(cv2.GaussianBlur(hi, (0, 0), 14), (W, H), interpolation=cv2.INTER_LINEAR); x = x + hi * .55   # weiche Lichter
     l = x @ np.array([.114, .587, .299], np.float32); l = l[..., None]
     x = l + (x - l) * 1.10; x = x * .94 + .015;
-    s = np.clip(x, 0, 1); x = s + .16 * (s * s * (3 - 2 * s) - s) * 2                                                       # Filmkurve
+    s = np.clip(x, 0, 1); x = s + .09 * (s * s * (3 - 2 * s) - s) * 2                                                       # Filmkurve
     sh = np.clip(1 - l * 1.7, 0, 1); hl = np.clip(l * 1.5 - .5, 0, 1); x = x + sh * np.array([.018, .004, -.010], np.float32) + hl * np.array([-.022, .004, .016], np.float32)
     return x * VG
 def light(x, t):
@@ -58,7 +59,7 @@ def super_(im, t):
         im = Image.alpha_composite(im.convert('RGBA'), lay).convert('RGB')
     return im
 def endcard(brand, k):
-    b = _c.setdefault('eb', cv2.GaussianBlur(grade(shot(8, TEND - .01), 8), (0, 0), 16) * .34); z = 1 + .03 * k; b = cv2.resize(b, None, fx=z, fy=z)[int(H * (z - 1) / 2):, int(W * (z - 1) / 2):][:H, :W]
+    b = _c.setdefault('eb', cv2.GaussianBlur(grade(shot(len(SH) - 1, TEND - .01), len(SH) - 1), (0, 0), 16) * .42); z = 1 + .03 * k; b = cv2.resize(b, None, fx=z, fy=z)[int(H * (z - 1) / 2):, int(W * (z - 1) / 2):][:H, :W]
     im = Image.fromarray((b[..., ::-1].clip(0, 1) * 255).astype(np.uint8)).convert('RGBA'); d = ImageDraw.Draw(im)
     lg = Image.open(os.path.join(HERE, '..', 'logo.png' if brand == 's' else 'russinov_logo.png')).convert('RGBA'); bg = Image.new('RGBA', lg.size, 'white'); bg.alpha_composite(lg); lg = bg.convert('RGB'); r = min(420 / lg.width, 260 / lg.height); lg = lg.resize((int(lg.width * r), int(lg.height * r)), Image.LANCZOS)
     x, y = (W - lg.width) // 2, 440; d.rounded_rectangle([x - 44, y - 34, x + lg.width + 44, y + lg.height + 34], 22, fill='white'); im.paste(lg, (x, y))
@@ -73,11 +74,10 @@ def frame(t, brand='s'):
         k = (t - TEND) / .5; return im if k >= 1 else Image.blend(frame(TEND - .001), im, k)
     i = next(j for j, s in enumerate(SH) if s[0] <= t < s[1]); x = shot(i, t)
     if i == 0: x = light(x, t)
-    if SH[i][2] == 'oben': x = x ** .74 * np.array([.90, .99, 1.05], np.float32)
-    x = grade(x * {'tor': 1.12, 'galerie': 1.08}.get(SH[i][2], 1), i); s = max((min(1, max(0, (t - a) / .5)) * min(1, max(0, (b - t) / .3 if b < TEND else 1)) for a, b, *_ in TX), default=0); x = x * (1 - SC * (.25 + .75 * s))
-    x = x + np.random.default_rng(int(t * FPS) + 7).standard_normal((H, W, 1)).astype(np.float32) * .011                    # Filmkorn
+    x = grade(x, i); s = max((min(1, max(0, (t - a) / .5)) * min(1, max(0, (b - t) / .3 if b < TEND else 1)) for a, b, *_ in TX), default=0); x = x * (1 - SC * s)
+    x = x + np.random.default_rng(int(t * FPS) + 7).standard_normal((H, W, 1)).astype(np.float32) * .008                    # Filmkorn
     if t < .35: x = x * (t / .35)
-    im = super_(Image.fromarray((x[..., ::-1].clip(0, 1) * 255).astype(np.uint8)), t); d = ImageDraw.Draw(im, 'RGBA'); d.text((540, 1768), 'Visualisierung auf Basis echter Fotos', font=F('Medium', 27), fill=(255, 255, 255, 190), anchor='mm'); return im
+    im = super_(Image.fromarray((x[..., ::-1].clip(0, 1) * 255).astype(np.uint8)), t); d = ImageDraw.Draw(im, 'RGBA'); d.text((541, 1770), 'Visualisierung auf Basis echter Fotos', font=F('Medium', 27), fill=(0, 0, 0, 120), anchor='mm'); d.text((540, 1768), 'Visualisierung auf Basis echter Fotos', font=F('Medium', 27), fill=(255, 255, 255, 190), anchor='mm'); return im
 def one(a): i, b = a; frame(i / FPS, b).save(f'{OUT}/{b if i / FPS >= TEND else "f"}{i:05d}.jpg', quality=95, subsampling=0)
 def audio(b):
     sys.path.insert(0, os.path.join(ROOT, 'audio')); import sound as S
