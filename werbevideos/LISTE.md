@@ -43,6 +43,7 @@ Jedes Video steht für sich (keine Folgennummern) und kann einzeln gepostet werd
 | 2026-12-20_Schneekugel_9x16.mp4 | 56 s | Startbild „zu vermieten“ (Schneekugel), dann „Die Schneekugel“ zum 4. Advent – echte Fotos in einer Schneekugel, jedes Schütteln zeigt ein neues Bild (Front, Halle, Tor, Fußbodenheizung, Galerie); Finale: Flug in die Kugel, Vollbild mit Schneefall „Frohe Weihnachten!“, Fakten, Anruf |
 | 2026-12-21_kuerzesterTag_9x16.mp4 | 56 s | Startbild „zu vermieten“ (Front im Abendrot, Fenster leuchten), dann „Der kürzeste Tag“ zur Wintersonnenwende – Zeitraffer über der echten Front: Sonnenaufgang, Wintersonne, Abendrot, Nacht mit leuchtenden Torfenstern; Finale: Sonne geht wieder auf „Ab morgen: Tage werden länger!“, Fakten, Anruf |
 | 2026-12-22_Postkarte_9x16.mp4 | 56 s | Startbild „zu vermieten“ (Postkarte), dann „Die Postkarte“ – Retro-Karte „Grüße aus EBENTHAL“, Buchstaben mit echten Fotos gefüllt, Fotos wachsen aus den Buchstaben zum Vollbild (Front, Halle, Tor, Fußbodenheizung, Galerie); Rückseite wird beschrieben, Briefmarke + Poststempel, Fakten, Anruf |
+| 2026-12-23_Kalender_9x16.mp4 | 56 s | Startbild „zu vermieten“ (Abreißkalender), dann „Der Abreißkalender“ – Seiten 24.–28. Dez. mit echten Fotos + Fakten werden abgerissen, Seitenwirbel bis 2027 „Bezug voraussichtl. Q1/Q2 2027“, Fakten, Anruf |
 
 Neue tägliche Videos werden hier als `JJJJ-MM-TT_<Titel>_9x16.mp4` ergänzt und in dieser Liste eingetragen.
 
