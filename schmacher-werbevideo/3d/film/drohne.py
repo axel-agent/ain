@@ -15,9 +15,9 @@ def raw(i):
     a = rd(i); j = i + 1 if os.path.exists(f'{SRC}/f{i + 1:05d}.jpg') else i - 1; b = rd(j); h, w = a.shape[:2]
     if b is not None:   # 180°-Verschluss: entlang der Bewegung mitteln
         g = [cv2.cvtColor(cv2.resize(q, (w // 3, h // 3), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY) for q in (a, b)]
-        fl = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM).calc(g[0], g[1], None); fl = cv2.resize(cv2.GaussianBlur(fl, (0, 0), 3), (w, h)) * 3
-        y, x = np.mgrid[0:h, 0:w].astype(np.float32); s = np.zeros(a.shape, np.float32); N = 7
-        for k in np.linspace(-.22, .22, N): s += cv2.remap(a, x + fl[..., 0] * np.float32(k), y + fl[..., 1] * np.float32(k), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        fl = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM).calc(g[0], g[1], None); fl = cv2.resize(cv2.GaussianBlur(cv2.blur(np.dstack([cv2.medianBlur(fl[..., c], 5) for c in (0, 1)]), (41, 41)), (0, 0), 16), (w, h)) * 3
+        y, x = np.mgrid[0:h, 0:w].astype(np.float32); s = np.zeros(a.shape, np.float32); N = 7; am = float(np.interp(i / FPS, [19.8, 20.5, 21.3, 21.9, 26.6, 27.0, 28.0, 28.5], [.18, .02, .02, .18, .18, .03, .03, .18]))   # an der Torkante kaum Unschärfe
+        for k in np.linspace(-am, am, N): s += cv2.remap(a, x + fl[..., 0] * np.float32(k), y + fl[..., 1] * np.float32(k), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
         a = s / N
     x = cv2.resize(a.astype(np.float32), (W, H), interpolation=cv2.INTER_LANCZOS4) / 255
     return x + .35 * (x - cv2.GaussianBlur(x, (0, 0), 1.1))
