@@ -247,3 +247,9 @@ xa7|Schmacher Solutions wünscht dir frohe Weihnachten.
 xb1|Ein Abend für Ruhe, für Wärme und für Zeit miteinander.
 xb2|Und überall gehen die Lichter an.
 xb3|Schmacher Solutions wünscht dir und deiner Familie frohe Weihnachten.
+xc1|Heiliger Abend. Und plötzlich geht das Tor auf.
+xc2|Schmacher Solutions wünscht dir und deiner Familie frohe Weihnachten!
+ho1|Ho! Ho! Ho!
+ho2|Hooo, hooo, hooo! Frohe Weihnachten!
+xc1|Heiliger Abend. Pssst! Hörst du das?
+xc2|Frohe Weihnachten wünscht dir Schmacher Solutions!
