@@ -244,3 +244,6 @@ xa4|Circa hundertfünfzig Quadratmeter. Und Fußbodenheizung.
 xa5|Unten Halle und Lager. Oben dein Büro.
 xa6|Platz für alles, was du dir vorgenommen hast.
 xa7|Schmacher Solutions wünscht dir frohe Weihnachten.
+xb1|Ein Abend für Ruhe, für Wärme und für Zeit miteinander.
+xb2|Und überall gehen die Lichter an.
+xb3|Schmacher Solutions wünscht dir und deiner Familie frohe Weihnachten.

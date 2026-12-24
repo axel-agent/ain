@@ -46,7 +46,7 @@ Jedes Video steht für sich (keine Folgennummern) und kann einzeln gepostet werd
 | 2026-12-23_Kalender_9x16.mp4 | 56 s | Startbild „zu vermieten“ (Abreißkalender), dann „Der Abreißkalender“ – Seiten 24.–28. Dez. mit echten Fotos + Fakten werden abgerissen, Seitenwirbel bis 2027 „Bezug voraussichtl. Q1/Q2 2027“, Fakten, Anruf |
 | 2026-12-23_Werbefilm_9x16.mp4 | 43 s | Werbefilm „Die neue Halle“ – Realfilm-Stil, fertig retuschierte echte Fotos, Kamerafahrten, neuer Sprecher |
 | 2026-12-23_Drohnenflug_9x16.mp4 | 48 s | Drohnenflug „Steig ein“ – in einem Zug um den Park, durchs Tor in die Halle, umdrehen, hinaus und Blick von oben (3D-Visualisierung) |
-| 2026-12-24_HeiligerAbend_9x16.mp4 | 44 s | Heiliger Abend: verschneite Hallen in der Dämmerung, in einer Halle geht das Licht an, Blick hinein, am Ende leuchten die Fenster der ganzen Reihe – „Frohe Weihnachten“ (Visualisierung auf Basis echter Fotos) |
+| 2026-12-24_FroheWeihnachten_9x16.mp4 | 40 s | Reiner Weihnachtsgruß (keine Werbung): verschneite, festlich geschmückte Halle, Lichter gehen an, „Frohe Weihnachten wünscht Schmacher Solutions“ |
 
 Neue tägliche Videos werden hier als `JJJJ-MM-TT_<Titel>_9x16.mp4` ergänzt und in dieser Liste eingetragen.
 
