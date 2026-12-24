@@ -237,3 +237,10 @@ dr4|Und jetzt: durchs Tor, mitten hinein.
 dr5|Circa hundertfünfzig Quadratmeter, mit Fußbodenheizung. Oben dein Büro.
 dr6|Einmal umdrehen, und wieder hinaus.
 dr7|Dein neuer Standort. Jetzt zu vermieten.
+xa1|Heiliger Abend. Draußen wird es still.
+xa2|Doch in einer Halle brennt noch Licht.
+xa3|Stell dir vor, es ist deine.
+xa4|Circa hundertfünfzig Quadratmeter. Und Fußbodenheizung.
+xa5|Unten Halle und Lager. Oben dein Büro.
+xa6|Platz für alles, was du dir vorgenommen hast.
+xa7|Schmacher Solutions wünscht dir frohe Weihnachten.
