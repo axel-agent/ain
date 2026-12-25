@@ -253,3 +253,9 @@ ho1|Ho! Ho! Ho!
 ho2|Hooo, hooo, hooo! Frohe Weihnachten!
 xc1|Heiliger Abend. Pssst! Hörst du das?
 xc2|Frohe Weihnachten wünscht dir Schmacher Solutions!
+xd1|Christtag. Alles schläft noch.
+xd2|Alles? Nicht ganz!
+xd3|Da hat doch einer glatt den Abflug verschlafen!
+xd4|Ho, ho, hooo! Wo bleibst du denn?
+xd5|Einen schönen Christtag wünscht dir Schmacher Solutions!
+xd6|Ho, ho, ho! Na, wo bleibst du denn?
