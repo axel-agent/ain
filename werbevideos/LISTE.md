@@ -48,6 +48,7 @@ Jedes Video steht für sich (keine Folgennummern) und kann einzeln gepostet werd
 | 2026-12-23_Drohnenflug_9x16.mp4 | 48 s | Drohnenflug „Steig ein“ – in einem Zug um den Park, durchs Tor in die Halle, umdrehen, hinaus und Blick von oben (3D-Visualisierung) |
 | 2026-12-24_FroheWeihnachten_9x16.mp4 | 26 s | Weihnachtsgruß „Ho ho ho“ (keine Werbung): geschmückte Halle im Schnee, das Tor geht auf, der Weihnachtsmann fliegt mit sechs Rentieren heraus und vor dem Mond vorbei, „Frohe Weihnachten wünscht Schmacher Solutions“ |
 | 2026-12-25_Christtag_Langschlaefer_9x16.mp4 | 26 s | Christtagsgruß (keine Werbung), Fortsetzung vom 24.12.: Ein Rentier hat den Abflug verschlafen, steht im Sonnenaufgang noch in der geschmückten Halle und fliegt dem Schlitten nach |
+| 2026-12-26_Stefanitag_Packerl_9x16.mp4 | 26 s | Stefanitagsgruß (keine Werbung): Unterm Christbaum in der Halle ist ein Packerl übrig, „Für dich“. Es geht auf, goldene Sterne fliegen durchs Tor und werden am Nachthimmel zum Herz: Zeit |
 
 Neue tägliche Videos werden hier als `JJJJ-MM-TT_<Titel>_9x16.mp4` ergänzt und in dieser Liste eingetragen.
 

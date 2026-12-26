@@ -259,3 +259,8 @@ xd3|Da hat doch einer glatt den Abflug verschlafen!
 xd4|Ho, ho, hooo! Wo bleibst du denn?
 xd5|Einen schönen Christtag wünscht dir Schmacher Solutions!
 xd6|Ho, ho, ho! Na, wo bleibst du denn?
+xe1|Stefanitag. Ein Packerl ist noch übrig.
+xe2|Da steht: Für dich.
+xe3|Und drin ist das Schönste, was man schenken kann: Zeit.
+xe4|Zeit für die Familie. Für Freunde. Und für dich.
+xe5|Einen schönen Stefanitag wünscht dir Schmacher Solutions.
