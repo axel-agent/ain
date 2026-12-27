@@ -3,7 +3,7 @@
 <style>
 :root{--bg:#111721;--or:#f0801e;--or2:#d9680f;--grey:#a9b2c1}
 html,body{margin:0;width:1080px;height:1350px;overflow:hidden;font-family:Inter,sans-serif;background:var(--bg);color:#fff}
-.hero{position:absolute;left:0;top:0;width:1080px;height:640px;background-size:165% auto;background-position:62% 72%;filter:saturate(1.25) contrast(1.08)}
+.hero{position:absolute;left:0;top:0;width:1080px;height:640px;background-size:165% auto;background-position:62% 72%;background-repeat:no-repeat;filter:saturate(1.25) contrast(1.08)}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(17,23,33,0) 45%,rgba(17,23,33,.75) 75%,#111721 98%)}
 .logo{position:absolute;left:36px;top:34px;background:#fff;border-radius:22px;padding:14px 22px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .logo img{height:78px;display:block}
@@ -59,6 +59,8 @@ document.getElementById('hero').style.backgroundImage = `url(${q.get('hero') || 
 if (q.get('cut')) document.getElementById('cut').src = q.get('cut');
 if (q.get('hs')) document.getElementById('hero').style.backgroundSize = q.get('hs');
 if (q.get('hp')) document.getElementById('hero').style.backgroundPosition = q.get('hp');
+for (const [k, i] of [['s1', 'h1'], ['s2', 'h2']]) if (q.get(k)) document.getElementById(i).style.fontSize = q.get(k) + 'px';
+if (q.get('ht')) document.querySelector('.hl').style.top = q.get('ht') + 'px';
 document.getElementById('kick').textContent = q.get('kick') || 'Gewerbepark Klagenfurt-Ebenthal';
 document.getElementById('h1').textContent = q.get('h1') || 'HALLE + BÜRO + LAGER';
 document.getElementById('h2').textContent = q.get('h2') || 'ZU VERMIETEN';
@@ -66,4 +68,6 @@ document.getElementById('ck').textContent = r ? 'IHR MAKLER · JETZT ANRUFEN' : 
 document.getElementById('num').textContent = r ? '0463 203520' : '0664 1200745';
 document.getElementById('web').innerHTML = 'Miete auf Anfrage<br>' + (r ? 'www.russinov.at' : 'www.gewerbepark-klagenfurt.at');
 document.getElementById('addr').innerHTML = 'Josef-Madersperger-Str. 2 · 9065 Ebenthal bei Klagenfurt' + (q.get('v') ? '<br>' + (r ? 'Russinov Immobilien · www.russinov.at' : 'Schmacher Solutions GmbH · www.gewerbepark-klagenfurt.at') : '');
+if (q.get('note')) document.getElementById('addr').innerHTML += (q.get('v') ? '<br>' : ' · ') + q.get('note');
+if (q.get('note') && q.get('v')) Object.assign(document.getElementById('addr').style, { top: '1811px', fontSize: '24px', lineHeight: 1.35 });
 </script></body></html>

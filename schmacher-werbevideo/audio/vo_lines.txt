@@ -264,3 +264,11 @@ xe2|Da steht: Für dich.
 xe3|Und drin ist das Schönste, was man schenken kann: Zeit.
 xe4|Zeit für die Familie. Für Freunde. Und für dich.
 xe5|Einen schönen Stefanitag wünscht dir Schmacher Solutions.
+xf1|Stell dir vor, das ist deine Halle.
+xf2|Onlineshop? Regale rein, Packtisch auf, und los geht's.
+xf3|Elektriker? Alles griffbereit, vom Kabel bis zur Klemme.
+xf4|Installateur? Hier hat jedes Rohr seinen Platz.
+xf5|Oben dein Büro, unten dein Lager.
+xf6|Tor auf, und dein Tag beginnt.
+xf7|Sieben neue Einheiten, direkt an der Stadtgrenze von Klagenfurt.
+xf8|Und wie schaut dein Betrieb hier aus?
