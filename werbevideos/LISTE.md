@@ -50,6 +50,7 @@ Jedes Video steht für sich (keine Folgennummern) und kann einzeln gepostet werd
 | 2026-12-25_Christtag_Langschlaefer_9x16.mp4 | 26 s | Christtagsgruß (keine Werbung), Fortsetzung vom 24.12.: Ein Rentier hat den Abflug verschlafen, steht im Sonnenaufgang noch in der geschmückten Halle und fliegt dem Schlitten nach |
 | 2026-12-26_Stefanitag_Packerl_9x16.mp4 | 26 s | Stefanitagsgruß (keine Werbung): Unterm Christbaum in der Halle ist ein Packerl übrig, „Für dich“. Es geht auf, goldene Sterne fliegen durchs Tor und werden am Nachthimmel zum Herz: Zeit |
 | 2026-12-27_Drei_Betriebe_9x16.mp4 | 42 s | Werbefilm: In der leeren echten Halle richten sich nacheinander ein Onlineshop, ein Elektriker und ein Installateur ein. „Und wie schaut dein Betrieb hier aus?“ |
+| 2026-12-28_Der_kleine_Anstoss_9x16.mp4 | 38 s | Werbefilm: Ein Handy läutet, Kartons fallen wie Dominosteine: Anruf, Termin, Handschlag, Schlüssel, Einzug. Dann geht das große Sektionaltor auf |
 
 Neue tägliche Videos werden hier als `JJJJ-MM-TT_<Titel>_9x16.mp4` ergänzt und in dieser Liste eingetragen.
 

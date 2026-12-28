@@ -272,3 +272,12 @@ xf5|Oben dein Büro, unten dein Lager.
 xf6|Tor auf, und dein Tag beginnt.
 xf7|Sieben neue Einheiten, direkt an der Stadtgrenze von Klagenfurt.
 xf8|Und wie schaut dein Betrieb hier aus?
+xg1|Manchmal braucht es nur einen kleinen Anstoß.
+xg2|Ein Anruf.
+xg3|Ein Termin.
+xg4|Ein Handschlag.
+xg5|Und du ziehst ein.
+xg7|Tor auf für deinen Betrieb!
+xg8|Unten Platz zum Arbeiten, oben dein Büro.
+xg9|Sieben neue Einheiten in Klagenfurt-Ebenthal.
+xg10|Den kleinen Anstoß machst du.

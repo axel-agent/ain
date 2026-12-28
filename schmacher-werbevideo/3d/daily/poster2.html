@@ -60,6 +60,7 @@ if (q.get('cut')) document.getElementById('cut').src = q.get('cut');
 if (q.get('hs')) document.getElementById('hero').style.backgroundSize = q.get('hs');
 if (q.get('hp')) document.getElementById('hero').style.backgroundPosition = q.get('hp');
 for (const [k, i] of [['s1', 'h1'], ['s2', 'h2']]) if (q.get(k)) document.getElementById(i).style.fontSize = q.get(k) + 'px';
+if (q.get('fg')) { const [u, l, t, h] = q.get('fg').split(','), g = new Image(); g.src = u; g.style.cssText = `position:absolute;left:${l}px;top:${t}px;height:${h}px;filter:drop-shadow(-14px 18px 22px rgba(0,0,0,.55))`; document.querySelector('.hl').before(g); }
 if (q.get('ht')) document.querySelector('.hl').style.top = q.get('ht') + 'px';
 document.getElementById('kick').textContent = q.get('kick') || 'Gewerbepark Klagenfurt-Ebenthal';
 document.getElementById('h1').textContent = q.get('h1') || 'HALLE + BÜRO + LAGER';
