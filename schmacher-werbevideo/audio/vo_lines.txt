@@ -281,3 +281,9 @@ xg7|Tor auf für deinen Betrieb!
 xg8|Unten Platz zum Arbeiten, oben dein Büro.
 xg9|Sieben neue Einheiten in Klagenfurt-Ebenthal.
 xg10|Den kleinen Anstoß machst du.
+xh1|Jede gute Idee braucht Platz zum Fliegen.
+xh2|Zum Beispiel hier, auf rund hundertfünfzig Quadratmetern.
+xh3|Tor auf, und raus in die Welt!
+xh4|Oben dein Büro, unten deine Halle.
+xh5|Sieben neue Einheiten, direkt bei Klagenfurt.
+xh6|Und wo landet deine Idee?
