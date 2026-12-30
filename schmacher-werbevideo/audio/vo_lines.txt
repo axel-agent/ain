@@ -287,3 +287,10 @@ xh3|Tor auf, und raus in die Welt!
 xh4|Oben dein Büro, unten deine Halle.
 xh5|Sieben neue Einheiten, direkt bei Klagenfurt.
 xh6|Und wo landet deine Idee?
+xi1|Dein Vorsatz fürs neue Jahr: abnehmen?
+xi2|Aber doch nicht dein Betrieb!
+xi3|Der darf zunehmen. Und zwar an Platz.
+xi4|Ein Büro dazu.
+xi5|Ein großes Tor dazu.
+xi6|Sieben neue Einheiten, direkt an der Stadtgrenze von Klagenfurt.
+xi7|Der beste Vorsatz fürs neue Jahr: mehr Platz.

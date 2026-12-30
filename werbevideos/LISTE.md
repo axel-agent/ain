@@ -52,6 +52,7 @@ Jedes Video steht für sich (keine Folgennummern) und kann einzeln gepostet werd
 | 2026-12-27_Drei_Betriebe_9x16.mp4 | 42 s | Werbefilm: In der leeren echten Halle richten sich nacheinander ein Onlineshop, ein Elektriker und ein Installateur ein. „Und wie schaut dein Betrieb hier aus?“ |
 | 2026-12-28_Der_kleine_Anstoss_9x16.mp4 | 38 s | Werbefilm: Ein Handy läutet, Kartons fallen wie Dominosteine: Anruf, Termin, Handschlag, Schlüssel, Einzug. Dann geht das große Sektionaltor auf |
 | 2026-12-29_Papierflieger_9x16.mp4 | 37 s | Werbefilm: Ein Papierflieger aus dem Hallenplan macht einen Looping in der Halle, saust durchs aufgehende Tor, die Fassade entlang und landet am Abend. „Wo landet deine Idee?“ |
+| 2026-12-30_Zunehmen-erlaubt_9x16.mp4 | 39 s | Werbefilm: Neujahrsvorsatz abnehmen? Nicht der Betrieb! Auf einer Riesenwaage in der Halle steigt die Anzeige bis ca. 150 m². „Zunehmen erlaubt!“ |
 
 Neue tägliche Videos werden hier als `JJJJ-MM-TT_<Titel>_9x16.mp4` ergänzt und in dieser Liste eingetragen.
 
