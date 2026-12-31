@@ -1,0 +1,100 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Ton an Titel</title>
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:Inter,sans-serif;color:#fff}
+.t{position:absolute;inset:0;display:none}.t.on{display:block}
+.box{position:absolute;left:80px;right:80px}
+.kick{display:inline-block;background:#f2b31b;color:#0f182a;font-weight:900;letter-spacing:.16em;text-transform:uppercase;font-size:30px;padding:14px 28px;border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.big{font-weight:300;font-size:104px;line-height:1.0;letter-spacing:-.025em;text-shadow:0 6px 40px rgba(0,0,0,.6),0 2px 4px rgba(0,0,0,.45);margin-top:26px}
+.big b{font-weight:900}
+.scrimB{position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(rgba(5,10,20,0),rgba(5,10,20,.5) 45%,rgba(5,10,20,.8))}
+.scrimT{position:absolute;left:0;right:0;top:0;height:800px;background:linear-gradient(rgba(5,10,20,.7),rgba(5,10,20,.35) 55%,rgba(5,10,20,0))}
+.item{display:flex;align-items:center;gap:26px;background:rgba(255,255,255,.96);color:#0f182a;border-radius:30px;padding:26px 34px;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.item .ck{width:76px;height:76px;border-radius:50%;background:#2fae4e;color:#fff;font-size:50px;font-weight:900;display:flex;align-items:center;justify-content:center;flex:none}
+.item b{display:block;font-size:48px;font-weight:900;line-height:1.05}.item span{display:block;font-size:30px;font-weight:600;color:#4a5263;margin-top:6px}
+.facts{position:absolute;left:70px;right:70px;top:360px;background:rgba(255,255,255,.97);border-radius:40px;padding:54px 56px 44px;color:#0f182a;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.facts .k{font-weight:900;letter-spacing:.14em;color:#c2602a;font-size:28px;text-transform:uppercase}
+.facts h2{margin:12px 0 26px;font-size:80px;line-height:1.0;font-weight:900;letter-spacing:-.02em}.facts h2 span{color:#e07a2c}
+.facts li{list-style:none;font-size:42px;font-weight:700;padding:18px 0;border-top:2px solid #e8eaee;display:flex;gap:20px;align-items:center}
+.facts li i{font-style:normal;width:52px;height:52px;border-radius:50%;background:#2fae4e;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;flex:none}
+.facts ul{margin:0;padding:0}
+.cl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 70px}
+.tags{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-bottom:46px}
+.tags div{background:#fff;color:#0f182a;font-weight:900;font-size:40px;padding:16px 30px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.tags div:nth-child(1){background:#f2b31b}.tags div:nth-child(2){background:#5aa7ff;color:#fff}.tags div:nth-child(3){background:#e07a2c;color:#fff}
+.end{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#fbfbfc 0%,#eef0f3 65%,#dfe3e8 100%);color:#0f182a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 60px}
+.end img{width:500px}
+.end .zv{margin-top:46px;font-weight:900;font-size:76px;line-height:1.02;letter-spacing:-.02em;text-transform:uppercase}.end .zv span{color:#e07a2c}
+.end .sub{margin-top:18px;font-size:38px;font-weight:700;color:#3a4252}
+.end .call{margin-top:48px;background:linear-gradient(#e07a2c,#c2602a);color:#fff;border-radius:34px;padding:28px 60px 34px;box-shadow:0 18px 50px rgba(194,96,42,.45)}
+.end .call .k{font-weight:800;letter-spacing:.2em;font-size:30px;text-transform:uppercase}
+.end .call .n{font-weight:900;font-size:110px;line-height:1.05;white-space:nowrap}
+.end .web{font-weight:700;font-size:38px;margin-top:40px}.end .addr{font-size:30px;color:#6b7280;margin-top:8px}
+.tc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 60px}
+.tr{font-weight:200;font-size:64px;letter-spacing:.22em;text-transform:uppercase;line-height:1.35;text-shadow:0 0 30px rgba(255,190,120,.35)}
+.tr b{font-weight:800}
+.cap{position:absolute;left:0;right:0;top:1688px;text-align:center;font-weight:300;font-size:46px;letter-spacing:.2em;text-transform:uppercase}
+.cap b{font-weight:900;color:#f0801e}
+.mt{font-weight:900;font-size:120px;letter-spacing:.06em;line-height:.95;text-shadow:0 0 60px rgba(240,128,30,.55),0 8px 30px rgba(0,0,0,.6)}
+.mt small{display:block;font-weight:300;font-size:52px;letter-spacing:.42em;margin-top:24px;color:#ffd3a6}
+.dem{font-weight:300;font-size:40px;letter-spacing:.4em;color:#f0801e;margin-bottom:34px}
+
+.kw{position:absolute;left:0;right:0;top:760px;text-align:center;font-weight:900;font-size:176px;letter-spacing:-.03em;line-height:1;text-shadow:0 10px 0 rgba(0,0,0,.35),0 0 60px rgba(0,0,0,.55)}
+.kw.o{color:#f0801e;text-shadow:0 10px 0 rgba(60,20,0,.45),0 0 60px rgba(0,0,0,.55)}
+.hook{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hook .a{font-weight:900;font-size:210px;letter-spacing:-.03em;line-height:1}
+.hook .b{margin-top:26px;background:#f0801e;color:#fff;font-weight:900;font-size:64px;letter-spacing:.12em;padding:12px 34px;border-radius:16px}
+.loc{position:absolute;left:0;right:0;top:300px;text-align:center}
+.loc .s{font-weight:700;font-size:42px;letter-spacing:.34em;text-transform:uppercase;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+.loc .m{font-weight:900;font-size:108px;letter-spacing:-.02em;line-height:1;margin-top:12px;text-shadow:0 8px 0 rgba(0,0,0,.3),0 0 50px rgba(0,0,0,.5)}
+.loc .m span{color:#f0801e}
+.pill{display:inline-block;margin-top:34px;background:#111721;border:4px solid #f0801e;color:#fff;font-weight:900;font-size:46px;padding:16px 36px;border-radius:999px}
+.dk{position:absolute;left:60px;right:60px;top:330px;background:#111721;border-radius:40px;padding:56px 54px 40px;box-shadow:0 30px 80px rgba(0,0,0,.55);border:3px solid rgba(240,128,30,.6)}
+.dk .k{display:inline-block;background:#f0801e;color:#fff;font-weight:900;font-size:30px;letter-spacing:.14em;padding:10px 22px;border-radius:10px;text-transform:uppercase}
+.dk h2{margin:22px 0 22px;font-size:86px;line-height:1.0;font-weight:900;letter-spacing:-.02em}.dk h2 span{color:#f0801e}
+.dk li{list-style:none;font-size:44px;font-weight:800;padding:18px 0;border-top:2px solid rgba(255,255,255,.12);display:flex;gap:22px;align-items:center}
+.dk li i{font-style:normal;width:56px;height:56px;border-radius:50%;background:#f0801e;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;flex:none}
+.dk ul{margin:0;padding:0}
+.pq{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.pq .a{font-weight:300;font-size:120px;line-height:1}.pq .b{font-weight:900;font-size:150px;line-height:1.05;color:#f0801e;letter-spacing:-.02em}
+
+.cap2{position:absolute;left:0;right:0;top:250px;text-align:center}
+.cap2 .a{display:inline-block;background:rgba(17,23,33,.88);border:3px solid #f0801e;font-weight:900;font-size:74px;letter-spacing:-.01em;padding:22px 44px;border-radius:24px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.cap2 .a span{color:#f0801e}
+.dn{position:absolute;left:70px;right:70px;top:1330px}
+.dn .w{font-weight:900;font-size:150px;letter-spacing:-.03em;line-height:1;text-shadow:0 10px 0 rgba(0,0,0,.3),0 0 60px rgba(0,0,0,.55)}
+.dn .w span{color:#f0801e}
+.dn .bar{width:220px;height:16px;background:#f0801e;border-radius:8px;margin:26px 0 22px}
+.dn .s{display:inline-block;background:rgba(17,23,33,.85);font-weight:800;font-size:44px;padding:14px 26px;border-radius:14px}
+
+.nb{position:absolute;left:70px;right:70px;top:1300px}
+.nb .k{display:inline-block;background:#f0801e;color:#fff;font-weight:900;font-size:34px;letter-spacing:.2em;padding:10px 22px;border-radius:10px;text-transform:uppercase;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.nb .w{font-weight:900;font-size:150px;letter-spacing:-.03em;line-height:1;margin-top:18px;text-shadow:0 10px 0 rgba(0,0,0,.3),0 0 60px rgba(0,0,0,.55)}
+.nb .w span{color:#f0801e}
+.nb .s{display:inline-block;margin-top:22px;background:rgba(17,23,33,.85);font-weight:800;font-size:44px;padding:14px 26px;border-radius:14px}
+.bx{position:absolute;right:50px;top:130px;background:rgba(17,23,33,.78);border:2px solid rgba(255,255,255,.35);font-weight:700;font-size:30px;letter-spacing:.12em;text-transform:uppercase;padding:10px 20px;border-radius:999px}
+
+.snd .w{font-style:italic}
+.wv{display:inline-flex;gap:8px;align-items:center;height:60px;vertical-align:middle;margin-right:18px}.wv i{display:block;width:10px;border-radius:5px;background:#f0801e}
+</style></head><body>
+<div class="t" id="h1"><div class="scrimT" style="height:1100px"></div><div class="hook" style="justify-content:flex-start;padding-top:330px"><div class="a" style="font-size:96px">🔊</div><div class="a">TON AN!</div><div class="b">So klingt deine Halle</div></div></div>
+<div class="t" id="bx"><div class="bx">Beispiel-Einrichtung</div></div>
+
+<div class="t" id="s1"><div class="scrimB" style="height:780px;opacity:.85"></div><div class="nb snd"><div class="k">🔊 Hör mal</div><div class="w"><span>Surrrr …</span></div><div class="s">Großes elektrisches Sektionaltor</div></div></div>
+<div class="t" id="s2"><div class="scrimB" style="height:780px;opacity:.85"></div><div class="nb snd"><div class="k">🔊 Hör mal</div><div class="w"><span>Brummm …</span></div><div class="s">Mit dem Transporter direkt hinein</div></div></div>
+<div class="t" id="s3"><div class="scrimB" style="height:780px;opacity:.85"></div><div class="nb snd"><div class="k">🔊 Hör mal</div><div class="w"><span>Plopp.</span></div><div class="s">Lager unten · Platz für deine Ware</div></div></div>
+<div class="t" id="s4"><div class="scrimB" style="height:780px;opacity:.85"></div><div class="nb snd"><div class="k">🔊 Hör mal</div><div class="w"><span>Tapp, tapp.</span></div><div class="s">Über die Stiege rauf ins Büro</div></div></div>
+<div class="t" id="s5"><div class="scrimB" style="height:780px;opacity:.85"></div><div class="nb snd"><div class="k">🔊 Hör mal</div><div class="w"><span>Klack-klack.</span></div><div class="s">Büro oben mit Fensterband</div></div></div>
+<div class="t" id="s6"><div class="scrimB" style="height:780px;opacity:.85"></div><div class="nb snd"><div class="k">🔊 Hör mal</div><div class="w"><span>Zzzsch …</span></div><div class="s">Anschluss für die Kaffeeküche</div></div></div>
+<div class="t" id="s7"><div class="scrimB" style="height:780px;opacity:.85"></div><div class="nb snd"><div class="k">🔊 Und das?</div><div class="w"><span>Psst …</span></div><div class="s">Fußbodenheizung – lautlos warm</div></div></div>
+<div class="t" id="s8"><div class="scrimB" style="height:780px;opacity:.85"></div><div class="nb snd"><div class="k">🔊 Hör mal</div><div class="w"><span>Klack.</span></div><div class="s">Parkplatz direkt vor der Tür</div></div></div>
+<div class="t" id="s9"><div class="scrimB" style="height:780px;opacity:.85"></div><div class="nb snd"><div class="k">🔊 Hör mal</div><div class="w"><span>Klick.</span></div><div class="s">Kunden kommen vorne rein</div></div></div>
+<div class="t" id="loc"><div class="loc"><div class="s">Gewerbepark</div><div class="m">Klagenfurt-<br><span>Ebenthal</span></div><div class="pill">Halle + Büro + Lager zu vermieten</div></div></div>
+<div class="t" id="fx"><div class="dk"><div class="k">7 Hallen mit Büro · Neubau</div><h2>Halle + Büro + Lager<br><span>zu vermieten</span></h2>
+<ul><li><i>✓</i>Je ca. 150 m² Nutzfläche</li><li><i>✓</i>Unten Halle, oben Büro mit WC</li><li><i>✓</i>Großes Sektionaltor</li><li><i>✓</i>Fußbodenheizung</li><li><i>✓</i>Bezug voraussichtl. Q1/Q2 2027</li></ul></div></div><div class="t" id="end_s"><div class="end"><img src="../logo.png"><div class="zv">Halle + Büro + Lager<br><span>zu vermieten</span></div><div class="sub">7 Einheiten je ca. 150 m² · Klagenfurt-Ebenthal</div>
+<div class="call"><div class="k">Jetzt anrufen</div><div class="n">0664 1200745</div></div><div class="web">www.gewerbepark-klagenfurt.at</div><div class="addr">Josef-Madersperger-Str. 2 · 9065 Ebenthal</div></div></div>
+<div class="t" id="end_r"><div class="end"><img src="../russinov_logo.png" style="width:440px"><div class="zv">Halle + Büro + Lager<br><span>zu vermieten</span></div><div class="sub">7 Einheiten je ca. 150 m² · Klagenfurt-Ebenthal</div>
+<div class="call"><div class="k">Ihr Makler · Jetzt anrufen</div><div class="n">0463 203520</div></div><div class="web">www.russinov.at</div><div class="addr">Josef-Madersperger-Str. 2 · 9065 Ebenthal</div></div></div>
+
+<div class="t" id="pq"><div class="pq"><div class="a" style="font-size:110px">Klingt nach<br>deinem</div><div class="b" style="margin-top:20px">Betrieb?</div></div></div>
+<script>const id=new URLSearchParams(location.search).get('s');if(id)document.getElementById(id).classList.add('on');</script>
+</body></html>

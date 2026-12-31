@@ -1,0 +1,1 @@
+alps_8k.jpg, alps_1k.exr, *_diff.jpg: Poly Haven (CC0). grass_foto.jpg: aus ez-tree (MIT, Daniel Greenheck).

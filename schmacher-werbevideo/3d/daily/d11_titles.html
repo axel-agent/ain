@@ -1,0 +1,83 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Advent Titel</title>
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:Inter,sans-serif;color:#fff}
+.t{position:absolute;inset:0;display:none}.t.on{display:block}
+.box{position:absolute;left:80px;right:80px}
+.kick{display:inline-block;background:#f2b31b;color:#0f182a;font-weight:900;letter-spacing:.16em;text-transform:uppercase;font-size:30px;padding:14px 28px;border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.big{font-weight:300;font-size:104px;line-height:1.0;letter-spacing:-.025em;text-shadow:0 6px 40px rgba(0,0,0,.6),0 2px 4px rgba(0,0,0,.45);margin-top:26px}
+.big b{font-weight:900}
+.scrimB{position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(rgba(5,10,20,0),rgba(5,10,20,.5) 45%,rgba(5,10,20,.8))}
+.scrimT{position:absolute;left:0;right:0;top:0;height:800px;background:linear-gradient(rgba(5,10,20,.7),rgba(5,10,20,.35) 55%,rgba(5,10,20,0))}
+.item{display:flex;align-items:center;gap:26px;background:rgba(255,255,255,.96);color:#0f182a;border-radius:30px;padding:26px 34px;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.item .ck{width:76px;height:76px;border-radius:50%;background:#2fae4e;color:#fff;font-size:50px;font-weight:900;display:flex;align-items:center;justify-content:center;flex:none}
+.item b{display:block;font-size:48px;font-weight:900;line-height:1.05}.item span{display:block;font-size:30px;font-weight:600;color:#4a5263;margin-top:6px}
+.facts{position:absolute;left:70px;right:70px;top:360px;background:rgba(255,255,255,.97);border-radius:40px;padding:54px 56px 44px;color:#0f182a;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.facts .k{font-weight:900;letter-spacing:.14em;color:#c2602a;font-size:28px;text-transform:uppercase}
+.facts h2{margin:12px 0 26px;font-size:80px;line-height:1.0;font-weight:900;letter-spacing:-.02em}.facts h2 span{color:#e07a2c}
+.facts li{list-style:none;font-size:42px;font-weight:700;padding:18px 0;border-top:2px solid #e8eaee;display:flex;gap:20px;align-items:center}
+.facts li i{font-style:normal;width:52px;height:52px;border-radius:50%;background:#2fae4e;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;flex:none}
+.facts ul{margin:0;padding:0}
+.cl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 70px}
+.tags{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-bottom:46px}
+.tags div{background:#fff;color:#0f182a;font-weight:900;font-size:40px;padding:16px 30px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.tags div:nth-child(1){background:#f2b31b}.tags div:nth-child(2){background:#5aa7ff;color:#fff}.tags div:nth-child(3){background:#e07a2c;color:#fff}
+.end{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#fbfbfc 0%,#eef0f3 65%,#dfe3e8 100%);color:#0f182a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 60px}
+.end img{width:500px}
+.end .zv{margin-top:46px;font-weight:900;font-size:76px;line-height:1.02;letter-spacing:-.02em;text-transform:uppercase}.end .zv span{color:#e07a2c}
+.end .sub{margin-top:18px;font-size:38px;font-weight:700;color:#3a4252}
+.end .call{margin-top:48px;background:linear-gradient(#e07a2c,#c2602a);color:#fff;border-radius:34px;padding:28px 60px 34px;box-shadow:0 18px 50px rgba(194,96,42,.45)}
+.end .call .k{font-weight:800;letter-spacing:.2em;font-size:30px;text-transform:uppercase}
+.end .call .n{font-weight:900;font-size:110px;line-height:1.05;white-space:nowrap}
+.end .web{font-weight:700;font-size:38px;margin-top:40px}.end .addr{font-size:30px;color:#6b7280;margin-top:8px}
+.tc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 60px}
+.tr{font-weight:200;font-size:64px;letter-spacing:.22em;text-transform:uppercase;line-height:1.35;text-shadow:0 0 30px rgba(255,190,120,.35)}
+.tr b{font-weight:800}
+.cap{position:absolute;left:0;right:0;top:1688px;text-align:center;font-weight:300;font-size:46px;letter-spacing:.2em;text-transform:uppercase}
+.cap b{font-weight:900;color:#f0801e}
+.mt{font-weight:900;font-size:120px;letter-spacing:.06em;line-height:.95;text-shadow:0 0 60px rgba(240,128,30,.55),0 8px 30px rgba(0,0,0,.6)}
+.mt small{display:block;font-weight:300;font-size:52px;letter-spacing:.42em;margin-top:24px;color:#ffd3a6}
+.dem{font-weight:300;font-size:40px;letter-spacing:.4em;color:#f0801e;margin-bottom:34px}
+
+.cal{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#1d2a44 0%,#111721 70%,#0a0e16 100%)}
+.cal .star{position:absolute;color:#f2c14e;font-size:34px;opacity:.85}
+.cal .d{position:absolute;width:150px;height:150px;border:3px solid rgba(242,193,78,.55);border-radius:14px;background:rgba(255,255,255,.04);color:#f2c14e;font-weight:900;font-size:56px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 6px rgba(0,0,0,.15)}
+.cal .hd{position:absolute;left:0;right:0;top:150px;text-align:center}
+.cal .hd .a{font-weight:900;font-size:120px;color:#f2c14e;letter-spacing:.04em;text-shadow:0 0 50px rgba(242,193,78,.45)}
+.cal .hd .b{font-weight:600;font-size:40px;letter-spacing:.28em;text-transform:uppercase;margin-top:6px}
+.cal .ft{position:absolute;left:0;right:0;top:1540px;text-align:center;font-weight:300;font-size:48px;letter-spacing:.06em}
+.cal .ft b{font-weight:900;color:#f2c14e}
+.door{position:absolute;left:190px;top:560px;width:700px;height:900px;border-radius:22px;background:linear-gradient(135deg,#c8202e,#8e1420);box-shadow:inset 0 0 0 10px #f2c14e,inset 0 0 0 16px #8e1420,inset 0 0 0 20px #f2c14e;display:flex;align-items:center;justify-content:center}
+.door .n{font-weight:900;font-size:460px;color:#f2c14e;text-shadow:0 10px 0 #6e0f18,0 0 60px rgba(242,193,78,.4);line-height:1}
+.door .kn{position:absolute;right:56px;top:430px;width:44px;height:44px;border-radius:50%;background:#f2c14e;box-shadow:0 4px 0 #6e0f18}
+.door .rib{position:absolute;left:0;right:0;top:180px;height:56px;background:#f2c14e;opacity:.9}
+.scrB{position:absolute;left:0;right:0;bottom:0;height:820px;background:linear-gradient(rgba(10,14,22,0),rgba(10,14,22,.6) 50%,rgba(10,14,22,.85))}
+.capx{position:absolute;left:70px;right:70px;bottom:250px;text-align:center}
+.tag{display:inline-block;background:#c8202e;color:#fff;font-weight:900;font-size:34px;letter-spacing:.14em;text-transform:uppercase;padding:14px 30px;border-radius:14px;box-shadow:0 0 0 4px #f2c14e,0 10px 30px rgba(0,0,0,.4)}
+.cl2{font-weight:300;font-size:92px;line-height:1.02;letter-spacing:-.02em;margin-top:30px;text-shadow:0 6px 40px rgba(0,0,0,.7)}
+.cl2 b{font-weight:900;color:#f2c14e}
+.badge{position:absolute;left:60px;top:70px;display:flex;align-items:center;gap:16px;background:rgba(17,23,33,.78);border:3px solid #f2c14e;border-radius:999px;padding:14px 30px 14px 22px;font-weight:900;font-size:34px;letter-spacing:.12em;color:#f2c14e}
+.cand{width:16px;height:46px;background:#f6f1e6;border-radius:4px;position:relative;margin-left:8px}
+.cand:before{content:"";position:absolute;left:2px;top:-24px;width:12px;height:20px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(#fff6c0,#ffb21e);box-shadow:0 0 18px #ffb21e}
+.cand.off:before{display:none}.cand.off{opacity:.45}
+.big7{position:absolute;left:0;right:0;top:560px;text-align:center;font-weight:900;font-size:150px;line-height:.98;letter-spacing:-.02em;text-shadow:0 0 60px rgba(242,193,78,.5),0 8px 30px rgba(0,0,0,.6)}
+.big7 span{color:#f2c14e}
+.gift{position:absolute;left:70px;right:70px;top:330px;background:#fff;border-radius:40px;padding:90px 56px 44px;color:#0f182a;box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden}
+.gift:before{content:"";position:absolute;left:0;right:0;top:0;height:44px;background:repeating-linear-gradient(90deg,#c8202e 0 60px,#a8161f 60px 120px)}
+.gift .k{font-weight:900;letter-spacing:.14em;color:#c8202e;font-size:30px;text-transform:uppercase}
+.gift h2{margin:12px 0 26px;font-size:80px;line-height:1.0;font-weight:900;letter-spacing:-.02em}.gift h2 span{color:#e07a2c}
+.gift li{list-style:none;font-size:42px;font-weight:700;padding:18px 0;border-top:2px solid #e8eaee;display:flex;gap:20px;align-items:center}
+.gift li i{font-style:normal;width:52px;height:52px;border-radius:50%;background:#f0801e;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;flex:none}
+.gift ul{margin:0;padding:0}
+.row7{display:flex;gap:14px;justify-content:center;margin-top:70px}
+.row7 div{width:112px;height:150px;border:4px solid #f2c14e;border-radius:12px;color:#f2c14e;font-weight:900;font-size:64px;display:flex;align-items:center;justify-content:center;background:rgba(17,23,33,.6)}
+.row7 div.o{background:#f0801e;color:#fff;border-color:#fff;box-shadow:0 0 50px rgba(240,128,30,.8);transform:scale(1.12)}
+.qq{font-weight:300;font-size:104px;line-height:1.02;text-shadow:0 6px 40px rgba(0,0,0,.6)}.qq b{font-weight:900;color:#f2c14e}
+</style></head><body>
+<div class="t" id="cal"><div class="cal"><div class="star" style="left:267px;top:175px;font-size:34px">✦</div><div class="star" style="left:429px;top:35px;font-size:39px">✦</div><div class="star" style="left:825px;top:85px;font-size:23px">✦</div><div class="star" style="left:806px;top:63px;font-size:27px">✦</div><div class="star" style="left:828px;top:51px;font-size:26px">✦</div><div class="star" style="left:514px;top:416px;font-size:40px">✦</div><div class="star" style="left:837px;top:457px;font-size:30px">✦</div><div class="star" style="left:775px;top:475px;font-size:22px">✦</div><div class="star" style="left:929px;top:394px;font-size:21px">✦</div><div class="star" style="left:66px;top:159px;font-size:33px">✦</div><div class="star" style="left:252px;top:284px;font-size:39px">✦</div><div class="star" style="left:476px;top:328px;font-size:31px">✦</div><div class="star" style="left:549px;top:415px;font-size:36px">✦</div><div class="star" style="left:389px;top:437px;font-size:36px">✦</div><div class="star" style="left:267px;top:364px;font-size:39px">✦</div><div class="star" style="left:967px;top:49px;font-size:26px">✦</div><div class="hd"><div class="a">1. ADVENT</div><div class="b">Klagenfurt-Ebenthal</div></div><div class="d" style="left:20px;top:600px">3</div><div class="d" style="left:20px;top:790px">22</div><div class="d" style="left:20px;top:980px">18</div><div class="d" style="left:20px;top:1170px">7</div><div class="d" style="left:910px;top:600px">12</div><div class="d" style="left:910px;top:790px">8</div><div class="d" style="left:910px;top:980px">23</div><div class="d" style="left:910px;top:1170px">14</div><div class="d" style="left:20px;top:1360px">11</div><div class="d" style="left:910px;top:1360px">5</div><div class="d" style="left:110px;top:1680px">10</div><div class="d" style="left:300px;top:1680px">21</div><div class="d" style="left:490px;top:1680px">24</div><div class="d" style="left:680px;top:1680px">15</div><div class="d" style="left:870px;top:1680px">16</div></div></div><div class="t" id="door"><div class="door"><div class="rib"></div><div class="n">1</div><div class="kn"></div></div></div><div class="t" id="badge"><div class="badge"><span class="cand"></span><span class="cand off"></span><span class="cand off"></span><span class="cand off"></span>&nbsp;1. ADVENT</div></div><div class="t" id="c1"><div class="scrB"></div><div class="capx"><div class="tag">Hinter Türchen 1</div><div class="cl2">Gewerbepark<br><b>Klagenfurt-Ebenthal</b></div></div></div><div class="t" id="c2"><div class="scrB"></div><div class="capx"><div class="tag">Das größte Türchen</div><div class="cl2">dein<br><b>Sektionaltor</b></div></div></div><div class="t" id="c3"><div class="scrB"></div><div class="capx"><div class="tag">Dahinter</div><div class="cl2">ca. <b>150 m²</b><br>Halle + Lager</div></div></div><div class="t" id="c4"><div class="scrB"></div><div class="capx"><div class="tag">Oben</div><div class="cl2">dein <b>Büro</b><br>mit WC</div></div></div><div class="t" id="c5"><div class="scrB"></div><div class="capx"><div class="tag">Draußen Schnee</div><div class="cl2">drinnen<br><b>Fußbodenheizung</b></div></div></div><div class="t" id="c6"><div class="big7">7 Hallen.<br><span>7 Türchen.</span></div></div><div class="t" id="fx"><div class="gift"><div class="k">Das Geschenk für deinen Betrieb</div><h2>Halle + Büro + Lager<br><span>zu vermieten</span></h2>
+<ul><li><i>✓</i>7 Einheiten je ca. 150 m²</li><li><i>✓</i>Unten Halle, oben Büro mit WC</li><li><i>✓</i>Großes Sektionaltor</li><li><i>✓</i>Fußbodenheizung</li><li><i>✓</i>Bezug voraussichtl. Q1/Q2 2027</li></ul></div></div><div class="t" id="q"><div class="tc"><div class="qq">Welches Türchen<br><b>wird deins?</b></div><div class="row7"><div>1</div><div>2</div><div>3</div><div class=o>4</div><div>5</div><div>6</div><div>7</div></div></div></div><div class="t" id="end_s"><div class="end"><img src="../logo.png"><div class="zv">Halle + Büro + Lager<br><span>zu vermieten</span></div><div class="sub">7 Einheiten je ca. 150 m² · Klagenfurt-Ebenthal</div>
+<div class="call"><div class="k">Jetzt anrufen</div><div class="n">0664 1200745</div></div><div class="web">www.gewerbepark-klagenfurt.at</div><div class="addr">Josef-Madersperger-Str. 2 · 9065 Ebenthal</div></div></div>
+<div class="t" id="end_r"><div class="end"><img src="../russinov_logo.png" style="width:440px"><div class="zv">Halle + Büro + Lager<br><span>zu vermieten</span></div><div class="sub">7 Einheiten je ca. 150 m² · Klagenfurt-Ebenthal</div>
+<div class="call"><div class="k">Ihr Makler · Jetzt anrufen</div><div class="n">0463 203520</div></div><div class="web">www.russinov.at</div><div class="addr">Josef-Madersperger-Str. 2 · 9065 Ebenthal</div></div></div>
+
+<script>const id=new URLSearchParams(location.search).get('s');if(id)document.getElementById(id).classList.add('on');</script>
+</body></html>

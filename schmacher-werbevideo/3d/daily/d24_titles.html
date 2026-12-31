@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Lime;src:url(fonts/Limelight-Regular.ttf)}@font-face{font-family:Play;src:url(fonts/PlayfairDisplay.ttf)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:Inter,sans-serif}
+.t{position:absolute;inset:0;display:none}.t.on{display:block}.em{font-family:'Noto Color Emoji';font-style:normal}
+.it{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#2a2724,#0b0a09 75%);display:flex;align-items:center;justify-content:center}
+.fr{position:absolute;left:70px;right:70px;top:330px;bottom:330px;border:6px solid #e8e1d3;outline:2px solid #e8e1d3;outline-offset:14px}
+.fr:before,.fr:after{content:'';position:absolute;width:120px;height:120px;border:6px solid #e8e1d3}
+.fr:before{left:26px;top:26px;border-right:none;border-bottom:none}.fr:after{right:26px;bottom:26px;border-left:none;border-top:none}
+.orn{font-family:Play;color:#e8e1d3;font-size:60px;letter-spacing:.3em}
+.tx{position:relative;width:820px;text-align:center;color:#f1ebdd;font-family:Play;font-weight:700;font-size:84px;line-height:1.18}
+.tx .s{font-size:50px;font-weight:500;font-style:italic;display:block;margin-top:24px;color:#d9d0bd}
+.tx .lm{font-family:Lime;font-weight:400;font-size:112px;line-height:1.08;letter-spacing:.02em;display:block;margin:30px 0}
+.tx .k{font-family:Lime;font-size:44px;letter-spacing:.22em;display:block;color:#d9d0bd}
+.gar{position:absolute;inset:0;background:#d8d2c6}
+.gar .hs{position:absolute;left:140px;right:140px;top:560px;height:820px;border:16px solid #2a2622;border-top:none;background:#eee8dc}
+.gar .rf{position:absolute;left:100px;right:100px;top:330px;height:250px;background:#2a2622;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.gar .st{position:absolute;left:170px;right:170px;top:600px;height:770px;overflow:hidden;display:flex;flex-wrap:wrap;align-content:flex-end;justify-content:center;font-family:'Noto Color Emoji';font-size:120px;line-height:1;gap:4px;transform:rotate(-1deg)}
+.gar .gd{position:absolute;left:140px;right:140px;top:1380px;height:40px;background:#2a2622}
+.gar .lb{position:absolute;left:0;right:0;top:1470px;text-align:center;font-family:Lime;font-size:76px;color:#2a2622;letter-spacing:.06em}
+.col{position:absolute;left:0;right:0;top:150px;text-align:center}
+.col div{display:inline-block;background:#111721;color:#fff;font-weight:900;font-size:66px;padding:18px 40px;border-radius:22px;box-shadow:0 14px 30px rgba(0,0,0,.35)}.col div span{color:#f0801e}
+.tg{position:absolute;left:0;right:0;top:1560px;text-align:center}.tg div{display:inline-block;background:rgba(17,23,33,.85);color:#fff;font-weight:800;font-size:40px;padding:12px 28px;border-radius:16px}
+.tgb{position:absolute;left:0;right:0;top:1600px;text-align:center}.tgb div{display:inline-block;color:#f1ebdd;font-family:Play;font-style:italic;font-weight:600;font-size:40px;padding:10px 26px;border:3px solid #f1ebdd;background:rgba(10,10,10,.55)}
+.pq{position:absolute;inset:0;background:#111721;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff}
+.pq .a{font-family:Lime;font-size:150px;color:#8a93a3;position:relative}.pq .a:after{content:'';position:absolute;left:-30px;right:-30px;top:52%;height:14px;background:#f0801e;transform:rotate(-8deg)}
+.pq .b{font-family:Play;font-weight:800;font-size:96px;margin-top:40px}.pq .c{font-weight:900;font-size:170px;color:#f0801e;line-height:1.05;margin-top:10px}
+.fxc{position:absolute;left:80px;right:80px;top:260px;background:#fffdf7;border-radius:26px;padding:50px 56px;box-shadow:0 30px 70px rgba(0,0,0,.45);border-top:22px solid #f0801e}
+.fxc .k{font-weight:800;font-size:32px;letter-spacing:.14em;color:#e0701a;text-transform:uppercase}
+.fxc h2{margin:12px 0 24px;font-size:80px;line-height:1;font-weight:900;letter-spacing:-.02em}.fxc h2 span{color:#e0701a}
+.fxc li{list-style:none;font-size:44px;font-weight:800;padding:16px 0;border-top:3px dashed #e6dccb;display:flex;gap:20px;align-items:center}
+.fxc li i{font-style:normal;width:52px;height:52px;border-radius:50%;background:#f0801e;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;flex:none}
+.fxc ul{margin:0;padding:0}
+.end{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#fbfbfc 0%,#eef0f3 65%,#dfe3e8 100%);color:#0f182a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 60px}
+.end img{width:500px}
+.end .zv{margin-top:46px;font-weight:900;font-size:76px;line-height:1.02;letter-spacing:-.02em;text-transform:uppercase}.end .zv span{color:#e07a2c}
+.end .sub{margin-top:18px;font-size:38px;font-weight:700;color:#3a4252}
+.end .call{margin-top:48px;background:linear-gradient(#e07a2c,#c2602a);color:#fff;border-radius:34px;padding:28px 60px 34px;box-shadow:0 18px 50px rgba(194,96,42,.45)}
+.end .call .k{font-weight:800;letter-spacing:.2em;font-size:30px;text-transform:uppercase}
+.end .call .n{font-weight:900;font-size:110px;line-height:1.05;white-space:nowrap}
+.end .web{font-weight:700;font-size:38px;margin-top:40px}.end .addr{font-size:30px;color:#6b7280;margin-top:8px}
+
+.paper{position:absolute;inset:0;background:
+ repeating-linear-gradient(#fbf6ea 0 98px,#e7d9bd 98px 100px) 0 230px/100% 100% no-repeat,#fbf6ea}
+.paper:before{content:'';position:absolute;left:120px;top:0;bottom:0;width:4px;background:#e8a3a3}
+.paper:after{content:'';position:absolute;inset:22px;border:10px solid #b8292f;border-radius:18px;box-shadow:inset 0 0 0 6px #fbf6ea,inset 0 0 0 10px #d9a33a}
+.dec{position:absolute;font-family:'Noto Color Emoji';font-size:90px}
+.night{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#22345a,#0d1426 70%,#070b16)}
+.gl{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.cap{position:absolute;left:0;right:0;text-align:center}
+.cap div{display:inline-block;background:#111721;color:#fff;font-weight:900;font-size:64px;padding:16px 36px;border-radius:20px;box-shadow:0 14px 30px rgba(0,0,0,.35)}.cap div span{color:#f0801e}
+.cap2 div{background:rgba(17,23,33,.85);font-weight:800;font-size:40px;padding:12px 28px;border-radius:16px}
+</style></head><body><div class="t" id="i0"><div class="it"><div class="fr"></div><div class="tx"><span class="k">Gewerbepark Ebenthal präsentiert</span><span class="lm">Der Betrieb, der zu eng wurde</span><span class="s">Ein Drama in Schwarz-Weiß</span></div></div></div><div class="t" id="i1"><div class="it"><div class="fr"></div><div class="tx"><span class="orn">❧</span><br>Es war einmal ein Betrieb …<span class="s">… in einer viel zu engen Garage.</span></div></div></div><div class="t" id="i2"><div class="it"><div class="fr"></div><div class="tx">Da hörte er von<span class="lm">Klagenfurt-Ebenthal</span><span class="s">direkt an der Stadtgrenze von Klagenfurt</span></div></div></div><div class="t" id="i3"><div class="it"><div class="fr"></div><div class="tx">Eine Halle<br>mit Lager<span class="s">– bis zu 7 m hoch!</span></div></div></div><div class="t" id="i4"><div class="it"><div class="fr"></div><div class="tx">Ein großes<br>Sektionaltor!</div></div></div><div class="t" id="i5"><div class="it"><div class="fr"></div><div class="tx">Oben auf der Galerie:<span class="s">ein Büro mit WC.</span></div></div></div><div class="t" id="i6"><div class="it"><div class="fr"></div><div class="tx">Und Fußboden&shy;heizung!<span class="s">Warme Füße – auch im Winter.</span></div></div></div><div class="t" id="i7"><div class="it"><div class="fr"></div><div class="tx"><span class="lm">Doch dann …</span></div></div></div><div class="t" id="gar"><div class="gar"><div class="rf"></div><div class="hs"></div><div class="st">📦📦🧰📦🪜📦🚲📦📦🛞📦🧰📦📦🪣📦📦📦🗄️📦📦📦</div><div class="gd"></div><div class="lb">ZU ENG!</div></div></div><div class="t" id="tgv"><div class="tgb"><div>Visualisierung · Beispiel-Einrichtung</div></div></div><div class="t" id="tge"><div class="tgb"><div>Echtes Foto · Stand Dezember</div></div></div><div class="t" id="col"><div class="col"><div>🎨 Ab jetzt <span>in Farbe!</span></div></div><div class="tg"><div>Echtes Foto · Klagenfurt-Ebenthal · Dez.</div></div></div><div class="t" id="paper"><div class="paper"></div><div class="dec" style="right:70px;top:60px">🎄</div><div class="dec" style="left:60px;top:1780px;font-size:70px">⭐</div><div class="dec" style="right:60px;top:1780px;font-size:70px">🎁</div></div><div class="t" id="night"><div class="night"></div></div><div class="t" id="globe"><svg class="gl" viewBox="0 0 1080 1920"><defs><radialGradient id="gs" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".9" stop-color="#bcd6ff" stop-opacity=".1"/><stop offset="1" stop-color="#e6f0ff" stop-opacity=".55"/></radialGradient>
+<linearGradient id="wd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8a4b22"/><stop offset="1" stop-color="#4a230d"/></linearGradient><linearGradient id="gd" x1="0" x2="1"><stop offset="0" stop-color="#a8781c"/><stop offset=".5" stop-color="#f6d77a"/><stop offset="1" stop-color="#a8781c"/></linearGradient></defs>
+<circle cx="540" cy="880" r="420" fill="url(#gs)" stroke="#e9f2ff" stroke-opacity=".7" stroke-width="6"/>
+<ellipse cx="400" cy="700" rx="90" ry="50" fill="#fff" opacity=".25" transform="rotate(-35 400 700)"/>
+<path d="M250 1230 Q540 1300 830 1230 L900 1460 Q540 1540 180 1460 Z" fill="url(#wd)"/><rect x="230" y="1205" width="620" height="50" rx="25" fill="url(#gd)"/>
+<text x="540" y="1405" text-anchor="middle" font-family="Inter" font-weight="900" font-size="54" fill="#f6d77a" letter-spacing="4">KLAGENFURT-EBENTHAL</text></svg></div><div class="t" id="wish"><div class="cap" style="top:170px"><div>✨ Wunsch <span>erfüllt?</span></div></div></div><div class="t" id="echt"><div class="cap" style="top:170px"><div>Und so sieht's <span>schon aus:</span></div></div><div class="cap cap2" style="top:1600px"><div>Echtes Foto · Stand Dezember</div></div></div><div class="t" id="vw"><div class="cap cap2" style="top:1600px"><div>Visualisierung · Klagenfurt-Ebenthal im Winter</div></div></div><div class="t" id="fx"><div class="fxc"><div class="k">🎄 Dein Wunschzettel</div><h2>Halle + Büro + Lager<br><span>zu vermieten</span></h2><ul><li><i>✓</i>Je ca. 150 m² Nutzfläche</li><li><i>✓</i>Unten Halle, oben Büro mit WC</li><li><i>✓</i>Großes Sektionaltor</li><li><i>✓</i>Fußbodenheizung</li><li><i>✓</i>Bezug voraussichtl. Q1/Q2 2027</li></ul></div></div><div class="t" id="pq"><div class="pq"><div class="em" style="font-size:260px">🎁</div><div class="b" style="font-family:Inter;font-weight:900">Wunsch frei?</div><div class="c">Ruf an!</div></div></div><div class="t" id="end_s"><div class="end"><img src="../logo.png"><div class="zv">Halle + Büro + Lager<br><span>zu vermieten</span></div><div class="sub">7 Einheiten je ca. 150 m² · Klagenfurt-Ebenthal</div>
+<div class="call"><div class="k">Jetzt anrufen</div><div class="n">0664 1200745</div></div><div class="web">www.gewerbepark-klagenfurt.at</div><div class="addr">Josef-Madersperger-Str. 2 · 9065 Ebenthal</div></div></div>
+<div class="t" id="end_r"><div class="end"><img src="../russinov_logo.png" style="width:440px"><div class="zv">Halle + Büro + Lager<br><span>zu vermieten</span></div><div class="sub">7 Einheiten je ca. 150 m² · Klagenfurt-Ebenthal</div>
+<div class="call"><div class="k">Ihr Makler · Jetzt anrufen</div><div class="n">0463 203520</div></div><div class="web">www.russinov.at</div><div class="addr">Josef-Madersperger-Str. 2 · 9065 Ebenthal</div></div></div>
+
+
+<script>const id=new URLSearchParams(location.search).get("s");if(id)document.getElementById(id).classList.add("on");</script></body></html>

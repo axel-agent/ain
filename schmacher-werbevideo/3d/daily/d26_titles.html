@@ -1,0 +1,184 @@
+<!
+.tbl{position:absolute;inset:0;background:
+ repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 3px,transparent 3px 140px),
+ repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 9px),
+ radial-gradient(ellipse at 50% 40%,#9a6a3f,#6b4424 70%,#4a2d16)}
+.bx{position:absolute;left:110px;right:110px;top:360px;height:1180px;background:#f4ead8;border-radius:24px;box-shadow:0 40px 80px rgba(0,0,0,.55),inset 0 0 0 14px #fff;overflow:hidden}
+.bx .art{position:absolute;left:14px;right:14px;top:14px;height:760px;background-size:cover;background-position:50% 55%}
+.bx .art:after{content:'Echtes Foto · Stand Dezember';position:absolute;right:16px;bottom:14px;background:rgba(17,23,33,.8);color:#fff;font-weight:700;font-size:22px;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+.bx .tt{position:absolute;left:0;right:0;top:800px;text-align:center;color:#111721}
+.bx .tt small{display:block;font-weight:900;font-size:34px;letter-spacing:.18em;color:#e0701a}
+.bx .tt b{display:block;font-weight:900;font-size:130px;line-height:1;letter-spacing:-.02em;margin-top:6px}
+.bx .tt i{display:block;font-style:normal;font-weight:700;font-size:36px;color:#4b5263;margin-top:14px}
+.bx .bd{position:absolute;right:40px;top:40px;width:190px;height:190px;border-radius:50%;background:#f0801e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:70px;line-height:.9;box-shadow:0 10px 24px rgba(0,0,0,.35);transform:rotate(12deg)}
+.bx .bd span{font-size:30px;letter-spacing:.1em}
+.b2{position:absolute;left:110px;right:110px;top:300px;height:1240px;background:#f4ead8;border-radius:24px;box-shadow:0 40px 80px rgba(0,0,0,.55),inset 0 0 0 14px #fff;padding:70px 60px;box-sizing:border-box;color:#111721}
+.b2 small{display:block;font-weight:900;font-size:34px;letter-spacing:.18em;color:#e0701a}
+.b2 h2{margin:8px 0 40px;font-size:86px;line-height:1;font-weight:900}
+.st{display:flex;align-items:center;gap:30px;margin:26px 0}
+.st .c{flex:none;width:170px;height:170px;border-radius:50%;background:#111721;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Noto Color Emoji';font-size:84px}
+.st b{display:block;font-size:66px;font-weight:900;line-height:1}.st i{display:block;font-style:normal;font-size:38px;font-weight:700;color:#5b6475;margin-top:6px}
+.st.o .c{background:#f0801e}
+.chip{position:absolute;left:0;right:0;top:70px;text-align:center}
+.chip div{display:inline-block;white-space:nowrap;background:#111721;color:#fff;font-weight:900;font-size:50px;padding:16px 34px;border-radius:20px;box-shadow:0 14px 30px rgba(0,0,0,.4)}.chip div span{color:#f0801e}
+doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Lime;src:url(fonts/Limelight-Regular.ttf)}@font-face{font-family:Play;src:url(fonts/PlayfairDisplay.ttf)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:Inter,sans-serif}
+.t{position:absolute;inset:0;display:none}.t.on{display:block}.em{font-family:'Noto Color Emoji';font-style:normal}
+.it{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#2a2724,#0b0a09 75%);display:flex;align-items:center;justify-content:center}
+.fr{position:absolute;left:70px;right:70px;top:330px;bottom:330px;border:6px solid #e8e1d3;outline:2px solid #e8e1d3;outline-offset:14px}
+.fr:before,.fr:after{content:'';position:absolute;width:120px;height:120px;border:6px solid #e8e1d3}
+.fr:before{left:26px;top:26px;border-right:none;border-bottom:none}.fr:after{right:26px;bottom:26px;border-left:none;border-top:none}
+.orn{font-family:Play;color:#e8e1d3;font-size:60px;letter-spacing:.3em}
+.tx{position:relative;width:820px;text-align:center;color:#f1ebdd;font-family:Play;font-weight:700;font-size:84px;line-height:1.18}
+.tx .s{font-size:50px;font-weight:500;font-style:italic;display:block;margin-top:24px;color:#d9d0bd}
+.tx .lm{font-family:Lime;font-weight:400;font-size:112px;line-height:1.08;letter-spacing:.02em;display:block;margin:30px 0}
+.tx .k{font-family:Lime;font-size:44px;letter-spacing:.22em;display:block;color:#d9d0bd}
+.gar{position:absolute;inset:0;background:#d8d2c6}
+.gar .hs{position:absolute;left:140px;right:140px;top:560px;height:820px;border:16px solid #2a2622;border-top:none;background:#eee8dc}
+.gar .rf{position:absolute;left:100px;right:100px;top:330px;height:250px;background:#2a2622;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.gar .st{position:absolute;left:170px;right:170px;top:600px;height:770px;overflow:hidden;display:flex;flex-wrap:wrap;align-content:flex-end;justify-content:center;font-family:'Noto Color Emoji';font-size:120px;line-height:1;gap:4px;transform:rotate(-1deg)}
+.gar .gd{position:absolute;left:140px;right:140px;top:1380px;height:40px;background:#2a2622}
+.gar .lb{position:absolute;left:0;right:0;top:1470px;text-align:center;font-family:Lime;font-size:76px;color:#2a2622;letter-spacing:.06em}
+.col{position:absolute;left:0;right:0;top:150px;text-align:center}
+.col div{display:inline-block;background:#111721;color:#fff;font-weight:900;font-size:66px;padding:18px 40px;border-radius:22px;box-shadow:0 14px 30px rgba(0,0,0,.35)}.col div span{color:#f0801e}
+.tg{position:absolute;left:0;right:0;top:1560px;text-align:center}.tg div{display:inline-block;background:rgba(17,23,33,.85);color:#fff;font-weight:800;font-size:40px;padding:12px 28px;border-radius:16px}
+.tgb{position:absolute;left:0;right:0;top:1600px;text-align:center}.tgb div{display:inline-block;color:#f1ebdd;font-family:Play;font-style:italic;font-weight:600;font-size:40px;padding:10px 26px;border:3px solid #f1ebdd;background:rgba(10,10,10,.55)}
+.pq{position:absolute;inset:0;background:#111721;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff}
+.pq .a{font-family:Lime;font-size:150px;color:#8a93a3;position:relative}.pq .a:after{content:'';position:absolute;left:-30px;right:-30px;top:52%;height:14px;background:#f0801e;transform:rotate(-8deg)}
+.pq .b{font-family:Play;font-weight:800;font-size:96px;margin-top:40px}.pq .c{font-weight:900;font-size:170px;color:#f0801e;line-height:1.05;margin-top:10px}
+.fxc{position:absolute;left:80px;right:80px;top:260px;background:#fffdf7;border-radius:26px;padding:50px 56px;box-shadow:0 30px 70px rgba(0,0,0,.45);border-top:22px solid #f0801e}
+.fxc .k{font-weight:800;font-size:32px;letter-spacing:.14em;color:#e0701a;text-transform:uppercase}
+.fxc h2{margin:12px 0 24px;font-size:80px;line-height:1;font-weight:900;letter-spacing:-.02em}.fxc h2 span{color:#e0701a}
+.fxc li{list-style:none;font-size:44px;font-weight:800;padding:16px 0;border-top:3px dashed #e6dccb;display:flex;gap:20px;align-items:center}
+.fxc li i{font-style:normal;width:52px;height:52px;border-radius:50%;background:#f0801e;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;flex:none}
+.fxc ul{margin:0;padding:0}
+.end{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#fbfbfc 0%,#eef0f3 65%,#dfe3e8 100%);color:#0f182a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 60px}
+.end img{width:500px}
+.end .zv{margin-top:46px;font-weight:900;font-size:76px;line-height:1.02;letter-spacing:-.02em;text-transform:uppercase}.end .zv span{color:#e07a2c}
+.end .sub{margin-top:18px;font-size:38px;font-weight:700;color:#3a4252}
+.end .call{margin-top:48px;background:linear-gradient(#e07a2c,#c2602a);color:#fff;border-radius:34px;padding:28px 60px 34px;box-shadow:0 18px 50px rgba(194,96,42,.45)}
+.end .call .k{font-weight:800;letter-spacing:.2em;font-size:30px;text-transform:uppercase}
+.end .call .n{font-weight:900;font-size:110px;line-height:1.05;white-space:nowrap}
+.end .web{font-weight:700;font-size:38px;margin-top:40px}.end .addr{font-size:30px;color:#6b7280;margin-top:8px}
+
+.tbl{position:absolute;inset:0;background:
+ repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 3px,transparent 3px 140px),
+ repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 9px),
+ radial-gradient(ellipse at 50% 40%,#9a6a3f,#6b4424 70%,#4a2d16)}
+.bx{position:absolute;left:110px;right:110px;top:360px;height:1180px;background:#f4ead8;border-radius:24px;box-shadow:0 40px 80px rgba(0,0,0,.55),inset 0 0 0 14px #fff;overflow:hidden}
+.bx .art{position:absolute;left:14px;right:14px;top:14px;height:760px;background-size:cover;background-position:50% 55%}
+.bx .art:after{content:'Echtes Foto · Stand Dezember';position:absolute;right:16px;bottom:14px;background:rgba(17,23,33,.8);color:#fff;font-weight:700;font-size:22px;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+.bx .tt{position:absolute;left:0;right:0;top:800px;text-align:center;color:#111721}
+.bx .tt small{display:block;font-weight:900;font-size:34px;letter-spacing:.18em;color:#e0701a}
+.bx .tt b{display:block;font-weight:900;font-size:130px;line-height:1;letter-spacing:-.02em;margin-top:6px}
+.bx .tt i{display:block;font-style:normal;font-weight:700;font-size:36px;color:#4b5263;margin-top:14px}
+.bx .bd{position:absolute;right:40px;top:40px;width:190px;height:190px;border-radius:50%;background:#f0801e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:70px;line-height:.9;box-shadow:0 10px 24px rgba(0,0,0,.35);transform:rotate(12deg)}
+.bx .bd span{font-size:30px;letter-spacing:.1em}
+.b2{position:absolute;left:110px;right:110px;top:300px;height:1240px;background:#f4ead8;border-radius:24px;box-shadow:0 40px 80px rgba(0,0,0,.55),inset 0 0 0 14px #fff;padding:70px 60px;box-sizing:border-box;color:#111721}
+.b2 small{display:block;font-weight:900;font-size:34px;letter-spacing:.18em;color:#e0701a}
+.b2 h2{margin:8px 0 40px;font-size:86px;line-height:1;font-weight:900}
+.b2 .sx{display:flex;align-items:center;gap:30px;margin:26px 0}
+.b2 .sx .c{flex:none;width:170px;height:170px;border-radius:50%;background:#111721;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Noto Color Emoji';font-size:84px}
+.b2 .sx b{display:block;font-size:58px;font-weight:900;line-height:1}.b2 .sx i{display:block;font-style:normal;font-size:38px;font-weight:700;color:#5b6475;margin-top:6px}
+.b2 .sx.o .c{background:#f0801e}
+.chip{position:absolute;left:0;right:0;top:70px;text-align:center}
+.chip div{display:inline-block;white-space:nowrap;background:#111721;color:#fff;font-weight:900;font-size:50px;padding:16px 34px;border-radius:20px;box-shadow:0 14px 30px rgba(0,0,0,.4)}.chip div span{color:#f0801e}
+
+@font-face{font-family:Cav;src:url(fonts/Caveat.ttf)}
+.desk{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,#3b4252,#1a1f2a 75%)}
+.ph{position:absolute;inset:0;background:#0f141d;color:#fff}
+.ph .bar{display:flex;justify-content:space-between;padding:34px 60px 0;font-weight:700;font-size:34px;color:#cfd5df}
+.ph h1{margin:70px 60px 10px;font-size:84px;font-weight:900;letter-spacing:-.02em}
+.ph .sb{margin:0 60px 30px;font-size:34px;color:#7d8696;font-weight:600}
+.ml{margin:0 40px;padding:34px 30px;border-top:2px solid #232a37;display:flex;gap:28px;align-items:flex-start}
+.ml .av{flex:none;width:96px;height:96px;border-radius:50%;background:#2a3140;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:#8a93a3}
+.ml b{display:block;font-size:38px;font-weight:800;color:#c6ccd6}.ml i{display:block;font-style:normal;font-size:32px;color:#7d8696;margin-top:6px;font-weight:600}
+.ml.n{background:#1b2433;border-radius:26px;border:4px solid #f0801e;margin-top:10px}
+.ml.n b{color:#fff;font-size:42px}.ml.n i{color:#ffb070;font-size:36px;font-weight:800}.ml.n .av{background:#f0801e;color:#fff}
+.ml .dot{flex:none;width:24px;height:24px;border-radius:50%;background:#f0801e;margin-top:30px}
+.nt{position:absolute;left:36px;right:36px;top:40px;background:rgba(245,246,248,.97);border-radius:40px;padding:30px 36px;display:flex;gap:28px;align-items:center;box-shadow:0 24px 60px rgba(0,0,0,.5);color:#111721}
+.nt .ic{flex:none;width:110px;height:110px;border-radius:26px;background:#f0801e;display:flex;align-items:center;justify-content:center;font-family:'Noto Color Emoji';font-size:64px}
+.nt small{display:block;font-size:28px;font-weight:700;color:#6b7280;letter-spacing:.06em;text-transform:uppercase}
+.nt b{display:block;font-size:44px;font-weight:900;margin-top:4px}.nt i{display:block;font-style:normal;font-size:34px;font-weight:600;color:#3a4252;margin-top:4px}
+.pap{position:absolute;left:70px;right:70px;top:150px;bottom:150px;background:#fffefb;box-shadow:0 40px 90px rgba(0,0,0,.55);padding:90px 80px;box-sizing:border-box;color:#111721}
+.pap .re{font-size:34px;font-weight:800;letter-spacing:.16em;color:#e0701a;text-transform:uppercase}
+.pap h1{font-size:92px;line-height:1.02;font-weight:900;letter-spacing:-.02em;margin:16px 0 50px}
+.pap h1 span{color:#e0701a}
+.pap p{font-size:44px;line-height:1.38;font-weight:500;margin:0 0 34px;color:#252c3a}
+.pap p b{font-weight:900}
+.pap .sig{font-family:Cav;font-weight:700;font-size:96px;color:#1d3d8f;margin-top:30px;transform:rotate(-4deg);display:inline-block}
+.pap .att{position:absolute;left:80px;bottom:80px;font-size:34px;font-weight:700;color:#6b7280}
+.cvp{position:relative;width:1080px;background:#dfe3e9;padding:60px 0 80px}
+.cv{margin:0 50px;background:#fffefb;box-shadow:0 20px 60px rgba(0,0,0,.25);border-top:26px solid #f0801e;padding:70px 70px 90px;color:#111721}
+.cv .hd{display:flex;gap:40px;align-items:flex-start}
+.cv .hd .hx{flex:1}
+.cv .hd small{display:block;font-size:34px;font-weight:900;letter-spacing:.2em;color:#e0701a}
+.cv .hd h1{font-size:104px;line-height:.98;font-weight:900;letter-spacing:-.03em;margin:14px 0 18px}
+.cv .hd i{display:block;font-style:normal;font-size:38px;font-weight:700;color:#4b5263;line-height:1.3}
+.cv .foto{flex:none;width:330px;height:420px;background-size:cover;background-position:42% 60%;border:10px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.3);transform:rotate(2deg);position:relative}
+.cv .foto:after{content:'Echtes Foto · Dez.';position:absolute;left:0;right:0;bottom:-58px;text-align:center;font-size:24px;font-weight:800;letter-spacing:.08em;color:#6b7280;text-transform:uppercase}
+.cv h2{font-size:40px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:#e0701a;margin:90px 0 26px;padding-bottom:14px;border-bottom:5px solid #111721}
+.cv .row{display:flex;gap:30px;font-size:44px;line-height:1.25;padding:16px 0;border-bottom:2px dashed #e4dccd}
+.cv .row .l{flex:none;width:290px;font-weight:700;color:#6b7280}.cv .row .v{font-weight:900}
+.cv .row .v em{display:block;font-style:normal;font-weight:600;font-size:36px;color:#4b5263}
+.cv .sk{display:flex;gap:28px;align-items:center;padding:20px 0}
+.cv .sk .c{flex:none;width:120px;height:120px;border-radius:50%;background:#111721;display:flex;align-items:center;justify-content:center;font-family:'Noto Color Emoji';font-size:60px}
+.cv .sk b{display:block;font-size:56px;font-weight:900;line-height:1}.cv .sk i{display:block;font-style:normal;font-size:40px;font-weight:700;color:#4b5263;margin-top:8px}
+.cv .ap{display:flex;gap:22px}.cv .ap div{flex:1;height:420px;background-size:cover;background-position:50% 50%;border-radius:14px;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.cv .vis{margin-top:16px;font-size:28px;font-weight:800;letter-spacing:.1em;color:#6b7280;text-transform:uppercase}
+.cv .hb{display:flex;flex-wrap:wrap;gap:18px}.cv .hb span{background:#f3ede2;border-radius:999px;padding:14px 30px;font-size:40px;font-weight:800}
+.cv .sig{font-family:Cav;font-weight:700;font-size:90px;color:#1d3d8f;transform:rotate(-4deg);display:inline-block;margin-top:50px}
+.stp{position:absolute;left:0;right:0;top:760px;display:flex;justify-content:center}
+.stp div{border:16px solid #e2551b;color:#e2551b;font-weight:900;font-size:88px;white-space:nowrap;letter-spacing:.02em;padding:24px 46px;border-radius:30px;transform:rotate(-12deg);background:rgba(255,255,255,.12);
+ -webkit-mask-image:radial-gradient(circle at 30% 40%,#000 60%,rgba(0,0,0,.75) 61%,#000 75%),repeating-linear-gradient(35deg,#000 0 9px,rgba(0,0,0,.82) 9px 12px);-webkit-mask-composite:source-in;text-align:center;line-height:1}
+.stp div small{display:block;font-size:46px;letter-spacing:.2em;margin-top:10px}
+</style></head><body>
+<div class="t" id="mail"><div class="ph"><div class="bar"><span>7:00</span><span>●●● 🔋</span></div><h1>Posteingang</h1><div class="sb">Montag · 1 neue Nachricht</div>
+<div class="ml n" id="mnew"><div class="av">GE</div><div><b>Gewerbepark Ebenthal</b><i>📎 Bewerbung als dein neuer Firmensitz</i></div><div class="dot"></div></div>
+<div class="ml"><div class="av">N</div><div><b>Newsletter</b><i>Die 10 besten Bürostühle 2027</i></div></div>
+<div class="ml"><div class="av">L</div><div><b>Lieferant</b><i>Ihre Bestellung ist unterwegs</i></div></div>
+<div class="ml"><div class="av">B</div><div><b>Buchhaltung</b><i>Belege für November</i></div></div>
+<div class="ml"><div class="av">K</div><div><b>Kunde Huber</b><i>Termin am Donnerstag?</i></div></div>
+<div class="ml"><div class="av">S</div><div><b>Steuerberatung</b><i>Jahresabschluss – Unterlagen</i></div></div>
+<div class="ml"><div class="av">P</div><div><b>Paketdienst</b><i>Zustellung morgen 8–12 Uhr</i></div></div>
+</div></div>
+<div class="t" id="note"><div class="nt"><div class="ic">📩</div><div><small>Mail · jetzt</small><b>Neue Bewerbung eingegangen</b><i>Halle mit Büro, Klagenfurt-Ebenthal</i></div></div></div>
+<div class="t" id="desk"><div class="desk"></div></div>
+<div class="t" id="ans"><div class="pap"><div class="re">Betreff: Bewerbung</div><h1>als <span>Firmensitz</span><br>für deinen Betrieb</h1>
+<p>Liebe Chefin, lieber Chef,</p><p>hiermit bewerbe ich mich – genauer gesagt: <b>7 Hallen mit Büro</b> in <b>Klagenfurt-Ebenthal</b> – als neues Zuhause für deinen Betrieb.</p><p>Meinen Lebenslauf findest du im Anhang.</p><p>Mit freundlichen Grüßen</p><div class="sig">Halle mit Büro</div><div class="att">📎 Lebenslauf.pdf</div></div></div>
+<div class="t" id="stamp"><div class="stp"><div>TOP-KANDIDAT ✓<small>EINLADEN!</small></div></div></div>
+<div class="t" id="ok"><div class="chip"><div>✅ Alles passt. <span>Einladen!</span></div></div></div><div class="t" id="a0"><div class="chip"><div>🏭 Halle + Lager · <span>bis 7 m hoch</span></div></div></div>
+<div class="t" id="a1"><div class="chip"><div>👀 Oben Büro · <span>unten Halle</span></div></div></div>
+<div class="t" id="a2"><div class="chip"><div>🚪 Großes <span>Sektionaltor</span></div></div></div>
+<div class="t" id="fx"><div class="fxc"><div class="k">📄 Die Bewerbung in Kürze</div><h2>Halle + Büro + Lager<br><span>zu vermieten</span></h2><ul><li><i>✓</i>Je ca. 150 m² Nutzfläche</li><li><i>✓</i>Unten Halle, oben Büro mit WC</li><li><i>✓</i>Großes Sektionaltor</li><li><i>✓</i>Fußbodenheizung</li><li><i>✓</i>Bezug voraussichtl. Q1/Q2 2027</li></ul></div></div>
+<div class="t" id="pq"><div class="pq"><div class="em" style="font-size:240px">📄</div><div class="b" style="font-family:Inter;font-weight:900;font-size:84px">Zum Vorstellungs&shy;gespräch?</div><div class="c">Ruf an!</div></div></div>
+<div class="t" id="cv"><div class="cvp" id="cvpage"><div class="cv">
+<div class="hd"><div class="hx"><small>LEBENSLAUF</small><h1>Halle mit Büro</h1><i>Gewerbepark Ebenthal<br>bewirbt sich als <b style="color:#e0701a">dein neuer Firmensitz</b></i></div><div class="foto" style="background-image:url(file:///home/user/ain/schmacher-werbevideo/3d/daily/d26_img/nah.jpg)"></div></div>
+<h2 id="s_pd">Persönliche Daten</h2>
+<div class="row" id="r_geb"><div class="l">Geboren</div><div class="v">2026 · Neubau</div></div>
+<div class="row" id="r_ort"><div class="l">Wohnort</div><div class="v">Klagenfurt-Ebenthal<em>direkt an der Stadtgrenze</em></div></div>
+<div class="row" id="r_gr"><div class="l">Größe</div><div class="v">je ca. 150 m²<em>Nutzfläche</em></div></div>
+<div class="row" id="r_ge"><div class="l">Geschwister</div><div class="v">6<em>insgesamt 7 Hallen mit Büro</em></div></div>
+<h2 id="s_sk">Stärken</h2>
+<div class="sk" id="k0"><div class="c">💪</div><div><b>Belastbar</b><i>Halle + Lager, bis zu 7 m hoch</i></div></div>
+<div class="sk" id="k1"><div class="c">🚪</div><div><b>Offen</b><i>großes elektrisches Sektionaltor</i></div></div>
+<div class="sk" id="k2"><div class="c">🔥</div><div><b>Warmherzig</b><i>Fußbodenheizung + Luft-Wärmepumpe</i></div></div>
+<div class="sk" id="k3"><div class="c">🪟</div><div><b>Durchblick</b><i>3-fach-Verglasung</i></div></div>
+<div class="sk" id="k4"><div class="c">🗂️</div><div><b>Gut organisiert</b><i>unten Halle, oben Büro mit WC</i></div></div>
+<h2 id="s_ap">Arbeitsproben</h2>
+<div class="ap" id="ap"><div style="background-image:url(file:///home/user/ain/schmacher-werbevideo/3d/daily/d26_img/t0.50.jpg)"></div><div style="background-image:url(file:///home/user/ain/schmacher-werbevideo/3d/daily/d26_img/t1.50.jpg)"></div><div style="background-image:url(file:///home/user/ain/schmacher-werbevideo/3d/daily/d26_img/t2.50.jpg)"></div></div><div class="vis">Visualisierung · Beispiel-Einrichtung</div>
+<h2 id="s_hb">Hobbys</h2>
+<div class="hb" id="hb"><span>🚐 Transporter empfangen</span><span>📦 Pakete stapeln</span><span>🅿️ Parkplätze je Einheit</span><span>☕ Kaffeeküche (Anschluss optional)</span></div>
+<h2 id="s_eb">Einsatzbeginn</h2>
+<div class="row" id="r_eb"><div class="l">Bezug</div><div class="v">voraussichtlich Q1/Q2 2027</div></div>
+<div class="row" id="r_gh"><div class="l">Gehalts&shy;vorstellung</div><div class="v">Miete auf Anfrage</div></div>
+<div class="sig" id="sig">Halle mit Büro</div>
+</div></div></div>
+<div class="t" id="end_s"><div class="end"><img src="../logo.png"><div class="zv">Halle + Büro + Lager<br><span>zu vermieten</span></div><div class="sub">7 Einheiten je ca. 150 m² · Klagenfurt-Ebenthal</div>
+<div class="call"><div class="k">Jetzt anrufen</div><div class="n">0664 1200745</div></div><div class="web">www.gewerbepark-klagenfurt.at</div><div class="addr">Josef-Madersperger-Str. 2 · 9065 Ebenthal</div></div></div>
+<div class="t" id="end_r"><div class="end"><img src="../russinov_logo.png" style="width:440px"><div class="zv">Halle + Büro + Lager<br><span>zu vermieten</span></div><div class="sub">7 Einheiten je ca. 150 m² · Klagenfurt-Ebenthal</div>
+<div class="call"><div class="k">Ihr Makler · Jetzt anrufen</div><div class="n">0463 203520</div></div><div class="web">www.russinov.at</div><div class="addr">Josef-Madersperger-Str. 2 · 9065 Ebenthal</div></div></div>
+
+
+<script>const id=new URLSearchParams(location.search).get("s");if(id)document.getElementById(id).classList.add("on");</script></body></html>
