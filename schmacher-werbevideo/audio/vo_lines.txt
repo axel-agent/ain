@@ -294,3 +294,11 @@ xi4|Ein Büro dazu.
 xi5|Ein großes Tor dazu.
 xi6|Sieben neue Einheiten, direkt an der Stadtgrenze von Klagenfurt.
 xi7|Der beste Vorsatz fürs neue Jahr: mehr Platz.
+xj1|Gleich ist es so weit!
+xj2|Fünf!
+xj3|Vier!
+xj4|Drei!
+xj5|Zwei!
+xj6|Eins!
+xj7|Prosit Neujahr!
+xj8|Einen guten Rutsch und ein glückliches neues Jahr wünscht dir Schmacher Solutions.
